@@ -1,0 +1,510 @@
+[
+  {
+    "_comment": "DRAIN CLEANING — brand identity service (it's in the name). Always first. Always the strongest page.",
+    "name": "Drain Cleaning",
+    "slug": "drain-cleaning",
+    "count": "Residential & commercial",
+    "emergency": true,
+    "photo": "/images/vinny-drain-cleaning-service.jpg",
+    "photoAlt": "Drain cleaning service in the Bronx — clogged drain cleared by Vinny's Pipe Repair",
+    "blurb": "Clogged drains cleared same day — kitchen, bathroom, floor drain, main line.",
+    "lede": "Vinny's Pipe Repair & Drain Cleaning clears blocked drains throughout the Bronx and Westchester. Drain cleaning is what we're built on — kitchen lines, bathroom drains, main sewer lines, and floor drains in pre-war and modern buildings alike. Same-day service, 24/7 emergency response.",
+    "searchTitle": "Drain Cleaning",
+    "metaTitle": "Drain Cleaning in the Bronx & Westchester | Vinny's Pipe Repair",
+    "metaDescription": "Same-day drain cleaning in the Bronx and Westchester. Hydro-jetting, snake, main line clearing. Licensed, 24/7 emergency. Call 646-938-4496.",
+    "cta": "Call for same-day drain cleaning →",
+    "items": [
+      "Kitchen sink drain clearing",
+      "Bathroom drain — tub, shower, sink",
+      "Main sewer line cleaning",
+      "Floor drain clearing",
+      "Hydro-jetting"
+    ],
+    "detailItems": [
+      "Kitchen drain clearing — grease, food buildup, blockages",
+      "Bathroom drains — tub, shower, lavatory",
+      "Main sewer line cleaning and inspection",
+      "Floor drain clearing — basement, laundry, utility",
+      "Hydro-jetting for stubborn grease or root intrusion",
+      "Video camera inspection of drain lines",
+      "Drain snake / auger for mechanical blockages",
+      "Roof drain and area drain service",
+      "Pre-war cast iron drain system service (common in Bronx buildings)",
+      "Emergency drain clearing 24/7"
+    ],
+    "detailSteps": [
+      { "n": "01", "title": "Diagnose the blockage", "body": "We locate the clog — kitchen trap, bathroom p-trap, branch line, or main sewer line. Knowing where it is determines the right tool." },
+      { "n": "02", "title": "Choose the right method", "body": "Mechanical snake for simple clogs, hydro-jetting for grease buildup or root intrusion, camera for recurring blockages in older Bronx cast iron systems." },
+      { "n": "03", "title": "Clear the line", "body": "We clear fully and test the drain flow before leaving. If a camera is used, we review footage with you." },
+      { "n": "04", "title": "Report what we found", "body": "If there's a structural issue (cracked pipe, root intrusion, collapsed line), we tell you honestly what it means and what it would take to fix." }
+    ],
+    "detailFaqs": [
+      { "q": "How quickly can you clear a drain in the Bronx?", "a": "Same-day for most calls. If you're in a core Bronx neighborhood (Mott Haven, Fordham, Tremont, Riverdale), we typically arrive within a few hours. 24/7 for emergencies." },
+      { "q": "Will hydro-jetting damage my old cast iron pipes?", "a": "Not if done correctly. Most pre-war Bronx buildings have cast iron drain lines — hydro-jetting at appropriate pressure is safe and more effective than a snake on grease buildup. We assess the pipe condition before jetting." },
+      { "q": "My drain keeps clogging every few months. What's going on?", "a": "Recurring clogs usually mean buildup in the branch line, a partial root intrusion, or a gradual collapse in an older cast iron section. A camera inspection shows the root cause. We don't just clear and leave if something structural is going on." },
+      { "q": "Do you service main sewer lines in Bronx apartment buildings?", "a": "Yes. Main line blockages in Bronx co-ops and multi-family buildings are a regular part of what we do. Clearing a shared main line requires knowing the building's drain layout — we've worked in Bronx pre-war tenements and modern buildings." },
+      { "q": "What's the difference between a snake and hydro-jetting?", "a": "A snake breaks up or retrieves solid clogs (hair, objects). Hydro-jetting uses pressurized water to blast grease and buildup off the pipe walls — it's the better choice for recurring kitchen drain clogs or main line maintenance." }
+    ],
+    "relatedPost": null
+  },
+  {
+    "name": "Pipe Repair",
+    "slug": "pipe-repair",
+    "count": "Residential & commercial",
+    "emergency": true,
+    "photo": "/images/bronx-pipe-repair-under-sink-leak.jpg",
+    "photoAlt": "Plumber repairing leaking under-sink pipe fitting in a Bronx home — Vinny's Pipe Repair",
+    "blurb": "Burst pipes, pinhole leaks, galvanized replacement — Bronx & Westchester.",
+    "lede": "Pipe repair is core work for Bronx and Westchester buildings — galvanized pipes corroding in pre-war buildings, pinhole leaks in copper supply lines, and emergency burst pipe repairs in older two-families and co-ops. Vinny's handles diagnosis, full repair, and permits where required.",
+    "searchTitle": "Pipe Repair",
+    "metaTitle": "Pipe Repair in the Bronx & Westchester | Vinny's Pipe Repair",
+    "metaDescription": "Emergency pipe repair in the Bronx and Westchester. Burst pipes, galvanized replacement, copper pinhole leaks. Licensed, 24/7. Call 646-938-4496.",
+    "cta": "Call for emergency pipe repair →",
+    "items": [
+      "Burst pipe emergency repair",
+      "Galvanized pipe replacement",
+      "Copper pipe pinhole leak repair",
+      "Water supply line repair",
+      "Drain line repair and replacement"
+    ],
+    "detailItems": [
+      "Emergency burst pipe repair — same day, 24/7",
+      "Galvanized pipe replacement — supply and drain",
+      "Copper pipe pinhole leak repair and re-pipe",
+      "Water supply line repair and replacement",
+      "Drain line repair — cast iron, ABS, PVC",
+      "Pipe relining for older drain systems",
+      "Shut-off valve replacement",
+      "Riser pipe repair in Bronx multi-unit buildings",
+      "NYC DOB permit coordination where required",
+      "Inspection and documentation for co-op board requirements"
+    ],
+    "detailSteps": [
+      { "n": "01", "title": "Locate and assess", "body": "We find the damaged section and assess what material is involved — galvanized, copper, cast iron, or plastic. Older Bronx buildings often have mixed pipe materials from multiple repair eras." },
+      { "n": "02", "title": "Shut off and secure", "body": "We isolate the affected line to stop damage while we work. For multi-family buildings, we coordinate building shutoffs to minimize disruption." },
+      { "n": "03", "title": "Repair or replace", "body": "We repair what can be repaired and replace what can't. Galvanized sections near failure are replaced in full — partial patches on corroded galvanized pipe fail again." },
+      { "n": "04", "title": "Test and inspect", "body": "We pressure-test repaired supply lines and flow-test drain repairs before restoring service. If a NYC DOB permit was required, we schedule the inspection." }
+    ],
+    "detailFaqs": [
+      { "q": "My building has galvanized pipes. When do they need to be replaced?", "a": "Galvanized pipes in Bronx pre-war buildings typically last 40–70 years but many are well past that. Signs of failure: chronic low pressure, rust-colored water, repeated leaks in the same area, or visible corrosion at fittings. A section-by-section assessment tells you what's urgent and what can wait." },
+      { "q": "Do I need a NYC DOB permit for pipe repair?", "a": "It depends on the scope. Emergency repairs to restore water service typically don't require a permit. Replacing a riser, re-piping a full apartment, or any work that changes the plumbing system layout does require a permit and licensed plumber. We handle permit coordination." },
+      { "q": "I have a pinhole leak in a copper pipe. Can you just patch it?", "a": "A patch repair is an option, but we look at what's driving the pinholes — often aggressive water chemistry or age-related thinning. If it's a pattern rather than an isolated incident, spot repairs become a money pit. We'll tell you honestly what makes more sense." },
+      { "q": "Can you repair pipes in my Bronx co-op without board approval?", "a": "Emergency repairs that stop active water damage don't wait for board approval. Planned work that affects common areas or requires shutting building risers usually needs alteration agreement. We've done work in Bronx co-ops and can help you understand what documentation the board will need." }
+    ],
+    "relatedPost": null
+  },
+  {
+    "name": "Emergency Plumber",
+    "slug": "emergency-plumber",
+    "count": "24/7 emergency response",
+    "emergency": true,
+    "photo": "/images/vinny-emergency-plumber-24-7.jpg",
+    "photoAlt": "Emergency plumbing repair in the Bronx — 24/7 response by Vinny's Pipe Repair",
+    "blurb": "24/7 emergency plumbing — burst pipes, sewage backup, no hot water.",
+    "lede": "Plumbing emergencies don't wait for business hours. Vinny's answers 24/7 for the Bronx and Westchester — burst pipes, sewage backups, no-heat situations in winter, gas smell emergencies. A real person picks up and tells you honestly what you're looking at before we roll.",
+    "searchTitle": "Emergency Plumber",
+    "metaTitle": "Emergency Plumber in the Bronx & Westchester | Vinny's Pipe Repair",
+    "metaDescription": "24/7 emergency plumber in the Bronx and Westchester. Burst pipes, sewage backup, no hot water. Real person answers. Call 646-938-4496.",
+    "cta": "Call now — we answer 24/7 →",
+    "items": [
+      "Burst pipe — shut off and repair",
+      "Sewage backup emergency",
+      "No hot water emergency",
+      "Frozen pipe thaw and repair",
+      "Active water leak emergency"
+    ],
+    "detailItems": [
+      "Burst pipe emergency — shutoff, repair, dry-out coordination",
+      "Main sewer backup — drain cleared, cause identified",
+      "No hot water — water heater diagnosis and repair",
+      "Frozen pipe — thaw and inspect for cracks",
+      "Active leak — locate, isolate, repair",
+      "Toilet overflow emergency",
+      "Flooded basement drain response",
+      "Gas-adjacent work — shut off and coordinate with utility",
+      "Co-op and apartment building emergency coordination",
+      "24/7 response — Bronx and Westchester"
+    ],
+    "detailSteps": [
+      { "n": "01", "title": "Call — a person answers", "body": "Not an answering service. We ask enough questions to understand the situation and tell you honestly what it's likely to cost before we come." },
+      { "n": "02", "title": "Dispatch", "body": "For active water damage, we advise you on what to shut off while we're in transit. Getting water stopped fast limits the damage." },
+      { "n": "03", "title": "Stabilize and repair", "body": "We stop the problem first, then repair. For complex jobs — full re-pipe, major drain work — we stabilize that night and schedule the full repair." },
+      { "n": "04", "title": "Document", "body": "We photograph conditions on arrival and after repair for your insurance records. Important for water damage claims." }
+    ],
+    "detailFaqs": [
+      { "q": "Do you actually answer at 2am for a burst pipe in the Bronx?", "a": "Yes. That's what 24/7 means. Call 646-938-4496. We'll ask what's happening, tell you what to do right now (usually: find the shutoff), and dispatch." },
+      { "q": "What's the after-hours rate?", "a": "We quote before we roll. After-hours emergency calls carry a higher rate than standard hours — we tell you what it is before you decide. No surprises on the invoice." },
+      { "q": "I smell gas — what do I do?", "a": "Get everyone out, don't use switches or appliances, don't call from inside the building. Call Con Edison (1-800-75-CONED) first — they handle gas emergencies and will dispatch. Once the utility has cleared it safe, call us for the plumbing-side repair if needed." },
+      { "q": "My pipes froze. What should I do before you get there?", "a": "If you haven't lost water pressure yet, leave a trickle running to prevent complete freezing. Don't try to thaw with an open flame. If a pipe has already burst and water is coming out, find your main shutoff. We'll thaw and inspect the full run to find any cracks." }
+    ],
+    "relatedPost": null
+  },
+  {
+    "name": "Water Heater",
+    "slug": "water-heater",
+    "count": "Repair & replacement",
+    "emergency": true,
+    "photo": "/images/vinny-water-heater-installation.jpg",
+    "photoAlt": "Water heater installation and repair in the Bronx — Vinny's Pipe Repair",
+    "blurb": "Water heater repair and replacement — tank and tankless, Bronx & Westchester.",
+    "lede": "No hot water in a Bronx or Westchester home is an emergency. Vinny's diagnoses water heater failures, repairs what can be repaired, and replaces units with correctly-sized equipment for the building's demand. Tank and tankless, gas and electric.",
+    "searchTitle": "Water Heater Repair",
+    "metaTitle": "Water Heater Repair & Replacement in the Bronx | Vinny's Pipe Repair",
+    "metaDescription": "Water heater repair and replacement in the Bronx and Westchester. Tank and tankless, gas and electric. Same-day response. Call 646-938-4496.",
+    "cta": "Call for water heater service →",
+    "items": [
+      "Water heater diagnosis",
+      "Tank water heater repair",
+      "Water heater replacement",
+      "Tankless water heater service",
+      "Expansion tank installation"
+    ],
+    "detailItems": [
+      "Water heater diagnosis — no hot water, insufficient hot water, leaking",
+      "Pilot light and thermocouple repair — gas units",
+      "Heating element replacement — electric units",
+      "Anode rod inspection and replacement",
+      "Pressure relief valve replacement",
+      "Full water heater replacement — correct sizing for the building",
+      "Tankless water heater installation and service",
+      "Expansion tank installation (required by NYC code on closed systems)",
+      "Water heater permit and inspection coordination",
+      "Same-day emergency service when no hot water"
+    ],
+    "detailSteps": [
+      { "n": "01", "title": "Diagnose", "body": "No hot water has multiple causes — pilot failure, thermocouple, heating element, sediment buildup, or the unit is simply at end of life. We determine which before recommending repair vs. replacement." },
+      { "n": "02", "title": "Repair or replace honestly", "body": "If a repair extends a healthy unit's life, we repair. If the unit is near end of life (10+ years, significant sediment), replacement is better value." },
+      { "n": "03", "title": "Size correctly", "body": "Replacement units must be sized for actual hot water demand. An undersized unit fails to meet demand. An oversized unit wastes energy. We calculate correctly." },
+      { "n": "04", "title": "Install and test", "body": "We install to code, test for proper temperature and pressure, and confirm the expansion tank is in place where required by NYC plumbing code." }
+    ],
+    "detailFaqs": [
+      { "q": "My water heater is 12 years old and not heating. Repair or replace?", "a": "At 12 years, most standard tank water heaters are past or near the end of their useful life (8–12 years for most units). If the repair cost is more than half the cost of a new unit, replacement almost always wins. We'll tell you which way the numbers go." },
+      { "q": "Do I need a permit to replace a water heater in NYC?", "a": "Yes. Water heater replacement in NYC requires a permit from the NYC Department of Buildings (DOB). The work must be done by a licensed plumber. We handle permit coordination." },
+      { "q": "What temperature should my water heater be set to?", "a": "120°F is the standard recommended setting — hot enough to prevent Legionella bacterial growth, while reducing scalding risk. We set to 120°F on installation unless you have a specific reason to adjust." },
+      { "q": "Is tankless better than a tank water heater for a Bronx apartment?", "a": "Tankless is better for homes with consistent on-demand demand and adequate gas line capacity. For a Bronx two-family or co-op unit, tank water heaters are often the right fit — simpler, lower upfront cost, easier to service. We recommend based on your actual setup." }
+    ],
+    "relatedPost": null
+  },
+  {
+    "name": "Sewer Repair",
+    "slug": "sewer-repair",
+    "count": "Residential & commercial",
+    "emergency": true,
+    "photo": "/images/bronx-sewer-cleaning-main-line-access.jpg",
+    "photoAlt": "Plumber feeding sewer cleaning hose into main line access point — Vinny's Pipe Repair Bronx",
+    "blurb": "Sewer line repair, backup clearing, and lateral replacement — Bronx & Westchester.",
+    "lede": "Sewer line problems in Bronx and Westchester homes range from main line backups to cracked or collapsed laterals requiring excavation. Vinny's handles camera inspection, hydro-jetting, and full lateral replacement with NYC DOB permit coordination.",
+    "searchTitle": "Sewer Repair",
+    "metaTitle": "Sewer Repair in the Bronx & Westchester | Vinny's Pipe Repair",
+    "metaDescription": "Sewer backup, main line repair, and lateral replacement in the Bronx and Westchester. Camera inspection. Licensed. Call 646-938-4496.",
+    "cta": "Call for sewer diagnosis →",
+    "items": [
+      "Sewer backup clearing",
+      "Camera inspection of sewer line",
+      "Root intrusion removal",
+      "Sewer lateral repair",
+      "Sewer lateral replacement"
+    ],
+    "detailItems": [
+      "Main sewer backup clearing — drain snake, hydro-jetting",
+      "Video camera sewer inspection — diagnose condition, locate blockage",
+      "Root intrusion removal and treatment",
+      "Sewer lateral repair — spot repair for cracks or joint failure",
+      "Full sewer lateral replacement — when repair is not viable",
+      "Trenchless pipe relining where site conditions allow",
+      "NYC DOB sewer permit coordination",
+      "Pre-purchase sewer inspection for Bronx and Westchester homes",
+      "Multi-family building main line service",
+      "Coordination with NYC DEP for sewer connection work"
+    ],
+    "detailSteps": [
+      { "n": "01", "title": "Camera inspection first", "body": "We run a camera to see what's actually happening — root intrusion, grease buildup, cracked or collapsed pipe, offset joint. The image tells us whether this is a clearing job or a structural repair." },
+      { "n": "02", "title": "Clear or repair", "body": "If the line is structurally intact, we clear it and assess root intrusion risk. If there's structural damage, we explain the repair options — spot repair, relining, or full replacement." },
+      { "n": "03", "title": "Permit and excavate if needed", "body": "Full lateral replacement requires NYC DOB permit. We coordinate the permit, excavation, and inspection schedule." },
+      { "n": "04", "title": "Final inspection", "body": "DOB inspection is required on permitted sewer work. We schedule and attend the inspection. You get the sign-off documentation." }
+    ],
+    "detailFaqs": [
+      { "q": "Multiple drains in my Bronx home are backing up at once. What does that mean?", "a": "Multiple drains backing up simultaneously points to the main sewer line, not an individual branch line. This is a main line blockage or collapse. It needs same-day attention — a main line backup can quickly lead to sewage backing up through floor drains or toilets." },
+      { "q": "How do I know if my sewer line has tree root damage?", "a": "Common signs: recurring main line backups, slow drains that don't respond to clearing, gurgling sounds when multiple fixtures are used. Camera inspection confirms it. Root intrusion is common in Bronx and Westchester properties with mature trees near the sewer lateral." },
+      { "q": "How much does sewer lateral replacement cost in the Bronx?", "a": "Full lateral replacement ranges from several thousand to over ten thousand dollars depending on depth, length, material, and whether trenchless options are viable. We provide a written estimate after camera inspection. We don't quote sewer replacement without first seeing the line." },
+      { "q": "Do I need a permit for sewer repair in NYC?", "a": "Yes. Any work on the building sewer lateral connecting to the NYC DEP sewer requires a permit from NYC DOB. The work must be done by a licensed plumber. We handle permit coordination." }
+    ],
+    "relatedPost": null
+  },
+  {
+    "name": "Boiler Service",
+    "slug": "boiler-service",
+    "count": "Residential & commercial",
+    "emergency": true,
+    "photo": "/images/vinny-boiler-service-repair.webp",
+    "photoAlt": "Boiler repair and heating service in the Bronx — Vinny's Pipe Repair",
+    "blurb": "Boiler repair, maintenance, and replacement for Bronx buildings and Westchester homes.",
+    "lede": "Steam and hydronic boilers are the heat source for most pre-war Bronx buildings. Vinny's services and repairs hot water and steam boilers, handles no-heat emergencies in winter, and coordinates NYC DOB boiler registration and inspection requirements.",
+    "searchTitle": "Boiler Repair",
+    "metaTitle": "Boiler Repair & Service in the Bronx & Westchester | Vinny's Pipe Repair",
+    "metaDescription": "Boiler repair and no-heat emergency service in the Bronx and Westchester. Steam and hot water boilers. Licensed. Call 646-938-4496.",
+    "cta": "Call for boiler service →",
+    "items": [
+      "No-heat emergency response",
+      "Boiler diagnosis and repair",
+      "Annual boiler maintenance",
+      "Boiler replacement",
+      "NYC boiler inspection coordination"
+    ],
+    "detailItems": [
+      "No-heat emergency response — 24/7 in winter",
+      "Steam boiler repair — pressure, water level, vents, traps",
+      "Hydronic (hot water) boiler repair",
+      "Boiler pilot and ignition repair",
+      "Circulator pump replacement",
+      "Expansion tank inspection and replacement",
+      "Pressure relief valve service",
+      "Annual boiler cleaning and tune-up",
+      "Boiler replacement with correctly-sized equipment",
+      "NYC Local Law 87 and DOB boiler registration support"
+    ],
+    "detailSteps": [
+      { "n": "01", "title": "Diagnose the no-heat call", "body": "No heat has many causes — pilot failure, low water, bad circulator, thermostat, pressure problem. We diagnose before recommending a repair path." },
+      { "n": "02", "title": "Repair or advise on replacement", "body": "If the boiler is repairable and not near end of life, we repair. Boilers over 20 years old with significant repair costs are usually better replaced." },
+      { "n": "03", "title": "Size and install", "body": "Replacement boilers must be correctly sized for the building's heat load. Oversizing a steam boiler is a common and costly mistake. We calculate load, not guess." },
+      { "n": "04", "title": "DOB and inspection", "body": "NYC requires boilers above certain thresholds to be registered and inspected. We handle the documentation for jobs that require it." }
+    ],
+    "detailFaqs": [
+      { "q": "My Bronx building has a steam boiler with no heat in one apartment. What's usually wrong?", "a": "In a steam system, one cold apartment usually means a failed steam trap or a venting issue on that riser or radiator — not a boiler problem. This is common in pre-war Bronx buildings. We balance steam systems and replace traps." },
+      { "q": "How often should a boiler in a Bronx building be serviced?", "a": "Annual pre-season maintenance — typically August or September before heating season starts. This includes cleaning heat exchanger surfaces, checking pressure relief, testing controls, and inspecting venting. A serviced boiler runs more efficiently and fails less." },
+      { "q": "Does NYC require boiler registration and inspection?", "a": "Yes. NYC Local Law requires most boilers above certain thresholds to be registered with the NYC DOB, have annual inspections, and file inspection certificates. High-pressure boilers have stricter requirements. We can help you understand what your boiler requires." },
+      { "q": "My steam boiler keeps losing water pressure. What's going on?", "a": "In a steam system, pressure loss typically points to a waterlogged wet return, a faulty automatic water feeder, or a steam trap that's stuck open. These are diagnosable and fixable — but left alone, a boiler running low on water damages the heat exchanger." }
+    ],
+    "relatedPost": null
+  },
+  {
+    "name": "Leak Detection",
+    "slug": "leak-detection",
+    "count": "Residential & commercial",
+    "emergency": true,
+    "photo": "/images/vinny-leak-detection-plumbing.jpg",
+    "photoAlt": "Plumbing leak detection and diagnosis in the Bronx — Vinny's Pipe Repair",
+    "blurb": "Find hidden water leaks before they become structural damage — non-invasive diagnosis.",
+    "lede": "Hidden leaks inside walls, under slabs, and between floors cause major damage before they're visible. Vinny's uses pressure testing and inspection to locate hidden leaks in Bronx and Westchester homes, minimizing unnecessary opening of walls and ceilings.",
+    "searchTitle": "Leak Detection",
+    "metaTitle": "Water Leak Detection in the Bronx & Westchester | Vinny's Pipe Repair",
+    "metaDescription": "Find hidden water leaks in walls, ceilings, and slabs — Bronx and Westchester. Pressure testing, non-invasive diagnosis. Call 646-938-4496.",
+    "cta": "Call to schedule leak detection →",
+    "items": [
+      "Hidden leak detection",
+      "Wall and ceiling leak diagnosis",
+      "Water pressure testing",
+      "Slab leak detection",
+      "Leak repair after locating"
+    ],
+    "detailItems": [
+      "Hidden supply line leak detection",
+      "Wall and ceiling moisture source diagnosis",
+      "Water pressure drop testing to confirm leak presence",
+      "Slab leak detection in concrete floor systems",
+      "Between-floor leak investigation (common in Bronx multi-family buildings)",
+      "Wet wall diagnosis — distinguish plumbing from exterior water intrusion",
+      "Pressurized air testing on drain systems",
+      "Targeted opening — smallest access point to reach the leak",
+      "Repair after locating",
+      "Insurance documentation support"
+    ],
+    "detailSteps": [
+      { "n": "01", "title": "Identify what you're seeing", "body": "Wet ceiling, low water pressure, water meter running when no fixtures are open, staining — these symptoms point to different causes. We start with the most likely source, not random opening of walls." },
+      { "n": "02", "title": "Pressure test", "body": "Pressure testing a supply line isolates which section is leaking and confirms whether a leak exists before we open anything." },
+      { "n": "03", "title": "Targeted access", "body": "We open the smallest area necessary to reach the leak. In Bronx pre-war buildings with plaster walls, we work to minimize damage." },
+      { "n": "04", "title": "Repair and document", "body": "We repair the leak and document conditions photographically before and after. This is important for insurance claims on water damage." }
+    ],
+    "detailFaqs": [
+      { "q": "I have a wet ceiling but no visible leak above it. How do you find it?", "a": "Water travels. The source is often not directly above the stain — it runs along framing, pipes, or floor joists. We trace from the stain upward using pressure testing and inspection, not guessing." },
+      { "q": "My water meter is running when everything is off. Is that definitely a leak?", "a": "Almost certainly yes. A running water meter with all fixtures off means water is leaving the supply system somewhere. We use pressure testing to narrow down which section and confirm." },
+      { "q": "Will you have to open my walls to find the leak?", "a": "Usually only a small area. We locate the leak as precisely as possible before opening anything. The goal is the smallest access point that gets us to the problem." },
+      { "q": "I'm on the second floor of a Bronx two-family and my downstairs neighbor has a wet ceiling. How do we know if it's my plumbing?", "a": "We isolate your supply lines with a pressure test — if pressure holds, your supply lines aren't the source. Then we check drain lines and fixture seals. It's a systematic process." }
+    ],
+    "relatedPost": null
+  },
+  {
+    "name": "Bathroom Plumbing",
+    "slug": "bathroom-plumbing",
+    "count": "Residential & commercial",
+    "emergency": false,
+    "photo": "/images/bronx-toilet-fixture-installation-bathroom.jpg",
+    "photoAlt": "Bathroom plumbing repair and installation in the Bronx — Vinny's Pipe Repair",
+    "blurb": "Full bathroom plumbing — supply, drain, rough-in, fixtures, and repairs.",
+    "lede": "Bathroom plumbing in Bronx and Westchester homes covers everything from a leaking tub spout to a full bathroom rough-in. Older buildings add complexity: non-standard rough-in dimensions, cast iron drain stacks, galvanized supply lines, and low water pressure from corroded risers. Vinny's handles repairs, replacements, and new installations — including NYC DOB permits where required.",
+    "searchTitle": "Bathroom Plumbing",
+    "metaTitle": "Bathroom Plumbing in the Bronx & Westchester | Vinny's Pipe Repair",
+    "metaDescription": "Bathroom plumbing repairs and installations in the Bronx and Westchester. Leaks, fixtures, rough-in, drain repairs. Licensed plumber. Call 646-938-4496.",
+    "cta": "Call for bathroom plumbing →",
+    "items": [
+      "Bathroom drain repairs and clearing",
+      "Toilet repair and replacement",
+      "Tub and shower plumbing",
+      "Supply line and shutoff repair",
+      "Bathroom rough-in for renovations"
+    ],
+    "detailItems": [
+      "Bathroom drain clearing — tub, shower, lavatory sink",
+      "Toilet repair — running toilet, weak flush, leaking base",
+      "Toilet replacement — standard, comfort height, non-standard rough-in",
+      "Tub drain repair and stopper replacement",
+      "Shower valve repair — mixing valve, pressure balance valve",
+      "Bathtub and shower supply rough-in",
+      "Bathroom sink and faucet replacement",
+      "Supply line and angle stop (shutoff valve) replacement",
+      "Cast iron and galvanized bathroom drain stack repair",
+      "Full bathroom rough-in plumbing for renovations"
+    ],
+    "detailSteps": [
+      { "n": "01", "title": "Identify what's failing", "body": "Bathroom plumbing problems in older Bronx buildings often have multiple contributing causes — corroded drain, failing shutoff, slow venting. We diagnose before we quote." },
+      { "n": "02", "title": "Shut off and assess pipe condition", "body": "Before working on any supply connection, we check the angle stop (shutoff valve). In pre-war Bronx apartments, these valves are frequently original and may not hold — we replace them when needed rather than creating a larger emergency." },
+      { "n": "03", "title": "Repair or replace", "body": "We repair what's repairable and replace what's failing. For bathroom renovations, we coordinate rough-in dimensions with your contractor before tile or fixtures are installed." },
+      { "n": "04", "title": "Test and inspect", "body": "Every supply connection is tested under pressure and every drain connection is flow-tested before we leave. For permitted work, we schedule the NYC DOB inspection." }
+    ],
+    "detailFaqs": [
+      { "q": "Why does my Bronx apartment bathroom have such low water pressure?", "a": "Low water pressure in a Bronx apartment bathroom is most often caused by corroded galvanized supply pipes restricting flow — the zinc coating erodes and the pipe interior gradually closes. It can also be a partially closed building shutoff or a clogged aerator on the faucet. A building-wide pressure problem is different from a unit-specific one — we diagnose where the restriction is before recommending a fix." },
+      { "q": "My toilet keeps running. How much water is that wasting?", "a": "A running toilet wastes 200 gallons of water per day on average — that's the EPA's estimate for a standard flapper leak. At NYC water rates, that adds up quickly. The fix is usually a $10 flapper, but if the fill valve or flush valve seat is worn, it needs more than just the flapper. We diagnose which part is actually failing." },
+      { "q": "My tub drain is slow but not fully blocked. Is that a problem I can ignore?", "a": "A slow tub drain is usually hair and soap buildup in the trap or branch line — easy to clear. Left alone it becomes a full clog, and in a Bronx pre-war building with cast iron drain stacks, recurring clogs can indicate a more significant buildup or pipe scaling issue in the stack itself. It's worth clearing now rather than waiting." },
+      { "q": "What is a pressure balance valve and why does my shower need one?", "a": "A pressure balance valve (also called an anti-scald valve) keeps water temperature stable when other fixtures in the building flush or run. When someone flushes a toilet in an older building, unbalanced water pressure causes the shower to suddenly run hot or cold. NYC Plumbing Code requires pressure balance valves on all new and replacement shower installations. Most pre-war Bronx buildings were built before this requirement — if your shower scalds you when someone flushes, the valve is the fix." }
+    ],
+    "relatedPost": null
+  },
+  {
+    "name": "Hydro-Jetting",
+    "slug": "hydro-jetting",
+    "count": "Residential & commercial",
+    "emergency": false,
+    "photo": "/images/vinny-drain-cleaning-service.jpg",
+    "photoAlt": "Hydro-jetting drain cleaning service in the Bronx — Vinny's Pipe Repair",
+    "blurb": "High-pressure water jetting for grease buildup, root intrusion, and recurring clogs.",
+    "lede": "Hydro-jetting uses pressurized water — typically 1,500 to 4,000 PSI depending on pipe size and material — to cut through grease, mineral scale, and debris that a drain snake can't remove. It's the standard solution for recurring kitchen drain clogs, main sewer line maintenance, and commercial kitchen grease lines in the Bronx and Westchester.",
+    "searchTitle": "Hydro-Jetting",
+    "metaTitle": "Hydro-Jetting Drain Cleaning in the Bronx | Vinny's Pipe Repair",
+    "metaDescription": "Hydro-jetting drain cleaning in the Bronx and Westchester. Grease buildup, root intrusion, recurring clogs. Same-day service. Call 646-938-4496.",
+    "cta": "Call for hydro-jetting →",
+    "items": [
+      "Kitchen grease line jetting",
+      "Main sewer line hydro-jetting",
+      "Root intrusion clearing",
+      "Commercial drain jetting",
+      "Recurring clog resolution"
+    ],
+    "detailItems": [
+      "Kitchen supply line grease jetting — residential and commercial",
+      "Main sewer line hydro-jetting — clears buildup a snake leaves behind",
+      "Root intrusion removal — high-pressure cutting head",
+      "Mineral scale and rust buildup removal from drain walls",
+      "Commercial kitchen grease trap line jetting",
+      "Pre-camera inspection jetting to clear line before viewing",
+      "Floor drain and area drain jetting",
+      "Downspout and storm drain clearing",
+      "Multi-family building main stack jetting",
+      "Recurring clog resolution when snaking no longer holds"
+    ],
+    "detailSteps": [
+      { "n": "01", "title": "Assess the pipe before jetting", "body": "Hydro-jetting at the wrong pressure in a compromised pipe causes damage. We inspect the line condition first — older cast iron with significant wall loss needs lower pressure settings than newer PVC." },
+      { "n": "02", "title": "Set the right pressure", "body": "Residential drain lines typically run at 1,500–2,500 PSI. Commercial grease lines and main sewer lines go higher — up to 4,000 PSI with the right nozzle. We match pressure to the pipe and the type of blockage." },
+      { "n": "03", "title": "Jet from downstream to upstream", "body": "We work from the cleanout access toward the blockage, pulling the debris back toward the nozzle as we advance. This prevents pushing the clog further into the system." },
+      { "n": "04", "title": "Post-jet flow test", "body": "After jetting, we run water through the line to confirm full flow and check that no debris remains in the trap or cleanout. For recurring problems, we recommend a camera run after jetting to see the pipe condition." }
+    ],
+    "detailFaqs": [
+      { "q": "Will hydro-jetting damage my old cast iron pipes?", "a": "Cast iron drain pipes in Bronx pre-war buildings are durable but can have wall thinning after 60–100 years of use. We use camera inspection or visual assessment before jetting to check for visible wall loss or cracks. At appropriate pressure settings — typically 1,500 PSI for residential cast iron — hydro-jetting is safe and significantly more effective than snaking for grease and mineral scale. We don't jet pipes that show advanced deterioration." },
+      { "q": "My kitchen drain is clogged again two weeks after it was snaked. Why?", "a": "A snake breaks up or retrieves solid clogs but leaves grease coating on the pipe walls intact. Kitchen drains fail again quickly after snaking because grease immediately begins accumulating on that residual buildup. Hydro-jetting cleans the pipe walls, not just the blockage — that's why it lasts significantly longer on grease-heavy kitchen lines." },
+      { "q": "Does my commercial kitchen in the Bronx require grease trap cleaning?", "a": "Yes. The NYC Department of Environmental Protection requires commercial food service establishments to maintain grease interceptors to prevent grease from entering the city sewer. The required cleaning frequency depends on the interceptor size and usage volume — most commercial kitchens need quarterly service. Failure to maintain a grease interceptor can result in DEP fines and sewer surcharges." },
+      { "q": "Is hydro-jetting the same as power-jetting?", "a": "The terms are used interchangeably in the trade. Both describe the same process: a motorized pump forces water through a hose at high pressure, with a nozzle that directs water forward to cut through blockages and backward to propel the hose through the pipe. Some contractors use 'power-jetting' for lower-pressure residential applications and 'hydro-jetting' for higher-pressure commercial and sewer work, but there is no industry-standard distinction." }
+    ],
+    "relatedPost": null
+  },
+  {
+    "name": "Commercial Plumbing",
+    "slug": "commercial-plumbing",
+    "count": "Commercial & multi-family",
+    "emergency": true,
+    "photo": "/images/commercial-plumbing-copper-pipe-installation-bronx.jpg",
+    "photoAlt": "Two plumbers inspecting a commercial copper and black iron pipe installation at a Bronx job site",
+    "blurb": "Commercial plumbing for Bronx businesses, restaurants, and multi-family buildings.",
+    "lede": "Commercial plumbing in the Bronx covers restaurants, retail spaces, medical offices, multi-family apartment buildings, and mixed-use properties. The demands are different from residential work: higher fixture counts, grease lines, larger drain stacks, and NYC DEP and DOB compliance requirements. Vinny's handles commercial drain service, pipe repair, fixture installation, and emergency response for Bronx commercial properties.",
+    "searchTitle": "Commercial Plumber",
+    "metaTitle": "Commercial Plumbing in the Bronx & Westchester | Vinny's Pipe Repair",
+    "metaDescription": "Commercial plumbing in the Bronx — restaurants, multi-family buildings, retail, and offices. Drain service, pipe repair, emergency response. Call 646-938-4496.",
+    "cta": "Call for commercial plumbing →",
+    "items": [
+      "Commercial drain cleaning and jetting",
+      "Multi-family building main line service",
+      "Restaurant grease line cleaning",
+      "Commercial pipe repair and replacement",
+      "Emergency commercial plumbing response"
+    ],
+    "detailItems": [
+      "Commercial drain cleaning — snake and hydro-jet",
+      "Restaurant grease trap line cleaning (NYC DEP compliance)",
+      "Multi-family building main drain stack service",
+      "Commercial water heater repair and replacement",
+      "Commercial toilet and fixture repair",
+      "Pipe repair and replacement — commercial buildings",
+      "Backflow preventer testing and certification",
+      "NYC DOB permit coordination for commercial plumbing work",
+      "Multi-family building riser repair",
+      "24/7 emergency commercial plumbing response"
+    ],
+    "detailSteps": [
+      { "n": "01", "title": "Site assessment", "body": "Commercial jobs require understanding the building's plumbing layout before quoting. We walk the site, locate cleanouts, assess access, and identify any NYC compliance requirements before giving a price." },
+      { "n": "02", "title": "Coordinate access and schedule", "body": "Commercial work often needs to happen outside business hours. We schedule around your operation — early morning before restaurant service, overnight for building work, weekends for retail." },
+      { "n": "03", "title": "Execute with minimal disruption", "body": "Commercial clients need work done fast and clean. We work efficiently, clean up completely, and don't leave a job partway through." },
+      { "n": "04", "title": "Document for compliance", "body": "NYC commercial plumbing work often requires documentation — grease trap cleaning logs, backflow test reports, DOB sign-offs. We provide what you need." }
+    ],
+    "detailFaqs": [
+      { "q": "How often does a Bronx restaurant need its grease lines cleaned?", "a": "The NYC Department of Environmental Protection requires commercial food service establishments to clean grease interceptors frequently enough to prevent surcharges — the standard benchmark is cleaning when the grease and solids layer reaches 25% of the interceptor's design depth. For most busy Bronx restaurants, this means quarterly cleaning of the grease trap and annual hydro-jetting of the full grease line to the sewer. Restaurants that don't maintain records are at risk for DEP fines during inspections." },
+      { "q": "Who is responsible for drain repairs in a Bronx multi-family building — owner or tenant?", "a": "Under the NYC Housing Maintenance Code (§27-2005), the building owner is responsible for maintaining all plumbing in multiple dwellings in good repair — including main drain stacks, shared sewer lines, and any pipe that serves more than one unit. Individual fixture repairs (a tenant's faucet, their toilet flapper) may fall to the tenant depending on the lease, but anything structural or shared is the owner's responsibility." },
+      { "q": "Does commercial plumbing work in NYC require a licensed master plumber?", "a": "Yes. Under New York City Plumbing Code (Title 28 of the NYC Administrative Code), any plumbing work requiring a permit in NYC must be performed by or under the direct supervision of a licensed master plumber. This includes new installations, replacements, and alterations in commercial buildings. Simple maintenance like drain cleaning does not require a permit, but any work that modifies the plumbing system does. We coordinate licensed filing for jobs that require it." },
+      { "q": "What is a backflow preventer and does my Bronx commercial building need one?", "a": "A backflow preventer stops contaminated water from flowing backward into the city water supply — required anywhere non-potable water systems (irrigation, boiler fill, cooling towers, fire suppression) connect to the potable water supply. NYC requires annual testing and certification of backflow preventers by a licensed tester. Buildings that miss their annual certification receive violations from the NYC DEP. We provide backflow testing and documentation." }
+    ],
+    "relatedPost": null
+  },
+  {
+    "name": "Fixture Installation",
+    "slug": "fixture-installation",
+    "count": "Residential & commercial",
+    "emergency": false,
+    "photo": "/images/bronx-toilet-fixture-installation-bathroom.jpg",
+    "photoAlt": "Toilet and bathroom plumbing fixture installation in the Bronx — Vinny's Pipe Repair",
+    "blurb": "Toilet, faucet, sink, and shower installation — supply, rough-in, and finish.",
+    "lede": "Fixture installation done right means the right rough-in dimensions, correct supply and drain connections, and no leaks at the first use. Vinny's installs toilets, faucets, sinks, showers, and bathtubs in Bronx and Westchester homes — including NYC permit coordination for renovations.",
+    "searchTitle": "Fixture Installation",
+    "metaTitle": "Plumbing Fixture Installation in the Bronx | Vinny's Pipe Repair",
+    "metaDescription": "Toilet, faucet, sink, and shower installation in the Bronx and Westchester. Permit coordination for renovations. Licensed plumber. Call 646-938-4496.",
+    "cta": "Call to schedule fixture installation →",
+    "items": [
+      "Toilet installation and replacement",
+      "Faucet and sink installation",
+      "Shower and tub installation",
+      "Supply line hookup",
+      "Bathroom renovation rough-in"
+    ],
+    "detailItems": [
+      "Toilet installation — standard, comfort height, wall-hung",
+      "Faucet installation — kitchen, bathroom, bar",
+      "Bathroom sink installation — vanity top and undermount",
+      "Shower installation — supply valve, mixing valve, rough-in",
+      "Bathtub installation and drain connection",
+      "Kitchen sink installation and garbage disposal hookup",
+      "Water filtration system installation",
+      "Shut-off valve replacement",
+      "Bathroom renovation rough-in plumbing",
+      "NYC DOB permit coordination for bathroom renovations"
+    ],
+    "detailSteps": [
+      { "n": "01", "title": "Confirm rough-in dimensions", "body": "Before ordering fixtures, rough-in measurements matter — especially toilet rough-in (12-inch standard, some NYC pre-war bathrooms have 10-inch) and shower valve placement. We verify before work starts." },
+      { "n": "02", "title": "Shut off and prep", "body": "We shut off the supply line, prep the connection points, and inspect existing supply and drain stubs before installing." },
+      { "n": "03", "title": "Install and connect", "body": "Fixture installed, supply lines connected, drain connected. We test for leaks at all connections immediately." },
+      { "n": "04", "title": "Test and walk through", "body": "We run water, test flush, check for drips at every connection, and show you the shutoff location for the new fixture." }
+    ],
+    "detailFaqs": [
+      { "q": "Can I supply my own toilet or faucet, or do you provide fixtures?", "a": "Either works. If you supply the fixture, we install it. If you want us to supply it, we source the right fit for your rough-in and budget. Some fixtures from big-box stores have quality issues — we'll tell you if what you've chosen is likely to cause problems." },
+      { "q": "Do I need a permit to replace a toilet in my Bronx apartment?", "a": "Straightforward toilet replacement (same location, like-for-like) does not require a permit. Moving a toilet, adding a bathroom, or any work that changes the plumbing layout requires a NYC DOB permit and licensed plumber." },
+      { "q": "My toilet rough-in is 10 inches, not the standard 12. Can you still find a toilet that fits?", "a": "Yes. 10-inch rough-in toilets are less common but available from most major brands. Some pre-war Bronx bathrooms have non-standard rough-ins. We confirm the measurement before you buy anything." },
+      { "q": "How long does faucet installation take?", "a": "Most faucet replacements (kitchen or bathroom) take 1–2 hours including shutting off the supply, removing the old faucet, and testing the new one. If the supply lines under the sink are old and need replacement at the same time, we include that." }
+    ],
+    "relatedPost": null
+  }
+]

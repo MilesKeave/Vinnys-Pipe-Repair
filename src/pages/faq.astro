@@ -1,0 +1,95 @@
+---
+import Base from '../layouts/Base.astro';
+import business from '../data/business.json';
+import faqs from '../data/faqs.json';
+import services from '../data/services.json';
+
+// Flatten all FAQs for schema
+const allFaqs = (faqs as any[]).flatMap((group: any) => group.faqs);
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": business.url },
+    { "@type": "ListItem", "position": 2, "name": "FAQ", "item": `${business.url}/faq/` }
+  ]
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": allFaqs.map((faq: any) => ({
+    "@type": "Question",
+    "name": faq.q,
+    "acceptedAnswer": { "@type": "Answer", "text": faq.a }
+  }))
+};
+---
+<Base
+  title={`${business.serviceType} FAQ — ${business.name} | ${business.serviceArea}`}
+  description={`Common questions about ${business.name}'s ${business.serviceType.toLowerCase()} services — pricing, scheduling, emergencies, credentials and what to expect on a service call.`}
+  canonical={`${business.url}/faq/`}
+  schema={[breadcrumbSchema, faqSchema]}
+>
+
+  <!-- Breadcrumb -->
+  <nav style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--color-text-light); margin-bottom: 16px;">
+    <a href="/" style="color: var(--color-text-light);">Home</a>
+    <span style="margin: 0 6px;">/</span>
+    <span style="color: var(--color-text-body);">FAQ</span>
+  </nav>
+
+  <!-- Header -->
+  <div class="section-card" style="padding: clamp(28px, 4vw, 44px); margin-bottom: 12px;">
+    <h1 style="font-size: clamp(26px, 4vw, 38px); font-weight: 800; letter-spacing: -0.03em; margin: 0 0 12px;">Questions, answered plain</h1>
+    <p style="font-size: 17px; color: var(--color-text-body); line-height: 1.65; margin: 0; max-width: 58ch;">Everything you'd want to know before you call — pricing, scheduling, what counts as an emergency, and how the work gets done.</p>
+  </div>
+
+  <!-- Browse services row -->
+  <div class="section-card" style="padding: 22px 28px; margin-bottom: 12px;">
+    <div style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: var(--color-text-light); letter-spacing: 0.08em; margin-bottom: 12px;">BROWSE BY SERVICE</div>
+    <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+      {(services as any[]).map((svc: any) => (
+        <a href={svc.slug === 'emergency-service' ? '/emergency/' : `/services/${svc.slug}/`} class="pill-light">{svc.name}</a>
+      ))}
+      <a href="/emergency/" class="pill-light">24/7 Emergency</a>
+      <a href="/services/" class="pill-light">All services &rarr;</a>
+    </div>
+  </div>
+
+  <!-- FAQ groups -->
+  <div style="display: grid; gap: 12px; margin-bottom: 12px;">
+    {(faqs as any[]).map((group: any) => (
+      <div class="section-card" style="padding: 32px 28px;">
+        <h2 style="font-size: 19px; font-weight: 800; margin: 0 0 18px; letter-spacing: -0.02em;">{group.title}</h2>
+        <div style="display: grid; gap: 1px; background: var(--color-border); border-radius: 12px; overflow: hidden;">
+          {group.faqs.map((faq: any) => (
+            <details style="background: var(--color-surface);">
+              <summary style="padding: 16px 20px; font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 15px; color: var(--color-dark); display: flex; justify-content: space-between; align-items: center; gap: 12px; user-select: none; cursor: pointer;">
+                <span>{faq.q}</span>
+                <span style="font-family: 'IBM Plex Mono', monospace; font-size: 16px; color: var(--color-accent); flex-shrink: 0; font-weight: 400;">+</span>
+              </summary>
+              <div style="padding: 0 20px 18px; font-size: 14px; color: var(--color-text-body); line-height: 1.7;">
+                {faq.a}
+              </div>
+            </details>
+          ))}
+        </div>
+      </div>
+    ))}
+  </div>
+
+  <!-- CTA -->
+  <div style="background: #0a1f33; color: var(--color-dark); border-radius: 18px; padding: 36px 34px; display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap;">
+    <div>
+      <div style="font-family: 'Archivo', sans-serif; font-weight: 800; font-size: clamp(17px, 2.5vw, 21px); margin-bottom: 6px;">Question not answered here?</div>
+      <div style="font-size: 14px; opacity: 0.8;">Call or send us a message. We'll give you a straight answer.</div>
+    </div>
+    <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+      <a href={`tel:${business.phoneTel}`} class="btn-call-lg">Call {business.phone}</a>
+      <a href="/contact/" class="btn-email-xl" style="font-size: 15px; padding: 14px 20px;">Email</a>
+    </div>
+  </div>
+
+</Base>

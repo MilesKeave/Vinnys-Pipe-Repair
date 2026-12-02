@@ -1,0 +1,126 @@
+---
+import Base from '../layouts/Base.astro';
+import business from '../data/business.json';
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": business.url },
+    { "@type": "ListItem", "position": 2, "name": "Contact", "item": `${business.url}/contact/` }
+  ]
+};
+
+const facts = [
+  { label: "LOCATION", value: `${business.address.city}, ${business.address.state} — Service area business` },
+  { label: "HOURS", value: business.hours },
+  // LICENSE — hidden until confirmed with client: { label: "LICENSE", value: business.license },
+  { label: "AREAS", value: business.serviceArea }
+];
+---
+<Base
+  title={`Contact ${business.name} | ${business.serviceArea}`}
+  description={`Call or message ${business.name}: ${business.phone}. Licensed ${business.serviceType.toLowerCase()} services in ${business.serviceArea}. 24/7 emergency service.`}
+  canonical={`${business.url}/contact/`}
+  schema={breadcrumbSchema}
+>
+
+  <!-- Breadcrumb -->
+  <nav style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--color-text-light); margin-bottom: 16px;">
+    <a href="/" style="color: var(--color-text-light);">Home</a>
+    <span style="margin: 0 6px;">/</span>
+    <span style="color: var(--color-text-body);">Contact</span>
+  </nav>
+
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; margin-bottom: 12px;">
+
+    <!-- Left col -->
+    <div style="display: grid; gap: 12px; align-content: start;">
+      <div class="section-card" style="padding: 32px 28px;">
+        {/* ONBOARDING: Update H1 with specific location reference */}
+        <h1 style="font-size: clamp(24px, 4vw, 34px); font-weight: 800; letter-spacing: -0.03em; margin: 0 0 12px;">Contact your {business.address.city} {business.serviceType.toLowerCase()} contractor</h1>
+        <p style="font-size: 16px; color: var(--color-text-body); line-height: 1.65; margin: 0 0 14px;">Call for emergencies and same-day work. Send a message for estimates, questions, or scheduling.</p>
+        {/* ONBOARDING: Update with real description of how calls are handled */}
+        <p style="font-size: 15px; color: var(--color-text-body); line-height: 1.65; margin: 0 0 14px;">We're a small shop — when you call, you get a real person. During business hours that's usually the owner or office. After hours it forwards to whoever is on call.</p>
+        <p style="font-size: 15px; color: var(--color-text-body); line-height: 1.65; margin: 0;">For non-emergency work, the message form is the easiest way to give us the details upfront — address, what's going on, any photos if you have them. We'll respond same day during business hours with a straight answer on whether we can help and roughly what it'll cost.</p>
+      </div>
+
+      <!-- Call block -->
+      <a href={`tel:${business.phoneTel}`} class="wp-call-block">
+        <div class="mono-meta" style="margin-bottom: 6px;">CALL US</div>
+        <div style="font-family: 'Archivo', sans-serif; font-weight: 800; font-size: clamp(22px, 4vw, 30px); letter-spacing: -0.02em; line-height: 1.1;">{business.phone}</div>
+        <div style="font-size: 14px; margin-top: 6px; opacity: 0.78;">{business.hours} · 24/7 for emergencies</div>
+      </a>
+
+      <!-- Email block -->
+      <a href={`mailto:${business.email}?subject=Website%20Inquiry%20%7C%20${business.url}&body=%0A%0A---%0AMessage%20sent%20via%20${business.url}`} class="wp-email-block">
+        <div class="wp-fact-label" style="margin-bottom: 6px;">EMAIL</div>
+        <div style="font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 18px; letter-spacing: -0.01em;">{business.email}</div>
+        <div style="font-size: 13px; color: var(--color-text-muted); margin-top: 4px;">We reply same day during business hours.</div>
+      </a>
+
+      <!-- Facts -->
+      <div class="section-card" style="padding: 24px 28px;">
+        <div class="wp-facts">
+          {facts.map((fact) => (
+            <div style="display: flex; flex-direction: column; gap: 2px;">
+              <div class="wp-fact-label">{fact.label}</div>
+              <div class="wp-fact-value">{fact.value}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+
+    <!-- Right col -->
+    <div style="display: grid; gap: 12px; align-content: start;">
+      <div class="section-card" style="padding: 32px 28px;">
+        <h2 style="font-size: 19px; font-weight: 800; margin: 0 0 20px; letter-spacing: -0.02em;">Or send us the details</h2>
+        <form method="POST" action="/api/contact/" style="display: grid; gap: 14px;">
+          <input type="hidden" name="fax" value="" aria-hidden="true" style="display:none" />
+          <div>
+            <label class="wp-label" for="contact-name">Your name</label>
+            <input type="text" id="contact-name" name="name" required placeholder="Full name" class="wp-input" />
+          </div>
+          <div class="wp-2col">
+            <div>
+              <label class="wp-label" for="contact-phone">Phone</label>
+              <input type="tel" id="contact-phone" name="phone" required placeholder="(555) 000-0000" class="wp-input" />
+            </div>
+            <div>
+              <label class="wp-label" for="contact-email">Email</label>
+              <input type="email" id="contact-email" name="email" required placeholder="you@email.com" class="wp-input" />
+            </div>
+          </div>
+          <div>
+            <label class="wp-label" for="contact-address">Address or neighborhood</label>
+            <input type="text" id="contact-address" name="address" required placeholder="e.g. City, State or full address" class="wp-input" />
+          </div>
+          <div>
+            <label class="wp-label" for="contact-message">What's going on?</label>
+            <textarea id="contact-message" name="message" required rows={4} placeholder="Describe the problem, service needed, or questions..." class="wp-input"></textarea>
+          </div>
+          <button type="submit" class="wp-submit">Send it over</button>
+        </form>
+      </div>
+
+      <!-- Map -->
+      {business.mapsEmbedUrl && (
+        <div style="border-radius: 16px; overflow: hidden; border: 1px solid var(--color-border); height: 200px;">
+          <iframe
+            src={business.mapsEmbedUrl}
+            width="100%"
+            height="200"
+            style="border: 0; display: block;"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title={`${business.name} — ${business.address.city}, ${business.address.state}`}
+          ></iframe>
+        </div>
+      )}
+    </div>
+
+  </div>
+
+</Base>

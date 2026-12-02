@@ -1,0 +1,13 @@
+{
+  "_note": "Content history for VinnysPipeRepair. All 7 job stories are published. No blog posts exist yet. Update this file when new content is published.",
+  "jobStories": [
+    { "areaSlug": "mott-haven", "jobSlug": "navien-boiler-installation-mott-haven", "published": true, "publishedDate": "2026-01-15", "headline": "What Does a New Hydronic Boiler Installation Look Like in a Bronx Building?" },
+    { "areaSlug": "fordham", "jobSlug": "copper-service-line-repair-fordham", "published": true, "publishedDate": "2026-01-18", "headline": "How Do You Repair a Main Water Line in an Older Bronx Building?" },
+    { "areaSlug": "tremont", "jobSlug": "below-slab-drain-replacement-tremont", "published": true, "publishedDate": "2026-01-22", "headline": "How Do You Replace a Collapsed Main Drain Under a Bronx Building's Concrete Floor?" },
+    { "areaSlug": "riverdale", "jobSlug": "delta-shower-valve-installation-riverdale", "published": true, "publishedDate": "2026-01-25", "headline": "How Do You Replace a Failing Shower Valve in a Residential Apartment?" },
+    { "areaSlug": "pelham-bay", "jobSlug": "ao-smith-water-heater-pelham-bay", "published": true, "publishedDate": "2026-01-28", "headline": "When Should You Replace a Water Heater in a Bronx Apartment Building?" },
+    { "areaSlug": "parkchester", "jobSlug": "hydronic-zone-system-service-parkchester", "published": true, "publishedDate": "2026-02-01", "headline": "How Do You Restore Heat in a Multi-Zone Hydronic Building When Two Zones Stop Working?" },
+    { "areaSlug": "highbridge", "jobSlug": "shower-rough-in-copper-pipe-highbridge", "published": true, "publishedDate": "2026-02-05", "headline": "How Do You Rough In New Shower Plumbing in an Existing Bronx Apartment Wall?" }
+  ],
+  "blogPosts": []
+}

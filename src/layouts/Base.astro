@@ -1,0 +1,1048 @@
+---
+import business from '../data/business.json';
+
+interface Props {
+  title: string;
+  description: string;
+  canonical?: string;
+  schema?: object | object[];
+  robots?: string;
+}
+
+const { title, description, canonical, schema, robots = 'index, follow' } = Astro.props;
+const canonicalUrl = canonical ?? new URL(Astro.url.pathname || '/', business.url).href;
+const schemaArray = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
+
+// Brand colors — injected as CSS variables from business.json
+// To repaint the site: edit business.json brand object, rebuild.
+const { brand } = business;
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonicalUrl} />
+  <meta name="robots" content={robots} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonicalUrl} />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content={business.name} />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+
+  <!-- Google Analytics 4 — replace GA4 measurement ID in business.json -->
+  <script async src={`https://www.googletagmanager.com/gtag/js?id=${business.ga4MeasurementId}`}></script>
+  <script define:vars={{ ga4Id: business.ga4MeasurementId, phoneTel: business.phoneTel, email: business.email }}>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', ga4Id, { send_page_view: true });
+
+    document.addEventListener('DOMContentLoaded', function () {
+      var path = window.location.pathname;
+
+      // ── Helper ───────────────────────────────────────────────
+      function pageType() {
+        if (path === '/' || path === '') return 'homepage';
+        if (path.startsWith('/emergency')) return 'emergency';
+        if (path.startsWith('/contact')) return 'contact';
+        if (path.startsWith('/services/') && path.split('/').length > 3) return 'service_page';
+        if (path.startsWith('/services')) return 'services_hub';
+        if (path.startsWith('/service-areas/') && path.split('/').filter(Boolean).length >= 3) return 'job_story';
+        if (path.startsWith('/service-areas/') && path.split('/').filter(Boolean).length === 2) return 'area_page';
+        if (path.startsWith('/service-areas')) return 'areas_hub';
+        if (path.startsWith('/blog/') && path.split('/').length > 3) return 'blog_post';
+        if (path.startsWith('/blog')) return 'blog_hub';
+        if (path.startsWith('/about')) return 'about';
+        if (path.startsWith('/faq')) return 'faq';
+        return 'other';
+      }
+
+      function ctaLocation(el) {
+        if (el.closest('nav')) return 'navbar';
+        if (el.closest('footer')) return 'footer';
+        if (el.closest('#wp-mobile-bar')) return 'mobile_bar';
+        if (el.closest('.wp-emergency-bar')) return 'emergency_bar';
+        if (el.closest('.wp-emergency-inline')) return 'emergency_inline';
+        var text = (el.closest('[style]') || document.body).style.background;
+        if (el.closest('[style*="0a1f33"]')) return 'cta_banner';
+        return 'page_body';
+      }
+
+      // ── Phone calls ──────────────────────────────────────────
+      document.querySelectorAll('a[href^="tel:"]').forEach(function (el) {
+        el.addEventListener('click', function () {
+          var isEmergency = path.startsWith('/emergency');
+          var loc = ctaLocation(el);
+          var eventName = isEmergency ? 'emergency_call' : 'call';
+          gtag('event', eventName, {
+            page_path: path,
+            page_type: pageType(),
+            cta_location: loc,
+            phone_number: el.getAttribute('href')
+          });
+          gtag('event', 'lead', {
+            lead_type: eventName,
+            page_path: path,
+            page_type: pageType(),
+            cta_location: loc
+          });
+        });
+      });
+
+      // ── Email clicks ─────────────────────────────────────────
+      document.querySelectorAll('a[href^="mailto:"]').forEach(function (el) {
+        el.addEventListener('click', function () {
+          gtag('event', 'email_click', {
+            page_path: path,
+            page_type: pageType(),
+            cta_location: ctaLocation(el)
+          });
+          gtag('event', 'lead', {
+            lead_type: 'email_click',
+            page_path: path,
+            page_type: pageType(),
+            cta_location: ctaLocation(el)
+          });
+        });
+      });
+
+      // ── SMS clicks ───────────────────────────────────────────
+      document.querySelectorAll('a[href^="sms:"]').forEach(function (el) {
+        el.addEventListener('click', function () {
+          gtag('event', 'sms_click', {
+            page_path: path,
+            page_type: pageType(),
+            cta_location: ctaLocation(el)
+          });
+          gtag('event', 'lead', {
+            lead_type: 'sms_click',
+            page_path: path,
+            page_type: pageType()
+          });
+        });
+      });
+
+      // ── Contact form — submit attempt ────────────────────────
+      var form = document.querySelector('form[action*="formspree"]');
+      if (form) {
+        form.addEventListener('submit', function () {
+          gtag('event', 'form_submit', {
+            page_path: path,
+            page_type: pageType(),
+            form_name: 'contact'
+          });
+          gtag('event', 'lead', {
+            lead_type: 'form_submit',
+            page_path: path,
+            page_type: pageType()
+          });
+        });
+      }
+
+      // ── Service area pill clicks (area links from service pages) ─
+      document.querySelectorAll('a.pill-light[href^="/service-areas/"]').forEach(function (el) {
+        el.addEventListener('click', function () {
+          gtag('event', 'area_pill_click', {
+            page_path: path,
+            page_type: pageType(),
+            area_url: el.getAttribute('href'),
+            area_name: el.textContent.trim()
+          });
+        });
+      });
+
+      // ── Job story row clicks ─────────────────────────────────
+      document.querySelectorAll('a.job-row').forEach(function (el) {
+        el.addEventListener('click', function () {
+          gtag('event', 'job_story_click', {
+            page_path: path,
+            page_type: pageType(),
+            story_url: el.getAttribute('href')
+          });
+        });
+      });
+
+      // ── Service card clicks (from services hub / homepage) ───
+      document.querySelectorAll('a.card[href^="/services/"]').forEach(function (el) {
+        el.addEventListener('click', function () {
+          gtag('event', 'service_card_click', {
+            page_path: path,
+            page_type: pageType(),
+            service_url: el.getAttribute('href'),
+            service_name: (el.querySelector('h2, h3, [style*="font-weight: 700"]') || el).textContent.trim().slice(0, 60)
+          });
+        });
+      });
+
+      // ── Blog post clicks ─────────────────────────────────────
+      document.querySelectorAll('a[href^="/blog/"]').forEach(function (el) {
+        el.addEventListener('click', function () {
+          gtag('event', 'blog_post_click', {
+            page_path: path,
+            page_type: pageType(),
+            post_url: el.getAttribute('href')
+          });
+        });
+      });
+
+      // ── Scroll depth — 25/50/75/90% ─────────────────────────
+      var scrollMarks = { 25: false, 50: false, 75: false, 90: false };
+      window.addEventListener('scroll', function () {
+        var scrolled = (window.scrollY + window.innerHeight) / document.documentElement.scrollHeight * 100;
+        [25, 50, 75, 90].forEach(function (depth) {
+          if (!scrollMarks[depth] && scrolled >= depth) {
+            scrollMarks[depth] = true;
+            gtag('event', 'scroll_depth', {
+              page_path: path,
+              page_type: pageType(),
+              depth_percent: depth
+            });
+          }
+        });
+      }, { passive: true });
+
+      // ── Time on page — 30s / 60s / 180s ─────────────────────
+      [30, 60, 180].forEach(function (seconds) {
+        setTimeout(function () {
+          gtag('event', 'time_on_page', {
+            page_path: path,
+            page_type: pageType(),
+            seconds: seconds
+          });
+        }, seconds * 1000);
+      });
+
+      // ── FAQ accordion opens ──────────────────────────────────
+      document.querySelectorAll('details').forEach(function (el) {
+        el.addEventListener('toggle', function () {
+          if (el.open) {
+            var q = (el.querySelector('summary') || el).textContent.trim().slice(0, 80);
+            gtag('event', 'faq_open', {
+              page_path: path,
+              page_type: pageType(),
+              question: q
+            });
+          }
+        });
+      });
+
+      // ── Outbound links ───────────────────────────────────────
+      document.querySelectorAll('a[href^="http"]').forEach(function (el) {
+        if (!el.href.includes(window.location.hostname)) {
+          el.addEventListener('click', function () {
+            gtag('event', 'outbound_click', {
+              page_path: path,
+              link_url: el.getAttribute('href'),
+              link_text: el.textContent.trim().slice(0, 60)
+            });
+          });
+        }
+      });
+
+    });
+
+    // ── Contact success page — form confirmed ─────────────────
+    if (window.location.pathname.startsWith('/contact-success')) {
+      gtag('event', 'form_submission_confirmed', {
+        page_path: window.location.pathname,
+        form_name: 'contact'
+      });
+      gtag('event', 'lead', {
+        lead_type: 'form_confirmed',
+        page_path: window.location.pathname
+      });
+    }
+  </script>
+
+  <!-- Fonts: Barlow Condensed (headings/buttons) + Inter (body) — industrial Bronx aesthetic -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" /></noscript>
+  {schemaArray.map((s) => (
+    <script type="application/ld+json" set:html={JSON.stringify(s)} />
+  ))}
+
+  <!-- ═══════════════════════════════════════════════════════════════════
+       BRAND COLORS — injected from business.json brand object.
+       To repaint the site: edit business.json → brand → rebuild.
+       Dark industrial palette: #111111 bg, #e84c14 orange-red accent.
+       ═══════════════════════════════════════════════════════════════════ -->
+  <style set:html={`
+    :root {
+      --color-bg:           ${brand.colorBg};
+      --color-surface:      ${brand.colorSurface};
+      --color-border:       ${brand.colorBorder};
+      --color-dark:         ${brand.colorDark};
+      --color-accent:       ${brand.colorAccent};
+      --color-link:         ${brand.colorLink};
+      --color-cta:          ${brand.colorCta};
+      --color-cta-hover:    ${brand.colorCtaHover};
+      --color-accent-light: ${brand.colorAccentLight};
+      --color-text-body:    ${brand.colorTextBody};
+      --color-text-muted:   ${brand.colorTextMuted};
+      --color-text-light:   ${brand.colorTextLight};
+      --color-highlight:    ${brand.colorHighlight};
+    }
+  `} />
+
+  <style is:global>
+    * { box-sizing: border-box; }
+
+    /* ── Base — dark industrial ─────────────────────────────── */
+    body {
+      margin: 0;
+      background: var(--color-bg);
+      -webkit-font-smoothing: antialiased;
+      font-family: 'Inter', system-ui, sans-serif;
+      color: var(--color-dark);
+      min-height: 100vh;
+    }
+    a { color: var(--color-link); text-decoration: none; }
+    a:hover { color: var(--color-accent-light); }
+
+    /* Headings use Barlow Condensed — wider letterforms, condensed authority */
+    h1, h2, h3, h4, h5, h6 {
+      font-family: 'Barlow Condensed', sans-serif;
+      color: var(--color-dark);
+    }
+
+    /* ── Nav links — flat bottom-border hover, no pill ──────── */
+    .nav-link {
+      padding: 0 16px;
+      display: inline-flex;
+      align-items: center;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--color-text-body) !important;
+      white-space: nowrap;
+      border-bottom: 3px solid transparent;
+      transition: color 0.12s, border-color 0.12s;
+    }
+    .nav-link:hover {
+      color: var(--color-highlight) !important;
+      border-bottom-color: var(--color-highlight);
+    }
+
+    /* ── Buttons — sharp corners, condensed uppercase ───────── */
+    .btn-email {
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border: 1px solid var(--color-border);
+      border-radius: 3px;
+      color: var(--color-text-body);
+      white-space: nowrap;
+      display: inline-block;
+    }
+    .btn-email:hover {
+      border-color: var(--color-highlight);
+      color: var(--color-highlight);
+    }
+    .btn-call {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      padding: 9px 16px;
+      border-radius: 3px;
+      background: var(--color-cta);
+      color: #fff;
+      white-space: nowrap;
+      display: inline-block;
+    }
+    .btn-call:hover { background: var(--color-cta-hover); color: var(--color-highlight) !important; }
+    .btn-call-lg {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 17px;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      padding: 13px 22px;
+      border-radius: 3px;
+      background: var(--color-cta);
+      color: #fff;
+      display: inline-block;
+    }
+    .btn-call-lg:hover { background: var(--color-cta-hover); color: var(--color-highlight) !important; }
+    .btn-email-lg {
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      font-size: 15px;
+      padding: 13px 22px;
+      border-radius: 3px;
+      border: 1px solid var(--color-border);
+      color: var(--color-text-body);
+      display: inline-block;
+    }
+    .btn-email-lg:hover { border-color: var(--color-highlight); color: var(--color-highlight); }
+    .btn-call-xl {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 19px;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      padding: 15px 28px;
+      border-radius: 3px;
+      background: var(--color-cta);
+      color: #fff;
+      display: inline-block;
+    }
+    .btn-call-xl:hover { background: var(--color-cta-hover); color: var(--color-highlight) !important; }
+    .btn-email-xl {
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      font-size: 16px;
+      padding: 15px 28px;
+      border-radius: 3px;
+      border: 1px solid var(--color-border);
+      color: var(--color-text-body);
+      display: inline-block;
+    }
+    .btn-email-xl:hover { border-color: var(--color-highlight); color: var(--color-highlight); }
+
+    /* ── Cards — sharp corners, dark surface ────────────────── */
+    .card {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: 4px;
+    }
+    .card:hover { border-color: var(--color-highlight); }
+    .review-tile {
+      background: var(--color-bg);
+      border: 1px solid var(--color-border);
+      border-radius: 4px;
+      padding: 22px 20px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .review-tile:hover {
+      border-color: var(--color-highlight);
+      background: rgba(240, 180, 41, 0.06);
+    }
+    .section-card {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: 4px;
+    }
+
+    /* ── Grid cells — yellow highlight hover ───────────────── */
+    .grid-cell:not(.service-row):hover { background: rgba(240,180,41,0.08) !important; border-left-color: var(--color-highlight) !important; }
+    .grid-cell:not(.service-row):hover span { color: var(--color-highlight) !important; }
+
+    /* ── Pills ───────────────────────────────────────────────── */
+    .pill-dark {
+      font-size: 13px;
+      padding: 6px 12px;
+      border: 1px solid var(--color-border);
+      border-radius: 2px;
+      color: var(--color-text-body);
+      display: inline-block;
+    }
+    .pill-dark:hover {
+      background: rgba(240,180,41,0.12);
+      border-color: var(--color-highlight);
+      color: var(--color-highlight) !important;
+    }
+    .pill-light {
+      font-size: 13px;
+      padding: 6px 12px;
+      border: 1px solid var(--color-border);
+      border-radius: 2px;
+      color: var(--color-text-body);
+      display: inline-block;
+    }
+    .pill-light:hover { border-color: var(--color-highlight); color: var(--color-highlight); }
+
+    /* ── Area tiles — solid navy surface, solid hover ──────── */
+    .area-tile {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: 3px;
+      padding: 10px 13px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--color-text-body);
+      text-decoration: none;
+    }
+    .area-tile:hover {
+      background: rgba(240,180,41,0.08);
+      border-color: var(--color-highlight);
+      color: var(--color-highlight) !important;
+    }
+
+    /* ── Footer links ─────────────────────────────────────────── */
+    .footer-link {
+      font-size: 14px;
+      padding: 5px 0;
+      opacity: 0.75;
+      color: #c8c0b8;
+      display: block;
+    }
+    .footer-link:hover { opacity: 1; color: var(--color-highlight) !important; }
+
+    /* ── Blog cards ────────────────────────────────────────────── */
+    .blog-card {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: 4px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .blog-card:hover { border-color: var(--color-highlight); background: rgba(240,180,41,0.06) !important; }
+
+    /* ── Row hover states — solid step up, no tint ──────────── */
+    .area-row:hover { background: rgba(240,180,41,0.08) !important; }
+    .area-row:hover span { color: var(--color-highlight) !important; }
+    .service-row:hover { background: #171f26 !important; border-left-color: var(--color-highlight) !important; }
+    .service-row:hover .svc-name { color: var(--color-highlight) !important; }
+    .job-row:hover { background: rgba(240,180,41,0.08) !important; }
+    .job-row:hover span[style*="color:"] { color: var(--color-highlight) !important; }
+
+    /* ── Accordions ─────────────────────────────────────────── */
+    details summary { cursor: pointer; list-style: none; }
+    details summary::-webkit-details-marker { display: none; }
+    .toc-link:hover { color: var(--color-accent) !important; }
+
+    /* ── Bullet list ────────────────────────────────────────── */
+    .bullet-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+    .bullet-list li {
+      font-size: 14px;
+      color: var(--color-text-body);
+      padding-left: 16px;
+      position: relative;
+      line-height: 1.4;
+    }
+    .bullet-list li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 7px;
+      width: 4px;
+      height: 4px;
+      border-radius: 1px;
+      background: var(--color-accent);
+      transform: rotate(45deg);
+    }
+
+    /* ── Placeholder (dark striped) ─────────────────────────── */
+    .placeholder {
+      background-color: #131e2a;
+      background-image: repeating-linear-gradient(135deg, #18253380 0 12px, #0e1620 12px 24px);
+      display: grid;
+      place-items: center;
+    }
+    .placeholder-sm {
+      background-color: #131e2a;
+      background-image: repeating-linear-gradient(135deg, #18253380 0 8px, #0e1620 8px 16px);
+      display: grid;
+      place-items: center;
+    }
+
+    /* ── Eyebrow — orange accent with left stripe ───────────── */
+    .eyebrow {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 600;
+      font-size: 13px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--color-accent);
+      border-left: 2px solid var(--color-accent);
+      padding-left: 8px;
+      display: inline-block;
+    }
+
+    /* ── Badge 24/7 ──────────────────────────────────────────── */
+    .badge-247 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 10px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: var(--color-cta);
+      color: #0f1215;
+      padding: 3px 7px;
+      border-radius: 2px;
+      display: inline-block;
+    }
+
+    /* ── Mono meta ───────────────────────────────────────────── */
+    .mono-meta {
+      font-family: 'Inter', monospace;
+      font-size: 11px;
+      color: var(--color-text-light);
+    }
+
+    /* ── Section header ──────────────────────────────────────── */
+    .section-header {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: 4px;
+      padding: 40px 34px;
+    }
+    textarea { resize: vertical; }
+
+    /* ── Contact form ────────────────────────────────────────── */
+    .wp-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--color-text-body);
+      margin-bottom: 6px;
+    }
+    .wp-input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--color-border);
+      border-radius: 3px;
+      background: var(--color-bg);
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      color: var(--color-dark);
+      outline: none;
+      box-sizing: border-box;
+    }
+    .wp-input:focus { border-color: var(--color-accent); }
+    .wp-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .wp-submit {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 13px 22px;
+      background: var(--color-cta);
+      color: #fff;
+      border: none;
+      border-radius: 3px;
+      cursor: pointer;
+      text-align: center;
+      width: 100%;
+    }
+    .wp-submit:hover { background: var(--color-cta-hover); }
+    .wp-call-block {
+      display: block;
+      background: var(--color-cta);
+      color: #fff;
+      border-radius: 4px;
+      padding: 22px 24px;
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+    .wp-call-block:hover { color: var(--color-highlight) !important; }
+    .wp-email-block {
+      display: block;
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: 4px;
+      padding: 20px 24px;
+      text-decoration: none;
+      color: var(--color-text-body);
+    }
+    .wp-area-tile {
+      background: var(--color-surface);
+      padding: 14px 16px;
+      text-decoration: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: 0.02em;
+      color: var(--color-dark);
+    }
+    .wp-area-tile span:last-child { color: var(--color-text-muted); }
+    .wp-facts { display: grid; gap: 14px; }
+    .wp-fact-label {
+      font-family: 'Inter', sans-serif;
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--color-text-muted);
+    }
+    .wp-fact-value { font-size: 14px; color: var(--color-text-body); line-height: 1.4; }
+    @media (max-width: 480px) { .wp-2col { grid-template-columns: 1fr; } }
+
+    /* ── Emergency bar — blue accent strip ─────────────── */
+    .wp-emergency-bar {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+      background: #1e2a35;
+      border: 1px solid #3a5068;
+      border-left: 3px solid var(--color-cta);
+      color: var(--color-dark);
+      border-radius: 3px;
+      padding: 11px 16px;
+      font-size: 14px;
+      margin-bottom: 12px;
+      text-decoration: none;
+      transition: border-color 0.15s;
+    }
+    .wp-emergency-bar:hover { border-color: var(--color-highlight); }
+    .wp-emergency-bar:hover .wp-emergency-text { color: var(--color-highlight); opacity: 1; }
+    .wp-emergency-badge {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      background: var(--color-cta);
+      color: #fff;
+      padding: 4px 9px;
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+    .wp-emergency-text { opacity: 0.80; flex: 1; color: var(--color-text-body); }
+    .wp-emergency-cta {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: 0.02em;
+      color: var(--color-accent);
+      margin-left: auto;
+      white-space: nowrap;
+    }
+
+    /* ── Emergency inline bar ────────────────────────────────── */
+    .wp-emergency-inline {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--color-surface);
+      border-radius: 3px;
+      padding: 14px 18px;
+      flex-wrap: wrap;
+    }
+    .wp-emergency-inline-text { font-size: 14px; color: var(--color-text-body); flex: 1; }
+    .wp-emergency-inline-btn {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: #fff;
+      background: var(--color-cta);
+      padding: 8px 16px;
+      border-radius: 3px;
+      white-space: nowrap;
+      text-decoration: none;
+      transition: color 0.12s, background 0.12s;
+    }
+    .wp-emergency-inline-btn:hover { background: var(--color-cta-hover); color: var(--color-highlight) !important; }
+
+    /* ── CTA bar ─────────────────────────────────────────────── */
+    .wp-cta-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    /* ── Mobile overrides ────────────────────────────────────── */
+    @media (max-width: 768px) {
+      .wp-emergency-bar {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: nowrap;
+        padding: 10px 14px;
+      }
+      .wp-emergency-text { display: none; }
+      .wp-emergency-cta { margin-left: 0; font-size: 14px; }
+      .wp-emergency-inline { flex-direction: column; align-items: flex-start; gap: 8px; }
+      .wp-emergency-inline-btn { align-self: stretch; text-align: center; }
+      .wp-cta-bar { flex-direction: column; align-items: flex-start; padding: 24px 20px !important; }
+      .wp-cta-bar > div:last-child { width: 100%; }
+      .wp-cta-bar .btn-call-lg, .wp-cta-bar .btn-email-xl { display: block; text-align: center; width: 100%; }
+      .section-card { padding: 20px 16px !important; border-radius: 4px !important; }
+      .section-header { padding: 22px 16px !important; border-radius: 4px !important; }
+      .card { border-radius: 4px !important; }
+      .blog-card { border-radius: 4px !important; }
+      .wp-hero-img-wrap { min-height: 220px !important; max-height: 260px !important; }
+      .wp-hero-img-wrap img { min-height: 220px !important; }
+      footer { padding: 24px 18px !important; border-radius: 4px !important; }
+      .btn-call-lg, .btn-email-lg { font-size: 15px !important; padding: 12px 16px !important; }
+      .btn-call-xl, .btn-email-xl { font-size: 15px !important; padding: 12px 16px !important; }
+      [style*="minmax(320px"] { grid-template-columns: 1fr !important; }
+      [style*="minmax(300px"] { grid-template-columns: 1fr !important; }
+      [style*="minmax(280px"] { grid-template-columns: 1fr !important; }
+      [style*="minmax(260px"] { grid-template-columns: 1fr !important; }
+      [style*="minmax(240px"] { grid-template-columns: 1fr !important; }
+      [style*="repeat(3, 1fr)"] { gap: 1px !important; }
+      .wp-hero-stats > div { padding: 12px 8px !important; }
+      .wp-hero-stats > div > :first-child { font-size: 21px !important; }
+      .wp-hero-stats > div > :last-child { font-size: 10px !important; }
+      .wp-contact-2col { grid-template-columns: 1fr !important; }
+      .btn-call-lg, .btn-call-xl, .btn-email-lg, .btn-email-xl { min-height: 44px; display: inline-flex !important; align-items: center; justify-content: center; }
+      .btn-call, .btn-email { min-height: 44px; display: inline-flex !important; align-items: center; justify-content: center; }
+      body { overflow-x: clip; }
+      body { padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px)); }
+    }
+
+    /* ── Mobile bottom bar ───────────────────────────────────── */
+    #wp-mobile-bar { display: none; }
+    @media (max-width: 768px) {
+      #wp-mobile-bar {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 150;
+        background: #07101a;
+        border-top: 1px solid var(--color-border);
+        box-shadow: 0 -4px 20px rgba(0,0,0,0.5);
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+      }
+      .wp-bar-btn {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        padding: 11px 8px;
+        font-family: 'Barlow Condensed', sans-serif;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        text-decoration: none;
+        min-height: 56px;
+        border-right: 1px solid var(--color-border);
+        color: var(--color-text-body);
+        transition: background 0.15s;
+      }
+      .wp-bar-btn:last-child { border-right: none; }
+      .wp-bar-btn:hover { color: #fff !important; }
+      .wp-bar-btn--call { background: var(--color-cta); color: #fff; }
+      .wp-bar-btn--call:hover { background: var(--color-cta-hover); color: var(--color-highlight) !important; }
+      .wp-bar-btn--text { background: #1e2a35; color: var(--color-text-body); }
+      .wp-bar-btn--text:hover { background: rgba(240,180,41,0.12); color: var(--color-highlight) !important; }
+      .wp-bar-btn--email { background: #1e2a35; color: var(--color-text-body); }
+      .wp-bar-btn--email:hover { background: rgba(240,180,41,0.12); color: var(--color-highlight) !important; }
+      .wp-bar-icon { line-height: 0; }
+    }
+
+    @media (max-width: 480px) {
+      h1 { font-size: clamp(28px, 9vw, 42px) !important; }
+      h2 { font-size: clamp(22px, 7vw, 32px) !important; }
+      .btn-call-lg, .btn-call-xl, .btn-email-lg, .btn-email-xl { display: block !important; text-align: center !important; width: 100% !important; }
+      p { font-size: 15px !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Mobile drawer overlay -->
+  <div id="wp-overlay" onclick="document.getElementById('wp-drawer').classList.remove('wp-drawer--open');this.classList.remove('wp-overlay--open')" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.65);z-index:199;backdrop-filter:blur(2px)"></div>
+
+  <!-- Mobile slide-out drawer — dark -->
+  <div id="wp-drawer" style="position:fixed;top:0;left:0;height:100%;width:280px;background:#1e2a35;z-index:200;transform:translateX(-100%);transition:transform 0.28s cubic-bezier(0.4,0,0.2,1);box-shadow:4px 0 32px rgba(0,0,0,0.6);display:flex;flex-direction:column;overflow-y:auto">
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:1px solid var(--color-border)">
+      <div style="display:flex;align-items:center;gap:10px">
+        <img src={business.logo} alt={`${business.name} logo`} width="70" height="33" style="display:block;flex-shrink:0;" loading="lazy" />
+      </div>
+      <button onclick="document.getElementById('wp-drawer').classList.remove('wp-drawer--open');document.getElementById('wp-overlay').classList.remove('wp-overlay--open')" style="background:none;border:1px solid var(--color-border);cursor:pointer;padding:6px;border-radius:3px;color:var(--color-text-body);line-height:0" aria-label="Close menu">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <nav style="display:flex;flex-direction:column;padding:12px 10px;gap:2px;flex:1">
+      <a href="/" class="wp-drawer-link">Home</a>
+      <a href="/about/" class="wp-drawer-link">About Us</a>
+      <a href="/services/" class="wp-drawer-link">Services</a>
+      <a href="/service-areas/" class="wp-drawer-link">Service Areas</a>
+      <a href="/contact/" class="wp-drawer-link">Contact</a>
+      <a href="/faq/" class="wp-drawer-link">FAQ</a>
+      <a href="/blog/" class="wp-drawer-link">Blog</a>
+    </nav>
+    <div style="padding:16px 18px;border-top:1px solid var(--color-border);display:flex;flex-direction:column;gap:10px">
+      <a href={`tel:${business.phoneTel}`} class="btn-call" style="text-align:center;display:block">Call {business.phone}</a>
+      <a href={`mailto:${business.email}?subject=Website%20Inquiry&body=%0A%0A---%0AMessage%20sent%20via%20${business.url}`} class="btn-email" style="text-align:center;display:block">Email Us</a>
+    </div>
+  </div>
+
+  <style>
+    .wp-drawer--open { transform: translateX(0) !important; }
+    .wp-overlay--open { display: block !important; }
+    .wp-drawer-link {
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--color-text-body);
+      text-decoration: none;
+      padding: 11px 14px;
+      border-radius: 3px;
+      display: block;
+      border-left: 2px solid transparent;
+    }
+    .wp-drawer-link:hover {
+      background: rgba(73,130,159,0.14);
+      border-left-color: var(--color-cta);
+      color: var(--color-dark);
+    }
+    .wp-burger {
+      display: none;
+      background: none;
+      border: 1px solid var(--color-border);
+      border-radius: 3px;
+      padding: 7px 10px;
+      cursor: pointer;
+      color: var(--color-text-body);
+      line-height: 0;
+    }
+    .wp-burger:hover { border-color: var(--color-accent); color: var(--color-dark); }
+    @media (max-width: 768px) {
+      .wp-burger { display: inline-flex; align-items: center; justify-content: center; }
+      .wp-desktop-nav { display: none !important; }
+      .wp-desktop-cta { display: none !important; }
+    }
+  </style>
+
+  <!-- ═══════════════════════════════════════════════════════
+       STICKY NAV — Full-width dark bar with orange-red left stripe
+       Structurally different from WePipe's floating rounded pill.
+       ═══════════════════════════════════════════════════════ -->
+  <div style="position:sticky;top:0;z-index:50;background:var(--color-bg);border-bottom:1px solid var(--color-border);">
+    <div style="max-width:1298px;margin:0 auto;display:flex;align-items:center;padding:10px 16px;gap:0;">
+
+      <!-- Brand identity: orange stripe + name -->
+      <a href="/" style="display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit;padding-right:20px;flex-shrink:0;">
+        <img src={business.logo} alt={`${business.name} logo`} width="434" height="168" style="display:block;flex-shrink:0;width:auto;height:60px;" loading="eager" />
+      </a>
+
+      <!-- Desktop nav — flat links with bottom-border hover -->
+      <nav class="wp-desktop-nav" style="display:flex;align-items:center;gap:0;flex:1 1 auto;min-width:0;">
+        <a href="/" class="nav-link">Home</a>
+        <a href="/services/" class="nav-link">Services</a>
+        <a href="/service-areas/" class="nav-link">Areas</a>
+        <a href="/about/" class="nav-link">About</a>
+        <a href="/faq/" class="nav-link">FAQ</a>
+        <a href="/blog/" class="nav-link">Blog</a>
+        <a href="/contact/" class="nav-link">Contact</a>
+      </nav>
+
+      <!-- Desktop CTA -->
+      <div class="wp-desktop-cta" style="display:flex;align-items:center;gap:8px;flex-shrink:0;">
+        <a href={`mailto:${business.email}?subject=Website%20Inquiry&body=%0A%0A---%0AMessage%20sent%20via%20${business.url}`} class="btn-email">Email</a>
+        <a href={`tel:${business.phoneTel}`} class="btn-call">Call {business.phone}</a>
+      </div>
+
+      <!-- Mobile burger -->
+      <button class="wp-burger" onclick="document.getElementById('wp-drawer').classList.add('wp-drawer--open');document.getElementById('wp-overlay').classList.add('wp-overlay--open')" aria-label="Open menu" style="margin-left:auto">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Emergency bar — orange-red left border accent -->
+  <div style="max-width:1298px;margin:0 auto;padding:12px 16px 0;">
+    <a href="/emergency/" class="wp-emergency-bar">
+      <span class="wp-emergency-badge">24/7 EMERGENCY</span>
+      <span class="wp-emergency-text">{business.name} answers nights, weekends, and holidays.</span>
+      <span class="wp-emergency-cta">Call {business.phone} &rarr;</span>
+    </a>
+  </div>
+
+  <!-- Page content -->
+  <div style="max-width:1298px;margin:0 auto;padding:12px 16px 24px">
+    <slot />
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════
+       FOOTER — Dark charcoal with orange accent top stripe
+       ═══════════════════════════════════════════════════════ -->
+  <div style="max-width:1298px;margin:12px auto 0;padding:0 16px 24px">
+    <footer style="background:#07101a;border:1px solid var(--color-border);border-top:3px solid var(--color-cta);border-radius:4px;padding:40px 34px">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:28px;margin-bottom:30px">
+
+        <div>
+          <div style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:22px;letter-spacing:0.04em;text-transform:uppercase;color:var(--color-dark);margin-bottom:4px;">{business.shortName}</div>
+          <div style="font-size:12px;color:var(--color-text-muted);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:16px;">{business.serviceType} &middot; {business.address.city}</div>
+          <p style="margin:0 0 14px;font-size:14px;line-height:1.6;color:var(--color-text-body);">{business.address.city}, {business.address.state} &middot; Serving {business.serviceArea}</p>
+          <a href={`tel:${business.phoneTel}`} style="color:var(--color-accent-light);font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:17px;letter-spacing:0.02em;display:block;margin-bottom:4px">{business.phone}</a>
+          <a href={`mailto:${business.email}?subject=Website%20Inquiry&body=%0A%0A---%0AMessage%20sent%20via%20${business.url}`} style="color:var(--color-text-body);font-size:13px">{business.email}</a>
+        </div>
+
+        <div>
+          <div style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:var(--color-accent);margin-bottom:12px;border-bottom:1px solid var(--color-border);padding-bottom:8px;">SERVICES</div>
+          <a href="/services/drain-cleaning/" class="footer-link">Drain Cleaning</a>
+          <a href="/services/pipe-repair/" class="footer-link">Pipe Repair</a>
+          <a href="/services/sewer-repair/" class="footer-link">Sewer Repair</a>
+          <a href="/services/water-heater/" class="footer-link">Water Heater</a>
+          <a href="/emergency/" class="footer-link">24/7 Emergency</a>
+          <a href="/services/" class="footer-link">All services &rarr;</a>
+        </div>
+
+        <div>
+          <div style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:var(--color-accent);margin-bottom:12px;border-bottom:1px solid var(--color-border);padding-bottom:8px;">THE BRONX</div>
+          <a href="/service-areas/mott-haven/" class="footer-link">Mott Haven</a>
+          <a href="/service-areas/fordham/" class="footer-link">Fordham</a>
+          <a href="/service-areas/riverdale/" class="footer-link">Riverdale</a>
+          <a href="/service-areas/tremont/" class="footer-link">Tremont</a>
+          <a href="/service-areas/pelham-bay/" class="footer-link">Pelham Bay</a>
+          <a href="/service-areas/" class="footer-link">All areas &rarr;</a>
+        </div>
+
+        <div>
+          <div style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:var(--color-accent);margin-bottom:12px;border-bottom:1px solid var(--color-border);padding-bottom:8px;">COMPANY</div>
+          <a href="/about/" class="footer-link">About Vinny's</a>
+          <a href="/faq/" class="footer-link">FAQ</a>
+          <a href="/blog/" class="footer-link">Blog</a>
+          <a href="/contact/" class="footer-link">Contact</a>
+          <a href="/residential/" class="footer-link">Residential</a>
+          <a href="/commercial/" class="footer-link">Commercial</a>
+          <a href="/privacy-policy/" class="footer-link">Privacy policy</a>
+        </div>
+
+      </div>
+      <div style="border-top:1px solid var(--color-border);padding-top:20px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--color-text-muted);">
+        <div>&copy; {new Date().getFullYear()} {business.name}</div>
+        <div>{business.hours}</div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Mobile sticky bottom bar -->
+  <div id="wp-mobile-bar" role="navigation" aria-label="Contact actions">
+    <a href={`tel:${business.phoneTel}`} class="wp-bar-btn wp-bar-btn--call">
+      <span class="wp-bar-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.07 11.9 19.79 19.79 0 0 1 1 3.38 2 2 0 0 1 2.96 1.21h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L7.09 9a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7a2 2 0 0 1 1.72 2.03z"/></svg>
+      </span>
+      Call
+    </a>
+    <a href={`sms:${business.phoneTel}`} class="wp-bar-btn wp-bar-btn--text">
+      <span class="wp-bar-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      </span>
+      Text
+    </a>
+    <a href={`mailto:${business.email}?subject=Website%20Inquiry&body=%0A%0A---%0AMessage%20sent%20via%20${business.url}`} class="wp-bar-btn wp-bar-btn--email">
+      <span class="wp-bar-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      </span>
+      Email
+    </a>
+  </div>
+
+</body>
+</html>

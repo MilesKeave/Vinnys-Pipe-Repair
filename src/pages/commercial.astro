@@ -1,0 +1,198 @@
+---
+import Base from '../layouts/Base.astro';
+import jobsData from '../data/jobs.json';
+import business from '../data/business.json';
+import services from '../data/services.json';
+
+const commercialJobs = (jobsData.jobs as any[]).filter(
+  (j) => j.commercial === true && j.published !== false
+);
+
+const faqs = [
+  {
+    q: "Do you work directly with general contractors?",
+    a: "Yes. Most of our commercial work is scheduled and coordinated through the GC. We communicate directly with the site super on inspection timing, schedule conflicts, and sequencing with other trades. We're set up to receive a scope, give a number fast, and show up when we're needed."
+  },
+  {
+    q: `What types of commercial projects do you handle?`,
+    a: `Multi-family building drain cleaning and main line maintenance, commercial kitchen drain service, water heater replacement for apartment complexes, boiler repair and installation, tenant improvement plumbing for retail and office buildouts, and emergency response for property managers and building supers. We work in occupied buildings and coordinate access with management.`
+  },
+  {
+    q: `Do you offer recurring drain maintenance for apartment buildings?`,
+    a: `Yes. Multi-family buildings with recurring drain backups benefit from scheduled main line cleaning rather than reactive service calls. We can scope the main, identify chronic blockage points, and set up a maintenance schedule that reduces emergency calls. Property managers in the Bronx and Westchester can reach us directly.`
+  },
+  {
+    q: `How do you handle emergency calls for commercial properties?`,
+    a: `24/7. Property managers and building supers call the same number as everyone else — ${business.phone}. We ask what's happening, give an honest assessment of timing and cost, and dispatch. Active water emergencies in occupied buildings get prioritized. We've worked in Bronx six-stories and Westchester multi-family at 2am — it's not unusual for us.`
+  },
+  {
+    q: `Are you insured for commercial plumbing work?`,
+    a: `Yes — fully insured. Certificates of insurance available on request. We carry general liability coverage and can provide documentation before a job starts.`
+  }
+];
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": business.url },
+    { "@type": "ListItem", "position": 2, "name": "Commercial Work", "item": `${business.url}/commercial/` }
+  ]
+};
+
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": `Commercial ${business.serviceType} Contractor in ${business.serviceArea}`,
+  "description": `Commercial plumbing contractor in ${business.serviceArea}. Multi-family building drain maintenance, tenant improvements, commercial kitchen drain service, boiler and water heater work, and 24/7 emergency response for GCs and property managers.`,
+  "provider": {
+    "@type": business.schemaType,
+    "@id": `${business.url}/#business`,
+    "name": business.name,
+    "telephone": business.phoneTel,
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": business.address.street,
+      "addressLocality": business.address.city,
+      "addressRegion": business.address.state,
+      "postalCode": business.address.zip,
+      "addressCountry": "US"
+    }
+  },
+  "areaServed": business.areasServed.map((a: string) => ({ "@type": "Place", "name": a })),
+  "offers": {
+    "@type": "Offer",
+    "name": "Free estimate",
+    "price": "0",
+    "priceCurrency": "USD",
+    "description": `Free estimate for commercial ${business.serviceType.toLowerCase()} in ${business.serviceArea}`
+  }
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": faqs.map(faq => ({
+    "@type": "Question",
+    "name": faq.q,
+    "acceptedAnswer": { "@type": "Answer", "text": faq.a }
+  }))
+};
+---
+<Base
+  title={`Commercial ${business.serviceType} Contractor in ${business.serviceArea} | ${business.name}`}
+  description={`Commercial plumber in ${business.serviceArea}. Multi-family drain maintenance, tenant improvements, emergency response for GCs and property managers. ${business.name} — call ${business.phone}.`}
+  canonical={`${business.url}/commercial/`}
+  schema={[breadcrumbSchema, serviceSchema, faqSchema]}
+>
+
+  <!-- Breadcrumb -->
+  <nav style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--color-text-light); margin-bottom: 16px;">
+    <a href="/" style="color: var(--color-text-light);">Home</a>
+    <span style="margin: 0 6px;">/</span>
+    <span style="color: var(--color-text-body);">Commercial Work</span>
+  </nav>
+
+  <!-- Hero -->
+  <section class="section-card" style="padding: clamp(28px, 4vw, 52px); margin-bottom: 12px;">
+    <div class="eyebrow" style="margin-bottom: 14px;">{business.serviceArea.toUpperCase()} &middot; GC &amp; PROPERTY MANAGER WORK</div>
+    <h1 style="font-size: clamp(26px, 4vw, 40px); font-weight: 800; line-height: 1.1; letter-spacing: -0.03em; margin: 0 0 18px; max-width: 26ch;">Commercial Plumber & Drain Cleaning in the Bronx & Westchester</h1>
+    <p style="font-size: 17px; color: var(--color-text-body); line-height: 1.65; margin: 0 0 16px; max-width: 64ch;">{business.name} handles commercial plumbing for general contractors, developers, and property managers across {business.serviceArea}. Multi-family building drain maintenance, main line cleaning, commercial kitchen drain service, water heater and boiler work, tenant improvement plumbing, and 24/7 emergency response.</p>
+    <p style="font-size: 16px; color: var(--color-text-body); line-height: 1.65; margin: 0 0 24px; max-width: 64ch;">We coordinate directly with building supers on access, riser shutoffs, and scheduling around tenants. For GC work, we respond to scope requests fast, show up when we say we will, and don't create problems on a job site. COI available on request.</p>
+    <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+      <a href={`tel:${business.phoneTel}`} class="btn-call-lg">Call {business.phone}</a>
+      <a href="/contact/" class="btn-email-lg">Send us your scope</a>
+    </div>
+  </section>
+
+  <!-- Credentials bar -->
+  {/* LICENSED cell hidden until license number confirmed with client */}
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1px; background: var(--color-border); border-radius: 14px; overflow: hidden; margin-bottom: 12px;">
+    <div style="background: var(--color-surface); padding: 18px 20px;">
+      <div style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: var(--color-accent); letter-spacing: 0.08em; margin-bottom: 6px;">INSURED</div>
+      <div style="font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 14px; color: var(--color-dark);">Fully insured</div>
+      <div style="font-size: 13px; color: var(--color-text-muted); margin-top: 3px;">Certificates of insurance available on request</div>
+    </div>
+    <div style="background: var(--color-surface); padding: 18px 20px;">
+      <div style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: var(--color-accent); letter-spacing: 0.08em; margin-bottom: 6px;">RESPONSE</div>
+      <div style="font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 14px; color: var(--color-dark);">Same-day in core areas</div>
+      <div style="font-size: 13px; color: var(--color-text-muted); margin-top: 3px;">Based in {business.address.city}</div>
+    </div>
+  </div>
+
+  <!-- Service hub links -->
+  {/* ONBOARDING: Add commercial sub-pages for major categories once content exists */}
+  <section class="section-card" style="padding: 32px 28px; margin-bottom: 12px;">
+    <h2 style="font-size: 19px; font-weight: 800; margin: 0 0 6px; letter-spacing: -0.02em;">Commercial services</h2>
+    <p style="font-size: 14px; color: var(--color-text-muted); margin: 0 0 18px;">Each page covers that service in detail with real job stories and area-by-area links.</p>
+    <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+      {(services as any[]).filter((s: any) => s.slug !== 'emergency-service').map((svc: any) => (
+        <a href={`/services/${svc.slug}/`} class="pill-light">{svc.name}</a>
+      ))}
+    </div>
+  </section>
+
+  <!-- Commercial job stories -->
+  {commercialJobs.length > 0 && (
+    <section class="section-card" style="padding: 32px 28px; margin-bottom: 12px;">
+      <h2 style="font-size: 19px; font-weight: 800; margin: 0 0 6px; letter-spacing: -0.02em;">Commercial work across {business.serviceArea}</h2>
+      <p style="font-size: 14px; color: var(--color-text-muted); margin: 0 0 18px;">Real jobs, each with a full project write-up.</p>
+      <div style="display: grid; gap: 1px; background: var(--color-border); border-radius: 10px; overflow: hidden;">
+        {commercialJobs.map((job: any) => (
+          <a href={`/service-areas/${job.areaSlug}/${job.jobSlug}/`} class="job-row" style="background: var(--color-surface); padding: 16px 18px; text-decoration: none; display: block;">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 5px;">
+              <div style="display: flex; align-items: center; gap: 8px;">
+                <span style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; background: var(--color-bg); color: var(--color-accent); padding: 3px 7px; border-radius: 4px; letter-spacing: 0.06em;">{job.tag}</span>
+                <span style="font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 14px; color: var(--color-dark);">{job.title}</span>
+              </div>
+              <span style="font-size: 14px; color: var(--color-text-light); flex-shrink: 0;">&rarr;</span>
+            </div>
+            <div style="font-size: 13px; color: var(--color-text-muted); line-height: 1.45;">{job.teaser}</div>
+          </a>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <!-- FAQs -->
+  <section class="section-card" style="padding: 32px 28px; margin-bottom: 12px;">
+    <h2 style="font-size: 19px; font-weight: 800; margin: 0 0 20px; letter-spacing: -0.02em;">Common questions from GCs and property managers</h2>
+    <div style="display: grid; gap: 18px;">
+      {faqs.map((faq) => (
+        <div>
+          <h3 style="font-size: 15px; font-weight: 700; margin: 0 0 6px;">{faq.q}</h3>
+          <p style="font-size: 14px; color: var(--color-text-body); line-height: 1.6; margin: 0;">{faq.a}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Back links -->
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; margin-bottom: 12px;">
+    <a href="/services/" style="display: flex; align-items: center; gap: 12px; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 14px; padding: 18px 20px; text-decoration: none; color: inherit;">
+      <span style="font-size: 20px; color: var(--color-accent);">&rarr;</span>
+      <div>
+        <div style="font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 14px; color: var(--color-dark);">All services</div>
+        <div style="font-size: 13px; color: var(--color-text-muted); margin-top: 2px;">Full scope of what we do</div>
+      </div>
+    </a>
+    <a href="/residential/" style="display: flex; align-items: center; gap: 12px; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 14px; padding: 18px 20px; text-decoration: none; color: inherit;">
+      <span style="font-size: 20px; color: var(--color-accent);">&rarr;</span>
+      <div>
+        <div style="font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 14px; color: var(--color-dark);">Residential work</div>
+        <div style="font-size: 13px; color: var(--color-text-muted); margin-top: 2px;">Homeowner and landlord jobs</div>
+      </div>
+    </a>
+  </div>
+
+  <!-- CTA -->
+  <div style="background: var(--color-link); color: var(--color-surface); border-radius: 18px; padding: 40px 34px; text-align: center;">
+    <h2 style="font-size: clamp(20px, 3vw, 28px); font-weight: 800; margin: 0 0 10px; letter-spacing: -0.02em;">Working with a GC or managing a commercial property?</h2>
+    <p style="font-size: 15px; opacity: 0.85; margin: 0 0 22px; max-width: 52ch; margin-left: auto; margin-right: auto;">Send us the scope or call. We'll tell you what we need to give you a number.</p>
+    <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+      <a href={`tel:${business.phoneTel}`} class="btn-call-xl">Call {business.phone}</a>
+      <a href="/contact/" class="btn-email-xl">Send us your scope</a>
+    </div>
+  </div>
+
+</Base>

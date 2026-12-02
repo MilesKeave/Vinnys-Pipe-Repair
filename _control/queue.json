@@ -1,0 +1,56 @@
+{
+  "_comment": "Orchestration manifest for VinnysPipeRepair. Read by root skills only. Not used by the Astro build.",
+  "project": "vinnyspiperepair",
+  "name": "Vinny's Pipe Repair & Drain Cleaning",
+  "url": "https://www.vinnyspiperepairdraincleaning.com",
+  "status": "in-progress",
+  "absolutePath": "/Users/mileskeaveny/SEOManagedWebsites/VinnysPipeRepair",
+  "ga4Script": "scripts/ga4-pull.js",
+  "gscScript": "scripts/gsc-pull.js",
+  "envFile": ".env.local",
+  "envConfigured": false,
+
+  "jobsData": {
+    "file": "src/data/jobs.json",
+    "format": "json-wrapped",
+    "arrayPath": "jobs",
+    "publishedField": "published",
+    "idFields": ["areaSlug", "jobSlug"],
+    "note": "7 entries, all published as of 2026-11-18. All in Bronx area. Schema matches WePipe plus commercial: bool and publishedDate fields."
+  },
+
+  "gbpData": {
+    "file": "src/data/gbp-posts.json",
+    "format": "json-wrapped",
+    "arrayPath": "weeklyJobStories",
+    "postedField": "posted",
+    "postedDateField": "postedDate",
+    "note": "Two streams: weeklyJobStories[] and monthlyUpdates[]. 1 weekly + 1 monthly entry. Also has gbp-service-posts.json with 3 service spotlight posts."
+  },
+
+  "blogData": {
+    "file": "src/data/blog-queue.json",
+    "format": "json-wrapped",
+    "arrayPath": "posts",
+    "postedField": "posted",
+    "note": "2 staged posts."
+  },
+
+  "historyLogs": {
+    "gbpLog": "_control/gbp-log.json",
+    "contentLog": "_control/content-log.json",
+    "ideas": "_control/ideas.json"
+  },
+
+  "knownIssues": [
+    ".env.local not configured — ga4-pull and gsc-pull will fail until credentials are added",
+    "Site is in-progress, not yet deployed — skip content rollout workloads until status is updated to live"
+  ],
+
+  "thresholds": {
+    "jobsLow": 3,
+    "gbpLow": 2
+  },
+
+  "workloadLog": []
+}

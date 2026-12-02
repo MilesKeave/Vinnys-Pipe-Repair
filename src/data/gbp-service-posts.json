@@ -1,0 +1,36 @@
+{
+  "_comment": "ONBOARDING: Rotating GBP service spotlight posts. One per service, cycle through monthly. Set posted:true when published.",
+
+  "servicePosts": [
+    {
+      "service": "Service One",
+      "targetMonth": "Month 1",
+      "photo": null,
+      "body": "SPOTLIGHT COPY for Service One — 2–3 sentences. What it is, common situation, why to call us. End with phone number.",
+      "buttonLabel": "Learn about Service One",
+      "buttonUrl": "/services/service-one/",
+      "posted": false,
+      "postedDate": null
+    },
+    {
+      "service": "Service Two",
+      "targetMonth": "Month 2",
+      "photo": null,
+      "body": "SPOTLIGHT COPY for Service Two — 2–3 sentences.",
+      "buttonLabel": "Learn about Service Two",
+      "buttonUrl": "/services/service-two/",
+      "posted": false,
+      "postedDate": null
+    },
+    {
+      "service": "Emergency Service",
+      "targetMonth": "Month 3",
+      "photo": null,
+      "body": "EMERGENCY SERVICE SPOTLIGHT — remind followers that 24/7 emergency coverage exists. What counts as an emergency. Phone number.",
+      "buttonLabel": "24/7 emergency service",
+      "buttonUrl": "/emergency/",
+      "posted": false,
+      "postedDate": null
+    }
+  ]
+}

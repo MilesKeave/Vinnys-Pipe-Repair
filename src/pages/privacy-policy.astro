@@ -1,0 +1,74 @@
+---
+import Base from '../layouts/Base.astro';
+import business from '../data/business.json';
+---
+<Base
+  title={`Privacy Policy | ${business.name}`}
+  description={`Privacy policy for ${new URL(business.url).hostname} — how ${business.name} collects, uses, and protects information submitted through this website.`}
+  canonical={`${business.url}/privacy-policy/`}
+  robots="noindex, follow"
+>
+
+  <div style="max-width: 720px; margin: 0 auto; padding: 64px 24px 80px;">
+
+    <p style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--color-text-muted); text-transform: uppercase; letter-spacing: 0.08em; margin: 0 0 12px;">Legal</p>
+    <h1 style="font-size: clamp(26px, 5vw, 38px); font-weight: 800; letter-spacing: -0.02em; margin: 0 0 8px;">Privacy Policy</h1>
+    <p style="font-size: 14px; color: var(--color-text-muted); margin: 0 0 48px;">Last updated: November 3, 2026</p>
+
+    <div style="font-size: 16px; line-height: 1.75; color: var(--color-dark);">
+
+      <p>This privacy policy explains how {business.name} ("we," "us") collects, uses, and handles information when you visit <strong>{new URL(business.url).hostname}</strong> or submit a contact request through the site.</p>
+
+      <h2 style="font-size: 20px; font-weight: 800; margin: 40px 0 12px; letter-spacing: -0.01em;">Information we collect</h2>
+
+      <h3 style="font-size: 16px; font-weight: 700; margin: 28px 0 8px;">Contact form submissions</h3>
+      <p>When you submit the contact form on this site, we collect the information you provide — your name, phone number, email address, and the message you write. This information is sent directly to {business.name} via email and is used only to respond to your inquiry. We do not store form submissions in a database or share them with third parties.</p>
+
+      <h3 style="font-size: 16px; font-weight: 700; margin: 28px 0 8px;">Analytics (Google Analytics 4)</h3>
+      <p>This site uses Google Analytics 4 (GA4) to collect anonymized information about how visitors use the site — pages visited, time on page, device type, and general location (city/region level). GA4 sets cookies in your browser to track sessions. This data is used to understand which content is useful and to improve the site. We do not use GA4 data to identify individual visitors or combine it with personal information from contact form submissions.</p>
+      <p>You can opt out of Google Analytics tracking by installing the <a href="https://tools.google.com/dlpage/gaoptout" style="color: var(--color-link);">Google Analytics Opt-out Browser Add-on</a> or by adjusting your browser's cookie settings.</p>
+
+      <h3 style="font-size: 16px; font-weight: 700; margin: 28px 0 8px;">Phone calls</h3>
+      <p>If you call us directly at <a href={`tel:${business.phoneTel}`} style="color: var(--color-link);">{business.phone}</a>, we collect your phone number and any information you provide during the call. This is used only to respond to your service request.</p>
+
+      <h2 style="font-size: 20px; font-weight: 800; margin: 40px 0 12px; letter-spacing: -0.01em;">How we use your information</h2>
+      <ul style="padding-left: 20px; margin: 0 0 16px;">
+        <li style="margin-bottom: 8px;">To respond to your service inquiry or estimate request</li>
+        <li style="margin-bottom: 8px;">To schedule and perform work</li>
+        <li style="margin-bottom: 8px;">To follow up on completed work when relevant</li>
+        <li style="margin-bottom: 8px;">To understand how the site is used (via GA4 analytics)</li>
+      </ul>
+      <p>We do not sell, rent, or share your personal information with third parties for marketing purposes. We do not run an email newsletter or marketing list.</p>
+
+      <h2 style="font-size: 20px; font-weight: 800; margin: 40px 0 12px; letter-spacing: -0.01em;">Cookies</h2>
+      <p>This site uses cookies set by Google Analytics 4. These cookies track anonymous usage data (pages visited, session duration, device type). No cookies are set for advertising or retargeting purposes. By using this site, you consent to the use of these analytics cookies. You can disable cookies in your browser settings at any time.</p>
+
+      <h2 style="font-size: 20px; font-weight: 800; margin: 40px 0 12px; letter-spacing: -0.01em;">Data retention</h2>
+      <p>Contact form submissions are retained in our email inbox for as long as necessary to manage the customer relationship. GA4 analytics data is retained for 14 months per Google's default retention settings. You may request deletion of your personal information by contacting us at the address below.</p>
+
+      <h2 style="font-size: 20px; font-weight: 800; margin: 40px 0 12px; letter-spacing: -0.01em;">Third-party services</h2>
+      <p>This site uses the following third-party services that may process data as part of normal site operation:</p>
+      <ul style="padding-left: 20px; margin: 0 0 16px;">
+        <li style="margin-bottom: 8px;"><strong>Google Analytics 4</strong> — anonymized site usage analytics (<a href="https://policies.google.com/privacy" style="color: var(--color-link);">Google Privacy Policy</a>)</li>
+        <li style="margin-bottom: 8px;"><strong>Vercel</strong> — site hosting and delivery (<a href="https://vercel.com/legal/privacy-policy" style="color: var(--color-link);">Vercel Privacy Policy</a>)</li>
+        <li style="margin-bottom: 8px;"><strong>Formspree</strong> — contact form processing (<a href="https://formspree.io/legal/privacy-policy" style="color: var(--color-link);">Formspree Privacy Policy</a>)</li>
+      </ul>
+
+      <h2 style="font-size: 20px; font-weight: 800; margin: 40px 0 12px; letter-spacing: -0.01em;">Your rights</h2>
+      <p>You may request to access, correct, or delete personal information we hold about you at any time. To make a request, contact us by email or phone. We will respond within a reasonable timeframe.</p>
+
+      <h2 style="font-size: 20px; font-weight: 800; margin: 40px 0 12px; letter-spacing: -0.01em;">Changes to this policy</h2>
+      <p>If we make material changes to this policy, we will update the date at the top of this page. Continued use of the site after changes are posted constitutes acceptance of the updated policy.</p>
+
+      <h2 style="font-size: 20px; font-weight: 800; margin: 40px 0 12px; letter-spacing: -0.01em;">Contact</h2>
+      <p>
+        {business.name}<br />
+        {business.address.street}, {business.address.city}, {business.address.state} {business.address.zip}<br />
+        <a href={`tel:${business.phoneTel}`} style="color: var(--color-link);">{business.phone}</a><br />
+        <a href={`mailto:${business.email}`} style="color: var(--color-link);">{business.email}</a>
+      </p>
+
+    </div>
+  </div>
+
+</Base>

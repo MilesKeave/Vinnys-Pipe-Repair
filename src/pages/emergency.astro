@@ -1,0 +1,171 @@
+---
+import Base from '../layouts/Base.astro';
+import business from '../data/business.json';
+
+const emergencyList = [
+  { title: "Burst pipe", body: "Water spraying from a wall, ceiling, or under a sink. Shut off the main immediately and call — every minute of flow is damage." },
+  { title: "No heat (boiler down)", body: "Boiler won't fire or pressure dropped to zero. Especially urgent nights and weekends in winter." },
+  { title: "Sewer backup", body: "Sewage coming up through floor drains, toilets, or tub drains. A blocked main line — not something that waits until Monday." },
+  { title: "No hot water", body: "Water heater failure leaving tenants or a household without hot water. We carry common tank and tankless parts on the truck." },
+  { title: "Gas smell near boiler or water heater", body: "Get everyone out, don't touch switches, call Con Edison then call us. We handle the plumbing side of the reconnect." },
+  { title: "Flooded basement", body: "Active water intrusion from a failed pipe, broken drain, or failed sump. We stop the source and assess the damage." },
+  { title: "Frozen and burst pipes", body: "Bronx winters crack pipes inside walls. If water won't run after a cold snap, call before it thaws and floods." },
+  { title: "Main shutoff won't close", body: "Corroded or seized main valve that can't isolate the building. We carry gate valves and ball valves on the truck." }
+];
+
+const emergencySteps = [
+  { n: "01", title: "Shut off the water main", body: "Every Bronx building has a main shutoff — usually in the basement near the meter. Closing it stops water damage immediately." },
+  { n: "02", title: "Call, don't email", body: "After hours, email waits until morning. The phone reaches us directly. A real person picks up." },
+  { n: "03", title: "Tell us what you see", body: "What's happening, where, what it sounds/smells/looks like. It saves time on site." },
+  { n: "04", title: "Get the price first", body: "We quote the after-hours call before we leave. You decide, then we roll." }
+];
+
+// ONBOARDING: Replace with real FAQs about your after-hours pricing and policies
+const emergencyFaqs = [
+  { q: "What does an after-hours call cost?", a: "More than a weekday visit — we won't pretend otherwise. You get the number on the phone before we dispatch, and it doesn't change when we arrive." },
+  { q: "Is there a call-out fee even if you can't fix it that night?", a: "There's a diagnostic charge for the trip, which we credit toward the repair if you book it with us." },
+  { q: `Do you cover all of ${business.serviceArea} at night?`, a: `Yes, though areas closer to ${business.address.city} are faster. Call and ask about your specific location.` },
+  { q: "Can property managers set up priority response?", a: "Yes. We hold service agreements for multi-family and commercial buildings with agreed after-hours rates and response times." }
+];
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": business.url },
+    { "@type": "ListItem", "position": 2, "name": "24/7 Emergency Service", "item": `${business.url}/emergency/` }
+  ]
+};
+
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": `24/7 Emergency ${business.serviceType} Service`,
+  "description": `24/7 emergency ${business.serviceType.toLowerCase()} service in ${business.serviceArea}. ${business.name} answers nights, weekends and holidays.`,
+  "provider": {
+    "@type": business.schemaType,
+    "@id": `${business.url}/#business`,
+    "name": business.name,
+    "telephone": business.phoneTel,
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": business.address.street,
+      "addressLocality": business.address.city,
+      "addressRegion": business.address.state,
+      "postalCode": business.address.zip,
+      "addressCountry": "US"
+    }
+  },
+  "areaServed": business.areasServed.map((a: string) => ({ "@type": "Place", "name": a })),
+  "offers": {
+    "@type": "Offer",
+    "name": "After-hours emergency service",
+    "description": "After-hours rate quoted before dispatch — price confirmed on the phone before we leave"
+  },
+  "hoursAvailable": {
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
+    "opens": "00:00",
+    "closes": "23:59"
+  }
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": emergencyFaqs.map(faq => ({
+    "@type": "Question",
+    "name": faq.q,
+    "acceptedAnswer": { "@type": "Answer", "text": faq.a }
+  }))
+};
+---
+<Base
+  title={`Emergency ${business.serviceType} ${business.serviceArea} — 24/7 | ${business.name}`}
+  description={`Emergency ${business.serviceType.toLowerCase()} service in ${business.serviceArea}. We answer 24/7, nights, weekends and holidays. After-hours rate quoted before dispatch. Call ${business.phone}.`}
+  canonical={`${business.url}/emergency/`}
+  schema={[breadcrumbSchema, serviceSchema, faqSchema]}
+>
+
+  <!-- Breadcrumb -->
+  <nav style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--color-text-light); margin-bottom: 16px;">
+    <a href="/" style="color: var(--color-text-light);">Home</a>
+    <span style="margin: 0 6px;">/</span>
+    <span style="color: var(--color-text-body);">24/7 Emergency Service</span>
+  </nav>
+
+  <!-- Dark hero -->
+  <section style="background: #0a1f33; color: var(--color-dark); border-radius: 18px; padding: clamp(32px, 5vw, 56px); margin-bottom: 12px;">
+    <div class="eyebrow" style="color: var(--color-accent-light); margin-bottom: 14px;">NIGHTS &middot; WEEKENDS &middot; HOLIDAYS</div>
+    {/* ONBOARDING: Write a compelling H1 for the specific service type emergency */}
+    <h1 style="font-size: clamp(28px, 5vw, 46px); font-weight: 800; line-height: 1.1; letter-spacing: -0.03em; margin: 0 0 16px; max-width: 24ch;">We answer when it can't wait until morning.</h1>
+    <p style="font-size: 17px; opacity: 0.85; line-height: 1.65; margin: 0 0 28px; max-width: 54ch;">Burst pipes, sewer backups, no heat, no hot water — Vinny answers. A real person picks up. We give you the after-hours rate on the phone before we leave. No surprises when we arrive.</p>
+    <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+      <a href={`tel:${business.phoneTel}`} class="btn-call-xl">Call {business.phone}</a>
+      <a href={`mailto:${business.email}?subject=Emergency%20Inquiry&body=%0A%0A---%0AMessage%20sent%20via%20${business.url}`} class="btn-email-xl">Email us</a>
+    </div>
+  </section>
+
+  <!-- Emergency list -->
+  <section class="section-card" style="padding: 34px; margin-bottom: 12px;">
+    <h2 style="font-size: clamp(18px, 2.5vw, 24px); font-weight: 800; margin: 0 0 20px; letter-spacing: -0.02em;">Call us right now for</h2>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1px; background: var(--color-border); border-radius: 12px; overflow: hidden;">
+      {emergencyList.map((item) => (
+        <div style="background: var(--color-surface); padding: 16px 18px;">
+          <div style="font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 15px; color: var(--color-dark); margin-bottom: 4px;">{item.title}</div>
+          <div style="font-size: 13px; color: var(--color-text-muted); line-height: 1.4;">{item.body}</div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Two-up: steps + faqs -->
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; margin-bottom: 12px;">
+    <div class="section-card" style="padding: 32px 28px;">
+      <h2 style="font-size: 20px; font-weight: 800; margin: 0 0 20px; letter-spacing: -0.02em;">While you wait for us</h2>
+      <div style="display: grid; gap: 16px;">
+        {emergencySteps.map((step) => (
+          <div style="display: flex; gap: 14px; align-items: flex-start;">
+            <div style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 500; color: var(--color-accent); flex-shrink: 0; padding-top: 2px;">{step.n}</div>
+            <div>
+              <div style="font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 15px; margin-bottom: 4px;">{step.title}</div>
+              <div style="font-size: 14px; color: var(--color-text-body); line-height: 1.55;">{step.body}</div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+    <div class="section-card" style="padding: 32px 28px;">
+      <h2 style="font-size: 20px; font-weight: 800; margin: 0 0 20px; letter-spacing: -0.02em;">After-hours, straight answers</h2>
+      <div style="display: grid; gap: 18px;">
+        {emergencyFaqs.map((faq) => (
+          <div>
+            <div style="font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 15px; margin-bottom: 6px;">{faq.q}</div>
+            <div style="font-size: 14px; color: var(--color-text-body); line-height: 1.6;">{faq.a}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <!-- Related services -->
+  <section class="section-card" style="padding: 32px 28px; margin-bottom: 12px;">
+    <h2 style="font-size: 18px; font-weight: 800; margin: 0 0 16px; letter-spacing: -0.02em;">Related services</h2>
+    <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+      <a href="/services/pipe-repair/" class="pill-light">Pipe Repair</a>
+      <a href="/services/sewer-repair/" class="pill-light">Sewer Repair</a>
+      <a href="/services/boiler-service/" class="pill-light">Boiler Service</a>
+      <a href="/services/water-heater/" class="pill-light">Water Heater</a>
+      <a href="/services/drain-cleaning/" class="pill-light">Drain Cleaning</a>
+      <a href="/services/" class="pill-light">All services &rarr;</a>
+    </div>
+  </section>
+
+  <!-- Bottom CTA -->
+  <div style="background: var(--color-link); color: var(--color-surface); border-radius: 18px; padding: 40px 34px; text-align: center;">
+    <h2 style="font-size: clamp(20px, 3vw, 28px); font-weight: 800; margin: 0 0 10px;">Don't wait — call now.</h2>
+    <p style="font-size: 16px; opacity: 0.85; margin: 0 0 24px;">A real person picks up. We give you the price before we leave.</p>
+    <a href={`tel:${business.phoneTel}`} class="btn-call-xl">Call {business.phone}</a>
+  </div>
+
+</Base>

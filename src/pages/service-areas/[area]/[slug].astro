@@ -1,0 +1,402 @@
+---
+import Base from '../../../layouts/Base.astro';
+import jobsData from '../../../data/jobs.json';
+import areasData from '../../../data/areas.json';
+import servicesData from '../../../data/services.json';
+import business from '../../../data/business.json';
+
+export async function getStaticPaths() {
+  const allAreas = (areasData as any).groups.flatMap((g: any) => g.areas);
+
+  // 1. Job story paths
+  const jobPaths = (jobsData.jobs as any[])
+    .filter(job => job.published !== false)
+    .map(job => ({
+      params: { area: job.areaSlug, slug: job.jobSlug },
+      props: {
+        type: 'job' as const,
+        job,
+        area: allAreas.find((a: any) => a.slug === job.areaSlug)
+      }
+    }));
+
+  // 2. Service × area paths — only where published job stories exist
+  const jobsByAreaService = new Map<string, any[]>();
+  for (const job of (jobsData.jobs as any[]).filter(j => j.published !== false)) {
+    for (const svcSlug of (job.services || [])) {
+      const key = `${job.areaSlug}/${svcSlug}`;
+      if (!jobsByAreaService.has(key)) jobsByAreaService.set(key, []);
+      jobsByAreaService.get(key)!.push(job);
+    }
+  }
+
+  const servicePaths: any[] = [];
+  for (const area of allAreas) {
+    const areaServiceSlugs = new Set<string>();
+    for (const job of (jobsData.jobs as any[]).filter(j => j.published !== false && j.areaSlug === area.slug)) {
+      for (const svc of (job.services || [])) {
+        areaServiceSlugs.add(svc);
+      }
+    }
+    for (const svcSlug of areaServiceSlugs) {
+      const service = (servicesData as any[]).find(s => s.slug === svcSlug);
+      if (!service) continue;
+      const alreadyClaimed = jobPaths.some(p => p.params.area === area.slug && p.params.slug === svcSlug);
+      if (alreadyClaimed) continue;
+      servicePaths.push({
+        params: { area: area.slug, slug: svcSlug },
+        props: {
+          type: 'service' as const,
+          area,
+          service,
+          serviceJobs: jobsByAreaService.get(`${area.slug}/${svcSlug}`) ?? []
+        }
+      });
+    }
+  }
+
+  return [...jobPaths, ...servicePaths];
+}
+
+const { type } = Astro.props as any;
+const area = (Astro.props as any).area;
+const areaName: string = area?.name ?? '';
+const areaBorough: string = area?.borough ?? '';
+
+const job = type === 'job' ? (Astro.props as any).job : null;
+const service = type === 'service' ? (Astro.props as any).service : null;
+const serviceJobs: any[] = type === 'service' ? (Astro.props as any).serviceJobs : [];
+
+// Service × area FAQs: prefer area-specific overrides, fall back to service-level FAQs
+const areaServiceFaqs: any[] = type === 'service'
+  ? ((area as any)?.serviceFaqs?.[service?.slug] ?? [])
+  : [];
+const faqs: any[] = type === 'service'
+  ? (areaServiceFaqs.length > 0 ? areaServiceFaqs : (service?.detailFaqs ?? []).slice(0, 3))
+  : [];
+
+const searchTermMap: Record<string, { title: string; nearMe: string }> = {
+  'drain-cleaning':       { title: 'Drain Cleaning',                     nearMe: 'drain cleaning near you' },
+  'sewer-repair':         { title: 'Sewer Cleaning & Repair',            nearMe: 'sewer repair near you' },
+  'pipe-repair':          { title: 'Pipe Repair',                        nearMe: 'pipe repair near you' },
+  'emergency-plumbing':   { title: 'Emergency Plumber',                  nearMe: 'emergency plumber near you' },
+  'water-heater':         { title: 'Water Heater Repair & Installation',  nearMe: 'water heater service near you' },
+  'leak-detection':       { title: 'Leak Detection',                     nearMe: 'leak detection near you' },
+  'boiler-service':       { title: 'Boiler Repair & Installation',       nearMe: 'boiler service near you' },
+  'fixture-installation': { title: 'Fixture Installation',               nearMe: 'fixture installation near you' },
+  'bathroom-plumbing':    { title: 'Bathroom Plumbing',                  nearMe: 'bathroom plumbing near you' },
+  'kitchen-plumbing':     { title: 'Kitchen Plumbing',                   nearMe: 'kitchen plumbing near you' },
+  'commercial-plumbing':  { title: 'Commercial Plumbing',                nearMe: 'commercial plumbing near you' },
+  'hydro-jetting':        { title: 'Hydro-Jetting',                      nearMe: 'hydro-jetting near you' },
+  'sewer-inspection':     { title: 'Sewer Camera Inspection',            nearMe: 'sewer inspection near you' },
+};
+
+const searchTerms = service ? (searchTermMap[service.slug] ?? { title: service.name, nearMe: `${service.name.toLowerCase()} near you` }) : null;
+const pageTitle = searchTerms ? `${searchTerms.title} in ${areaName}, ${areaBorough}` : '';
+
+const canonical = type === 'job'
+  ? `${business.url}/service-areas/${area?.slug}/${job?.jobSlug}/`
+  : `${business.url}/service-areas/${area?.slug}/${service?.slug}/`;
+
+const metaTitle = type === 'job'
+  ? job?.metaTitle
+  : `${pageTitle} | ${business.name}`;
+
+const metaDescription = type === 'job'
+  ? job?.metaDescription
+  : `Licensed ${searchTerms?.title?.toLowerCase()} in ${areaName}, ${areaBorough} — same-day response, 24/7 emergencies. ${business.name} is ${area?.driveTime} from ${areaName}. Call ${business.phone}.`;
+
+const breadcrumbItems = type === 'job' ? [
+  { "@type": "ListItem", "position": 1, "name": "Home", "item": business.url },
+  { "@type": "ListItem", "position": 2, "name": "Service Areas", "item": `${business.url}/service-areas/` },
+  { "@type": "ListItem", "position": 3, "name": areaName, "item": `${business.url}/service-areas/${area?.slug}/` },
+  { "@type": "ListItem", "position": 4, "name": job?.title, "item": canonical }
+] : [
+  { "@type": "ListItem", "position": 1, "name": "Home", "item": business.url },
+  { "@type": "ListItem", "position": 2, "name": "Service Areas", "item": `${business.url}/service-areas/` },
+  { "@type": "ListItem", "position": 3, "name": areaName, "item": `${business.url}/service-areas/${area?.slug}/` },
+  { "@type": "ListItem", "position": 4, "name": service?.name, "item": canonical }
+];
+
+const breadcrumbSchema = { "@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": breadcrumbItems };
+
+const jobPublishedDate = job?.publishedDate ?? '2026-01-01';
+
+const articleSchema = type === 'job' ? {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": job?.headline,
+  "description": job?.metaDescription,
+  "abstract": job?.answerBox,
+  "image": `${business.url}${job?.photo}`,
+  "datePublished": jobPublishedDate,
+  "dateModified": jobPublishedDate,
+  "author": { "@type": "Organization", "name": business.name, "url": business.url },
+  "publisher": {
+    "@type": "Organization",
+    "name": business.name,
+    "logo": { "@type": "ImageObject", "url": `${business.url}${business.logo}` }
+  }
+} : null;
+
+const serviceSchema = type === 'service' ? {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": pageTitle,
+  "description": service?.lede,
+  "provider": {
+    "@type": business.schemaType,
+    "@id": `${business.url}/#business`,
+    "name": business.name,
+    "telephone": business.phoneTel,
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": business.address.street,
+      "addressLocality": business.address.city,
+      "addressRegion": business.address.state,
+      "postalCode": business.address.zip,
+      "addressCountry": "US"
+    }
+  },
+  "areaServed": { "@type": "Place", "name": `${areaName}, ${areaBorough}` },
+  "offers": {
+    "@type": "Offer",
+    "name": "Free estimate",
+    "price": "0",
+    "priceCurrency": "USD",
+    "description": `Free estimate — same-day response in ${areaName}`
+  }
+} : null;
+
+const faqSchema = (type === 'service' && faqs.length > 0) ? {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": faqs.map((faq: any) => ({
+    "@type": "Question",
+    "name": faq.q,
+    "acceptedAnswer": { "@type": "Answer", "text": faq.a }
+  }))
+} : null;
+
+const schemas = [breadcrumbSchema, articleSchema, serviceSchema, faqSchema].filter(Boolean);
+---
+
+<Base
+  title={metaTitle}
+  description={metaDescription}
+  canonical={canonical}
+  schema={schemas}
+  robots="index, follow"
+>
+
+{type === 'job' && (
+  <>
+    <!-- Breadcrumb -->
+    <nav style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--color-text-light); margin-bottom: 16px; display: flex; flex-wrap: wrap; gap: 4px; align-items: center;">
+      <a href="/" style="color: var(--color-text-light);">Home</a>
+      <span style="margin: 0 4px;">/</span>
+      <a href="/service-areas/" style="color: var(--color-text-light);">Service Areas</a>
+      <span style="margin: 0 4px;">/</span>
+      <a href={`/service-areas/${job.areaSlug}/`} style="color: var(--color-text-light);">{areaName}</a>
+      <span style="margin: 0 4px;">/</span>
+      <span style="color: var(--color-text-body);">{job.title}</span>
+    </nav>
+
+    <!-- Headline + Answer Box -->
+    <section class="section-card" style="padding: clamp(28px, 4vw, 48px); margin-bottom: 12px;">
+      <div class="eyebrow" style="margin-bottom: 14px;">{job.tag} &middot; JOB STORY</div>
+      <h1 style="font-size: clamp(22px, 3.5vw, 36px); font-weight: 800; line-height: 1.15; letter-spacing: -0.03em; margin: 0 0 24px;">{job.headline}</h1>
+      <div style="background: var(--color-bg); border-left: 4px solid var(--color-accent); border-radius: 0 12px 12px 0; padding: 20px 22px;">
+        <div style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: var(--color-accent); letter-spacing: 0.1em; margin-bottom: 8px;">THE SHORT ANSWER</div>
+        <p style="font-size: 15px; color: var(--color-dark); line-height: 1.65; margin: 0;">{job.answerBox}</p>
+      </div>
+    </section>
+
+    <!-- Job story + photo -->
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; margin-bottom: 12px;">
+      <div class="section-card" style="padding: clamp(28px, 4vw, 40px);">
+        <div style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: var(--color-accent); letter-spacing: 0.1em; margin-bottom: 14px;">THE JOB</div>
+        <h2 style="font-size: 17px; font-weight: 800; margin: 0 0 10px; letter-spacing: -0.01em;">The problem</h2>
+        <p style="font-size: 15px; color: var(--color-text-body); line-height: 1.7; margin: 0 0 24px;">{job.problem}</p>
+        <h2 style="font-size: 17px; font-weight: 800; margin: 0 0 10px; letter-spacing: -0.01em;">What we did</h2>
+        <p style="font-size: 15px; color: var(--color-text-body); line-height: 1.7; margin: 0;">{job.solution}</p>
+      </div>
+      <div style="border: 1px solid var(--color-border); border-radius: 14px; min-height: 360px; padding: 14px; display: flex; align-items: stretch;">
+        {job.photo ? (
+          <img src={job.photo} alt={job.photoAlt} width="800" height="600" style="width: 100%; object-fit: cover; display: block; border-radius: 8px; min-height: 332px;" loading="eager" fetchpriority="high" />
+        ) : (
+          <div class="placeholder" style="min-height: 332px; width: 100%; border-radius: 8px;">
+            <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #a89c8c; text-align: center; padding: 20px;">[ JOB PHOTO ]</span>
+          </div>
+        )}
+      </div>
+    </div>
+
+    <!-- Mid-page CTA -->
+    <div style="background: var(--color-bg); border-radius: 12px; padding: 20px 22px; margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;">
+      <div>
+        <div style="font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 16px; margin-bottom: 2px;">Need similar work done?</div>
+        <div style="font-size: 13px; color: var(--color-text-muted);">{business.serviceArea} · same-day response</div>
+      </div>
+      <div style="display: flex; gap: 8px; flex-shrink: 0; flex-wrap: wrap;">
+        <a href={`tel:${business.phoneTel}`} class="btn-call">Call {business.phone}</a>
+        <a href="/contact/" class="btn-email">Email</a>
+      </div>
+    </div>
+
+    <!-- Related blog post -->
+    {job.relatedPost && (
+      <div class="section-card" style="padding: 22px 24px; margin-bottom: 12px; display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; flex-wrap: wrap;">
+        <div>
+          <div style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: var(--color-accent); letter-spacing: 0.1em; margin-bottom: 8px;">RELATED READING</div>
+          <a href={job.relatedPost.url} style="font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 15px; color: var(--color-link); text-decoration: none; line-height: 1.3; display: block; margin-bottom: 5px;">{job.relatedPost.title} &rarr;</a>
+          {job.relatedPost.blurb && <p style="font-size: 13px; color: var(--color-text-body); margin: 0; line-height: 1.55; max-width: 56ch;">{job.relatedPost.blurb}</p>}
+        </div>
+      </div>
+    )}
+
+    <!-- Back links -->
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; margin-bottom: 12px;">
+      <a href={`/service-areas/${job.areaSlug}/`} style="display: flex; align-items: center; gap: 12px; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 14px; padding: 18px 20px; text-decoration: none; color: inherit;">
+        <span style="font-size: 20px; color: var(--color-accent);">&larr;</span>
+        <div>
+          <div style="font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 14px; color: var(--color-dark);">More work in {areaName}</div>
+          <div style="font-size: 13px; color: var(--color-text-muted); margin-top: 2px;">See all jobs and services in this area</div>
+        </div>
+      </a>
+      <a href="/contact/" style="display: flex; align-items: center; gap: 12px; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 14px; padding: 18px 20px; text-decoration: none; color: inherit;">
+        <span style="font-size: 20px; color: var(--color-accent);">&rarr;</span>
+        <div>
+          <div style="font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 14px; color: var(--color-dark);">Need similar work done?</div>
+          <div style="font-size: 13px; color: var(--color-text-muted); margin-top: 2px;">Send us a message or call {business.phone}</div>
+        </div>
+      </a>
+    </div>
+
+    <!-- CTA -->
+    <div style="background: var(--color-link); color: var(--color-surface); border-radius: 18px; padding: 36px 34px; text-align: center;">
+      <h2 style="font-size: clamp(19px, 2.5vw, 24px); font-weight: 800; margin: 0 0 10px;">Need a plumber in {areaName}?</h2>
+      <p style="font-size: 15px; opacity: 0.85; margin: 0 0 22px;">Call or send a message. We're based in {business.address.city} — we know these buildings.</p>
+      <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+        <a href={`tel:${business.phoneTel}`} class="btn-call-xl">Call {business.phone}</a>
+        <a href="/contact/" class="btn-email-xl">Email</a>
+      </div>
+    </div>
+  </>
+)}
+
+{type === 'service' && (
+  <>
+    <!-- Breadcrumb -->
+    <nav style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--color-text-light); margin-bottom: 16px; display: flex; flex-wrap: wrap; gap: 4px; align-items: center;">
+      <a href="/" style="color: var(--color-text-light);">Home</a>
+      <span style="margin: 0 4px;">/</span>
+      <a href="/service-areas/" style="color: var(--color-text-light);">Service Areas</a>
+      <span style="margin: 0 4px;">/</span>
+      <a href={`/service-areas/${area.slug}/`} style="color: var(--color-text-light);">{areaName}</a>
+      <span style="margin: 0 4px;">/</span>
+      <span style="color: var(--color-text-body);">{service.name}</span>
+    </nav>
+
+    <!-- Hero -->
+    <section class="section-card" style="overflow: hidden; margin-bottom: 12px;">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 0; align-items: stretch;">
+        <div style="padding: clamp(28px, 4vw, 48px);">
+          <div class="eyebrow" style="margin-bottom: 14px;">{areaName.toUpperCase()} &middot; {areaBorough.toUpperCase()}</div>
+          <h1 style="font-size: clamp(22px, 3.5vw, 38px); font-weight: 800; line-height: 1.1; letter-spacing: -0.03em; margin: 0 0 16px;">{pageTitle}</h1>
+          <p style="font-size: 16px; color: var(--color-text-body); line-height: 1.65; margin: 0 0 12px; max-width: 58ch;">{service.lede}</p>
+          {area.neighborhoodBlurb && (
+            <p style="font-size: 14px; color: var(--color-text-muted); line-height: 1.7; margin: 0 0 24px; max-width: 62ch; padding: 14px 18px; background: var(--color-bg); border-radius: 10px;">{area.neighborhoodBlurb}</p>
+          )}
+          <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <a href={`tel:${business.phoneTel}`} class="btn-call-lg">Call {business.phone}</a>
+            <a href="/contact/" class="btn-email-lg">Email</a>
+          </div>
+        </div>
+        {area.heroPhoto && (
+          <div style="padding: 16px; display: flex; align-items: stretch;">
+            <img src={area.heroPhoto} alt={`${service.name} in ${areaName}, ${areaBorough} — ${business.name}`} style="width: 100%; min-height: 278px; object-fit: cover; object-position: center 25%; display: block; border-radius: 10px;" width="600" height="310" loading="lazy" />
+          </div>
+        )}
+      </div>
+    </section>
+
+    <!-- Job stories -->
+    {serviceJobs.length > 0 && (
+      <section class="section-card" style="padding: 32px 28px; margin-bottom: 12px;">
+        <h2 style="font-size: 19px; font-weight: 800; margin: 0 0 18px; letter-spacing: -0.02em;">{service.name} work we've done in {areaName}</h2>
+        <div style="display: grid; gap: 1px; background: var(--color-border); border-radius: 10px; overflow: hidden;">
+          {serviceJobs.map((j: any) => (
+            <a href={`/service-areas/${area.slug}/${j.jobSlug}/`} class="job-row" style="background: var(--color-surface); padding: 16px 18px; text-decoration: none; display: block;">
+              <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 5px;">
+                <div style="display: flex; align-items: center; gap: 8px;">
+                  <span style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; background: var(--color-bg); color: var(--color-accent); padding: 3px 7px; border-radius: 4px; letter-spacing: 0.06em;">{j.tag}</span>
+                  <span style="font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 14px; color: var(--color-dark);">{j.title}</span>
+                </div>
+                <span style="font-size: 14px; color: var(--color-text-light); flex-shrink: 0;">&rarr;</span>
+              </div>
+              <div style="font-size: 13px; color: var(--color-text-muted); line-height: 1.45;">{j.teaser}</div>
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <!-- Mid-page CTA -->
+    <div style="background: var(--color-bg); border-radius: 12px; padding: 20px 22px; margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;">
+      <div>
+        <div style="font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 16px; margin-bottom: 2px;">Ready to book? We're available same-day.</div>
+        <div style="font-size: 13px; color: var(--color-text-muted);">{business.serviceArea} · 24/7 for emergencies</div>
+      </div>
+      <div style="display: flex; gap: 8px; flex-shrink: 0; flex-wrap: wrap;">
+        <a href={`tel:${business.phoneTel}`} class="btn-call">Call {business.phone}</a>
+        <a href="/contact/" class="btn-email">Email</a>
+      </div>
+    </div>
+
+    <!-- Back links -->
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; margin-bottom: 12px;">
+      <a href={`/service-areas/${area.slug}/`} style="display: flex; align-items: center; gap: 12px; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 14px; padding: 18px 20px; text-decoration: none; color: inherit;">
+        <span style="font-size: 20px; color: var(--color-accent);">&larr;</span>
+        <div>
+          <div style="font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 14px; color: var(--color-dark);">All work in {areaName}</div>
+          <div style="font-size: 13px; color: var(--color-text-muted); margin-top: 2px;">See every job and service in this area</div>
+        </div>
+      </a>
+      <a href={`/services/${service.slug}/`} style="display: flex; align-items: center; gap: 12px; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 14px; padding: 18px 20px; text-decoration: none; color: inherit;">
+        <span style="font-size: 20px; color: var(--color-accent);">&rarr;</span>
+        <div>
+          <div style="font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 14px; color: var(--color-dark);">{service.name} across {business.serviceArea}</div>
+          <div style="font-size: 13px; color: var(--color-text-muted); margin-top: 2px;">Full service details and what we cover</div>
+        </div>
+      </a>
+    </div>
+
+    <!-- FAQs -->
+    {faqs.length > 0 && (
+      <section class="section-card" style="padding: 32px 28px; margin-bottom: 12px;">
+        <h2 style="font-size: 19px; font-weight: 800; margin: 0 0 20px; letter-spacing: -0.02em;">{service.name} questions in {areaName}</h2>
+        <div style="display: grid; gap: 18px;">
+          {faqs.map((faq: any) => (
+            <div>
+              <h3 style="font-size: 15px; font-weight: 700; margin: 0 0 6px;">{faq.q}</h3>
+              <p style="font-size: 14px; color: var(--color-text-body); line-height: 1.6; margin: 0;">{faq.a}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <!-- CTA -->
+    <div style="background: var(--color-link); color: var(--color-surface); border-radius: 18px; padding: 36px 34px; text-align: center;">
+      <h2 style="font-size: clamp(19px, 2.5vw, 24px); font-weight: 800; margin: 0 0 10px;">Need {searchTerms?.title} in {areaName}?</h2>
+      <p style="font-size: 15px; opacity: 0.85; margin: 0 0 22px;">We're {area.driveTime} from {areaName}. Call or send a message — same-day response.</p>
+      <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+        <a href={`tel:${business.phoneTel}`} class="btn-call-xl">Call {business.phone}</a>
+        <a href="/contact/" class="btn-email-xl">Email</a>
+      </div>
+    </div>
+  </>
+)}
+
+</Base>

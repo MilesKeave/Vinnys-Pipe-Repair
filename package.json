@@ -1,0 +1,33 @@
+{
+  "name": "vinnys-pipe-repair",
+  "type": "module",
+  "version": "0.0.1",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build && node scripts/audit-schema.js",
+    "audit": "node scripts/audit-schema.js",
+    "preflight": "node scripts/seo-preflight.js",
+    "preflight:ci": "node scripts/seo-preflight.js --ci",
+    "pseo": "node scripts/pseo-audit.js",
+    "pseo:json": "node scripts/pseo-audit.js --json",
+    "pseo:ci": "node scripts/pseo-audit.js --ci",
+    "cta": "node scripts/cta-audit.js",
+    "images": "node scripts/image-audit.js",
+    "links": "node scripts/internal-links-audit.js",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.4",
+    "@astrojs/vercel": "^12.0.0",
+    "astro": "^7.3.2",
+    "puppeteer": "^25.19.0",
+    "resend": "^6.41.0"
+  },
+  "allowScripts": {
+    "esbuild": true
+  }
+}

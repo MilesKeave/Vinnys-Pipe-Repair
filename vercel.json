@@ -1,0 +1,11 @@
+{
+  "_comment": "ONBOARDING: Update both redirects to use the production domain. These force bare domain → www.",
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "DOMAIN.com" }],
+      "destination": "https://www.DOMAIN.com/:path*",
+      "permanent": true
+    }
+  ]
+}

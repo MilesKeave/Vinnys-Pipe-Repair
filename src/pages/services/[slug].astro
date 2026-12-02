@@ -1,0 +1,258 @@
+---
+import Base from '../../layouts/Base.astro';
+import services from '../../data/services.json';
+import jobsData from '../../data/jobs.json';
+import areasData from '../../data/areas.json';
+import business from '../../data/business.json';
+
+export async function getStaticPaths() {
+  return (services as any[]).map((svc) => ({
+    params: { slug: svc.slug },
+    props: { svc }
+  }));
+}
+
+const { svc } = Astro.props as any;
+
+// Areas that have a published service × area page for this service
+const areasWithLocalPage = new Set(
+  (jobsData.jobs as any[])
+    .filter(j => j.published !== false && (j.services || []).includes(svc.slug))
+    .map(j => j.areaSlug)
+);
+
+const isEmergency = svc.slug === 'emergency-service';
+
+// Build area name lookup
+const allAreasFlat = (areasData as any).groups.flatMap((g: any) => g.areas || []);
+const areaNameMap: Record<string, string> = Object.fromEntries(allAreasFlat.map((a: any) => [a.slug, a.name]));
+
+// Published job stories for this service
+const serviceJobs = (jobsData.jobs as any[])
+  .filter(j => j.published !== false && (j.services || []).includes(svc.slug))
+  .map(j => ({
+    slug: j.jobSlug,
+    areaSlug: j.areaSlug,
+    areaName: areaNameMap[j.areaSlug] ?? j.areaSlug,
+    title: j.title,
+    teaser: j.teaser,
+    photo: j.photo,
+    photoAlt: j.photoAlt,
+  }));
+
+const serviceAreas = allAreasFlat.map((a: any) => ({ name: a.name, slug: a.slug }));
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": business.url },
+    { "@type": "ListItem", "position": 2, "name": "Services", "item": `${business.url}/services/` },
+    { "@type": "ListItem", "position": 3, "name": svc.name, "item": `${business.url}/services/${svc.slug}/` }
+  ]
+};
+
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": svc.name,
+  "description": svc.lede,
+  "provider": {
+    "@type": business.schemaType,
+    "@id": `${business.url}/#business`,
+    "name": business.name,
+    "telephone": business.phoneTel,
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": business.address.city,
+      "addressRegion": business.address.state,
+      "addressCountry": "US"
+    }
+  },
+  "areaServed": business.areasServed.map(a => ({ "@type": "Place", "name": a })),
+  "offers": {
+    "@type": "Offer",
+    "name": "Free estimate",
+    "price": "0",
+    "priceCurrency": "USD",
+    "description": `Free estimate — call or send a message for same-day response in ${business.serviceArea}`
+  }
+};
+
+const faqSchema = svc.detailFaqs?.length > 0 ? {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": svc.detailFaqs.map((faq: any) => ({
+    "@type": "Question",
+    "name": faq.q,
+    "acceptedAnswer": { "@type": "Answer", "text": faq.a }
+  }))
+} : null;
+
+const schemas = [breadcrumbSchema, serviceSchema, faqSchema].filter(Boolean);
+
+// Noindex if no published job stories for this service — avoids thin programmatic pages
+const hasJobs = serviceJobs.length > 0;
+const robotsMeta = hasJobs ? 'index, follow' : 'noindex, follow';
+---
+<Base
+  title={svc.metaTitle ?? `${svc.name} | ${business.name} — ${business.serviceArea}`}
+  description={svc.metaDescription ?? svc.lede}
+  canonical={`${business.url}/services/${svc.slug}/`}
+  schema={schemas}
+  robots={robotsMeta}
+>
+
+  <!-- Breadcrumb -->
+  <nav style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--color-text-light); margin-bottom: 16px;">
+    <a href="/" style="color: var(--color-text-light);">Home</a>
+    <span style="margin: 0 6px;">/</span>
+    <a href="/services/" style="color: var(--color-text-light);">Services</a>
+    <span style="margin: 0 6px;">/</span>
+    <span style="color: var(--color-text-body);">{svc.name}</span>
+  </nav>
+
+  <!-- Hero -->
+  <section class="section-card" style="overflow: hidden; margin-bottom: 12px;">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 0;">
+      <div style="padding: clamp(28px, 4vw, 48px);">
+        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 14px;">
+          <span class="eyebrow">{svc.name.toUpperCase()}</span>
+          {svc.emergency && <span class="badge-247">24/7</span>}
+        </div>
+        <h1 style="font-size: clamp(26px, 4vw, 40px); font-weight: 800; line-height: 1.1; letter-spacing: -0.03em; margin: 0 0 16px;">{svc.searchTitle ?? svc.name} in {business.serviceArea}</h1>
+        <p style="font-size: 16px; color: var(--color-text-body); line-height: 1.65; margin: 0 0 24px; max-width: 46ch;">{svc.lede}</p>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <a href={`tel:${business.phoneTel}`} class="btn-call-lg">Call {business.phone}</a>
+          <a href="/contact/" class="btn-email-lg">Email</a>
+        </div>
+      </div>
+      {svc.photo ? (
+        <div style="padding: 16px; display: flex; align-items: stretch;">
+          <img src={svc.photo} alt={svc.photoAlt} width="600" height="400" loading="lazy" style="width: 100%; min-height: 260px; object-fit: cover; display: block; border-radius: 10px;" />
+        </div>
+      ) : (
+        <div class="placeholder" style="min-height: 280px;">
+          <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #a89c8c; text-align: center; padding: 20px;">[ SERVICE PHOTO ]<br/>{svc.name}</span>
+        </div>
+      )}
+    </div>
+  </section>
+
+  <!-- Two-col: scope + process -->
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; margin-bottom: 12px;">
+    <div class="section-card" style="padding: 32px 28px;">
+      <h2 style="font-size: 19px; font-weight: 800; margin: 0 0 18px; letter-spacing: -0.02em;">What does {svc.name.toLowerCase()} cover?</h2>
+      <ul class="bullet-list" style="grid-template-columns: 1fr;">
+        {svc.detailItems?.map((item: string) => (
+          <li>{item}</li>
+        ))}
+      </ul>
+    </div>
+    <div class="section-card" style="padding: 32px 28px;">
+      <h2 style="font-size: 19px; font-weight: 800; margin: 0 0 20px; letter-spacing: -0.02em;">How does a {svc.name.toLowerCase()} call work?</h2>
+      <div style="display: grid; gap: 20px;">
+        {svc.detailSteps?.map((step: any) => (
+          <div style="display: flex; gap: 14px; align-items: flex-start;">
+            <div style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 500; color: var(--color-accent); flex-shrink: 0; padding-top: 2px;">{step.n}</div>
+            <div>
+              <div style="font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 15px; margin-bottom: 4px;">{step.title}</div>
+              <div style="font-size: 14px; color: var(--color-text-body); line-height: 1.55;">{step.body}</div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <!-- Optional body sections -->
+  {svc.bodySections?.map((sec: any) => (
+    <section class="section-card" style="padding: 32px 28px; margin-bottom: 12px;">
+      <h2 style="font-size: 19px; font-weight: 800; margin: 0 0 14px; letter-spacing: -0.02em;">{sec.h2}</h2>
+      {sec.body && <p style="font-size: 15px; color: var(--color-text-body); line-height: 1.72; margin: 0 0 14px;" set:html={sec.body} />}
+      {sec.items && (
+        <ul class="bullet-list" style="grid-template-columns: 1fr; margin: 0;">
+          {sec.items.map((item: string) => <li>{item}</li>)}
+        </ul>
+      )}
+    </section>
+  ))}
+
+  <!-- FAQs -->
+  {svc.detailFaqs?.length > 0 && (
+    <section class="section-card" style="padding: 34px; margin-bottom: 12px;">
+      <h2 style="font-size: 20px; font-weight: 800; margin: 0 0 20px; letter-spacing: -0.02em;">Questions about {svc.name.toLowerCase()}</h2>
+      <div style="display: grid; gap: 18px;">
+        {svc.detailFaqs.map((faq: any) => (
+          <div>
+            <h3 style="font-size: 15px; font-weight: 700; margin: 0 0 6px;">{faq.q}</h3>
+            <p style="font-size: 14px; color: var(--color-text-body); line-height: 1.6; margin: 0;" set:html={faq.a} />
+          </div>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <!-- Related blog post -->
+  {svc.relatedPost && (
+    <section class="section-card" style="padding: 26px 30px; margin-bottom: 12px; display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; flex-wrap: wrap;">
+      <div>
+        <div style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: var(--color-accent); letter-spacing: 0.1em; margin-bottom: 10px;">RELATED READING</div>
+        <a href={svc.relatedPost.url} style="font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 16px; color: var(--color-link); text-decoration: none; line-height: 1.3; display: block; margin-bottom: 6px;">{svc.relatedPost.title} &rarr;</a>
+        <p style="font-size: 14px; color: var(--color-text-body); margin: 0; line-height: 1.55; max-width: 56ch;">{svc.relatedPost.blurb}</p>
+      </div>
+    </section>
+  )}
+
+  <!-- Work we've done -->
+  {serviceJobs.length > 0 && (
+    <section class="section-card" style="padding: 32px 28px; margin-bottom: 12px;">
+      <div style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: var(--color-accent); letter-spacing: 0.1em; margin-bottom: 10px;">RECENT WORK</div>
+      <h2 style="font-size: 19px; font-weight: 800; margin: 0 0 18px; letter-spacing: -0.02em;">Work we've done — {svc.name.toLowerCase()}</h2>
+      <div style="display: grid; gap: 10px;">
+        {serviceJobs.map((job: any) => (
+          <a href={`/service-areas/${job.areaSlug}/${job.slug}/`} class="job-row" style="text-decoration: none;">
+            <div style="display: flex; align-items: flex-start; gap: 14px;">
+              {job.photo && (
+                <img src={job.photo} alt={job.photoAlt} width="72" height="72" loading="lazy" style="width: 72px; height: 72px; object-fit: cover; border-radius: 8px; flex-shrink: 0;" />
+              )}
+              <div style="flex: 1; min-width: 0;">
+                <div style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: var(--color-text-light); letter-spacing: 0.08em; margin-bottom: 4px;">{job.areaName.toUpperCase()}</div>
+                <div style="font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 14px; color: var(--color-dark); line-height: 1.3; margin-bottom: 4px;">{job.title}</div>
+                <div style="font-size: 13px; color: var(--color-text-body); line-height: 1.5; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;">{job.teaser}</div>
+              </div>
+              <div style="color: var(--color-text-light); font-size: 18px; flex-shrink: 0; align-self: center;">&rsaquo;</div>
+            </div>
+          </a>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <!-- Service near you -->
+  <section class="section-card" style="padding: 32px 28px; margin-bottom: 12px;">
+    <h2 style="font-size: 19px; font-weight: 800; margin: 0 0 16px; letter-spacing: -0.02em;">{svc.name} near you</h2>
+    <p style="font-size: 14px; color: var(--color-text-body); margin: 0 0 16px;">We serve {business.serviceArea}. Fastest response right around our {business.address.city} shop.</p>
+    <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+      {serviceAreas.map((area: any) => {
+        const href = areasWithLocalPage.has(area.slug)
+          ? `/service-areas/${area.slug}/${svc.slug}/`
+          : `/service-areas/${area.slug}/`;
+        return <a href={href} class="pill-light">{area.name}</a>;
+      })}
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <div style="background: #0a1f33; color: var(--color-dark); border-radius: 18px; padding: 36px 34px; display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap;">
+    <div>
+      <div style="font-family: 'Archivo', sans-serif; font-weight: 800; font-size: clamp(17px, 2.5vw, 21px); margin-bottom: 6px;">Ready to schedule {svc.name.toLowerCase()}?</div>
+      <div style="font-size: 14px; opacity: 0.8;">{svc.emergency ? "We answer 24/7 — nights, weekends and holidays." : "Call or send a message. We'll get back to you same day."}</div>
+    </div>
+    <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+      <a href={`tel:${business.phoneTel}`} class="btn-call-lg">Call {business.phone}</a>
+      <a href="/contact/" class="btn-email-xl" style="font-size: 15px; padding: 14px 20px;">Email</a>
+    </div>
+  </div>
+
+</Base>

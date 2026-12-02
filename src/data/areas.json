@@ -1,0 +1,513 @@
+{
+  "_comment": "Vinny's Pipe Repair service areas \u2014 Bronx primary, Westchester secondary. Groups ordered by drive time from The Bronx. Add job stories in jobs.json \u2014 service\u00d7area pages auto-generate where published stories exist.",
+  "boroughs": [
+    "The Bronx",
+    "Westchester County"
+  ],
+  "groups": [
+    {
+      "title": "Core Bronx \u2014 Fastest Response",
+      "tag": "SAME DAY",
+      "blurb": "These Bronx neighborhoods are primary service territory. Same-day response most days, 24/7 emergency.",
+      "areas": [
+        {
+          "name": "Mott Haven",
+          "slug": "mott-haven",
+          "borough": "The Bronx",
+          "driveTime": "10\u201315 minutes",
+          "nearby": [
+            "Hunts Point",
+            "Melrose",
+            "Port Morris",
+            "Highbridge"
+          ],
+          "heroPhoto": "/images/mott-haven-bronx-neighborhood-map.webp",
+          "neighborhoodBlurb": "Mott Haven is a dense South Bronx neighborhood with a significant stock of pre-war tenement buildings and newer development. Many older buildings have original cast iron drain systems and galvanized supply lines that are approaching or past end of life.",
+          "faqs": [
+            {
+              "q": "How quickly can you get to Mott Haven?",
+              "a": "Mott Haven is in the South Bronx, 10\u201315 minutes from our shop. For emergencies, we dispatch immediately. For standard calls, same-day service most days."
+            },
+            {
+              "q": "Do you serve all of Mott Haven including the newer developments?",
+              "a": "Yes \u2014 both pre-war tenements and newer construction. The building stock varies significantly in Mott Haven; we work in both older cast iron systems and modern plumbing."
+            }
+          ],
+          "serviceFaqs": {},
+          "heroPhotoAlt": "Mott Haven neighborhood map \u2014 South Bronx plumbing and drain service area"
+        },
+        {
+          "name": "Fordham",
+          "slug": "fordham",
+          "borough": "The Bronx",
+          "driveTime": "10\u201320 minutes",
+          "nearby": [
+            "Belmont",
+            "Tremont",
+            "Norwood",
+            "Bedford Park"
+          ],
+          "heroPhoto": "/images/fordham-bronx-neighborhood-map.webp",
+          "neighborhoodBlurb": "Fordham is a central Bronx neighborhood centered around Fordham Road and Fordham University. The housing stock includes pre-war apartment buildings, two-family homes, and commercial buildings \u2014 many with aging plumbing infrastructure typical of mid-century Bronx construction.",
+          "faqs": [
+            {
+              "q": "Do you serve Fordham and the surrounding area?",
+              "a": "Yes \u2014 Fordham and nearby neighborhoods including Belmont, Norwood, and Bedford Park. Standard calls get same-day service; emergencies get immediate dispatch."
+            },
+            {
+              "q": "What plumbing issues are most common in Fordham buildings?",
+              "a": "Galvanized pipe corrosion, main line drain clogs, and water heater failures are most common in Fordham's pre-war and mid-century building stock. Many buildings still have original galvanized supply lines that are due for replacement."
+            }
+          ],
+          "serviceFaqs": {},
+          "heroPhotoAlt": "Fordham neighborhood map \u2014 Bronx plumbing and drain service area"
+        },
+        {
+          "name": "Tremont",
+          "slug": "tremont",
+          "borough": "The Bronx",
+          "driveTime": "10\u201320 minutes",
+          "nearby": [
+            "Fordham",
+            "East Tremont",
+            "Belmont",
+            "Morris Heights"
+          ],
+          "heroPhoto": "/images/east-tremont-bronx-neighborhood-map.webp",
+          "neighborhoodBlurb": "Tremont and East Tremont are central Bronx neighborhoods with dense residential building stock. Pre-war tenements and post-war co-ops share blocks, with plumbing systems ranging from cast iron and galvanized to more recent copper upgrades.",
+          "faqs": [
+            {
+              "q": "Do you serve Tremont and East Tremont?",
+              "a": "Yes. Both neighborhoods are core Bronx service territory. Same-day response for standard work, 24/7 for emergencies."
+            }
+          ],
+          "serviceFaqs": {},
+          "heroPhotoAlt": "East Tremont neighborhood map \u2014 Bronx plumbing and drain service area"
+        }
+      ]
+    },
+    {
+      "title": "Bronx \u2014 Full Coverage",
+      "tag": "SAME OR NEXT DAY",
+      "blurb": "Full Bronx coverage \u2014 same or next day for standard work, 24/7 emergency response throughout.",
+      "areas": [
+        {
+          "name": "Riverdale",
+          "slug": "riverdale",
+          "borough": "The Bronx",
+          "driveTime": "20\u201330 minutes",
+          "nearby": [
+            "Spuyten Duyvil",
+            "Fieldston",
+            "Kingsbridge",
+            "Marble Hill"
+          ],
+          "heroPhoto": "/images/riverdale-bronx-metro-north-station.jpg",
+          "neighborhoodBlurb": "Riverdale is a hillside neighborhood in the northwest Bronx with a mix of single-family homes, co-ops, and apartment buildings. Many Riverdale co-ops and condos have older plumbing systems that require licensed plumber work and coordination with building management.",
+          "faqs": [
+            {
+              "q": "Do you work in Riverdale co-ops and condos?",
+              "a": "Yes. Riverdale co-op work typically requires coordination with building management for riser shutoffs and may need alteration agreement documentation for planned work. We've done work in Riverdale co-ops and understand the process."
+            },
+            {
+              "q": "How quickly can you reach Riverdale?",
+              "a": "Riverdale is about 20\u201330 minutes depending on traffic. Emergency calls get priority dispatch. Standard calls: same day for most."
+            }
+          ],
+          "serviceFaqs": {},
+          "heroPhotoAlt": "Riverdale Metro-North station in Riverdale, northwest Bronx"
+        },
+        {
+          "name": "Pelham Bay",
+          "slug": "pelham-bay",
+          "borough": "The Bronx",
+          "driveTime": "20\u201330 minutes",
+          "nearby": [
+            "Westchester Square",
+            "Morris Park",
+            "Throggs Neck",
+            "City Island"
+          ],
+          "heroPhoto": "/images/orchard-beach-pelham-bay-park-bronx.jpg",
+          "neighborhoodBlurb": "Pelham Bay is a residential neighborhood in the northeast Bronx with single-family homes, two-families, and mid-rise apartment buildings. The area includes older homes with cast iron and galvanized plumbing alongside newer construction.",
+          "faqs": [
+            {
+              "q": "Do you serve Pelham Bay and Throggs Neck?",
+              "a": "Yes \u2014 Pelham Bay, Throggs Neck, Westchester Square, and Morris Park are all in our regular service area. Same-day service for standard calls."
+            }
+          ],
+          "serviceFaqs": {},
+          "heroPhotoAlt": "Orchard Beach at Pelham Bay Park in the northeast Bronx"
+        },
+        {
+          "name": "Parkchester",
+          "slug": "parkchester",
+          "borough": "The Bronx",
+          "driveTime": "20\u201330 minutes",
+          "nearby": [
+            "Castle Hill",
+            "Soundview",
+            "Van Nest",
+            "Morris Park"
+          ],
+          "heroPhoto": "/images/parkchester-bronx-residential-complex.jpg",
+          "neighborhoodBlurb": "Parkchester is a large residential complex in the east Bronx \u2014 originally built in the 1940s, with both condo and rental units. The buildings have shared infrastructure that requires licensed plumber coordination with building management for certain repairs.",
+          "faqs": [
+            {
+              "q": "Do you work inside Parkchester buildings?",
+              "a": "Yes. Parkchester has specific building management requirements for plumbing work \u2014 particularly for anything involving riser shutoffs or common area work. We're familiar with Parkchester's setup."
+            }
+          ],
+          "serviceFaqs": {},
+          "heroPhotoAlt": "Parkchester residential co-op complex in the east Bronx"
+        },
+        {
+          "name": "Highbridge",
+          "slug": "highbridge",
+          "borough": "The Bronx",
+          "driveTime": "15\u201325 minutes",
+          "nearby": [
+            "Concourse",
+            "Morris Heights",
+            "Washington Heights"
+          ],
+          "heroPhoto": "/images/high-bridge-tower-highbridge-bronx.jpg",
+          "neighborhoodBlurb": "Highbridge is a south-central Bronx neighborhood with dense pre-war apartment buildings. Original cast iron drain systems and galvanized supply pipes are common throughout the housing stock.",
+          "faqs": [],
+          "serviceFaqs": {},
+          "heroPhotoAlt": "High Bridge and water tower viewed from Washington Bridge ramp in the Bronx"
+        },
+        {
+          "name": "Morrisania",
+          "slug": "morrisania",
+          "borough": "The Bronx",
+          "driveTime": "15\u201320 minutes",
+          "nearby": [
+            "Tremont",
+            "Melrose",
+            "Claremont",
+            "Concourse"
+          ],
+          "heroPhoto": "/images/morris-high-school-morrisania-bronx.jpg",
+          "neighborhoodBlurb": "Morrisania is a central South Bronx neighborhood with a mix of pre-war tenements, NYCHA developments, and newer construction. Plumbing systems vary widely \u2014 from original 1920s-era cast iron to recent upgrades.",
+          "faqs": [],
+          "serviceFaqs": {},
+          "heroPhotoAlt": "Morris High School Historic District in Morrisania, South Bronx"
+        },
+        {
+          "name": "Concourse",
+          "slug": "concourse",
+          "borough": "The Bronx",
+          "driveTime": "10\u201320 minutes",
+          "nearby": [
+            "Highbridge",
+            "Morrisania",
+            "Fordham",
+            "Tremont"
+          ],
+          "heroPhoto": "/images/grand-concourse-bronx-boulevard.jpg",
+          "neighborhoodBlurb": "The Grand Concourse corridor runs through central Bronx neighborhoods including Concourse Village and Mount Eden. The Art Deco residential buildings along the Concourse are architecturally significant and often have original or early-replacement plumbing.",
+          "faqs": [],
+          "serviceFaqs": {},
+          "heroPhotoAlt": "Grand Concourse boulevard looking north through the Bronx"
+        },
+        {
+          "name": "Hunts Point",
+          "slug": "hunts-point",
+          "borough": "The Bronx",
+          "driveTime": "10\u201315 minutes",
+          "nearby": [
+            "Longwood",
+            "Mott Haven",
+            "Soundview"
+          ],
+          "heroPhoto": "/images/hunts-point-bronx-neighborhood-map.webp",
+          "neighborhoodBlurb": "Hunts Point is a South Bronx neighborhood with a mix of residential and commercial/industrial uses. Residential buildings include pre-war tenements and post-war construction.",
+          "faqs": [],
+          "serviceFaqs": {},
+          "heroPhotoAlt": "Hunts Point neighborhood map \u2014 South Bronx plumbing and drain service area"
+        },
+        {
+          "name": "Soundview",
+          "slug": "soundview",
+          "borough": "The Bronx",
+          "driveTime": "15\u201325 minutes",
+          "nearby": [
+            "Clason Point",
+            "Parkchester",
+            "Castle Hill",
+            "Hunts Point"
+          ],
+          "heroPhoto": "/images/soundview-bronx-neighborhood.jpg",
+          "neighborhoodBlurb": "Soundview is an east Bronx neighborhood with a dense residential character \u2014 a mix of apartment buildings, two-families, and single-family homes on the Clason Point peninsula.",
+          "faqs": [],
+          "serviceFaqs": {},
+          "heroPhotoAlt": "Soundview neighborhood in the east Bronx"
+        },
+        {
+          "name": "Kingsbridge",
+          "slug": "kingsbridge",
+          "borough": "The Bronx",
+          "driveTime": "20\u201330 minutes",
+          "nearby": [
+            "Riverdale",
+            "Marble Hill",
+            "Fordham",
+            "University Heights"
+          ],
+          "heroPhoto": "/images/kingsbridge-armory-bronx-landmark.webp",
+          "neighborhoodBlurb": "Kingsbridge is a northwest Bronx neighborhood bordered by Riverdale and Marble Hill. The housing stock is predominantly pre-war and mid-century apartment buildings with original or early-replacement plumbing systems \u2014 cast iron drain stacks and galvanized supply lines are common.",
+          "faqs": [
+            {
+              "q": "Do you serve Kingsbridge and the northwest Bronx?",
+              "a": "Yes \u2014 Kingsbridge, University Heights, and the surrounding northwest Bronx neighborhoods are part of our regular service area. Same-day response for standard calls, 24/7 for emergencies."
+            },
+            {
+              "q": "What plumbing issues are most common in Kingsbridge apartments?",
+              "a": "Cast iron drain stack failures, boiler service, and galvanized pipe replacement are the most common calls in Kingsbridge's pre-war building stock. Many buildings in this area still have original 1930s\u20131950s systems."
+            }
+          ],
+          "serviceFaqs": {},
+          "heroPhotoAlt": "Kingsbridge Armory landmark in Kingsbridge, Bronx \u2014 proposed renovation view from Reservoir Avenue"
+        },
+        {
+          "name": "Throggs Neck",
+          "slug": "throggs-neck",
+          "borough": "The Bronx",
+          "driveTime": "25\u201335 minutes",
+          "nearby": [
+            "Pelham Bay",
+            "Country Club",
+            "City Island",
+            "Westchester Square"
+          ],
+          "heroPhoto": "/images/throggs-neck-bronx-neighborhood-map.webp",
+          "neighborhoodBlurb": "Throggs Neck is a peninsula neighborhood in the northeast Bronx with a mix of single-family homes, two-families, and mid-rise buildings. The neighborhood has a more suburban character than the South Bronx, with many homes built from the 1950s through 1980s.",
+          "faqs": [
+            {
+              "q": "Do you serve Throggs Neck?",
+              "a": "Yes. Throggs Neck is in our regular service area \u2014 about 25\u201335 minutes from our shop. We handle drain cleaning, water heater work, pipe repair, and emergency calls throughout the neighborhood."
+            }
+          ],
+          "serviceFaqs": {},
+          "heroPhotoAlt": "Throggs Neck neighborhood map \u2014 northeast Bronx plumbing and drain service area"
+        },
+        {
+          "name": "Co-op City",
+          "slug": "co-op-city",
+          "borough": "The Bronx",
+          "driveTime": "25\u201335 minutes",
+          "nearby": [
+            "Baychester",
+            "Pelham Bay",
+            "Eastchester",
+            "New Rochelle"
+          ],
+          "heroPhoto": "/images/co-op-city-bronx-neighborhood-map.webp",
+          "neighborhoodBlurb": "Co-op City is one of the largest cooperative housing developments in the world \u2014 over 15,000 units across 35 high-rise towers and townhouses in the northeast Bronx. Built in the late 1960s and early 1970s, the buildings have aging mechanical systems. Plumbing work here often involves coordination with Co-op City's building management and riser shutoff scheduling.",
+          "faqs": [
+            {
+              "q": "Do you work in Co-op City buildings?",
+              "a": "Yes. Co-op City has specific building management requirements for plumbing work \u2014 riser shutoffs, work permits, and access coordination are all part of the process. We've worked in Co-op City buildings and understand the protocol."
+            },
+            {
+              "q": "How quickly can you get to Co-op City?",
+              "a": "Co-op City is about 25\u201335 minutes from our shop. Emergency calls get priority dispatch. For planned work requiring building management coordination, we schedule in advance."
+            }
+          ],
+          "serviceFaqs": {},
+          "heroPhotoAlt": "Co-op City neighborhood map \u2014 northeast Bronx plumbing and drain service area"
+        },
+        {
+          "name": "Wakefield",
+          "slug": "wakefield",
+          "borough": "The Bronx",
+          "driveTime": "30\u201340 minutes",
+          "nearby": [
+            "Woodlawn",
+            "Baychester",
+            "Eastchester",
+            "Mount Vernon"
+          ],
+          "heroPhoto": "/images/wakefield-bronx-lake-neighborhood.jpg",
+          "neighborhoodBlurb": "Wakefield is a neighborhood in the northern Bronx bordering Westchester County. Single-family and two-family homes predominate. The proximity to Westchester makes it easy to serve Wakefield and southern Westchester in the same run.",
+          "faqs": [],
+          "serviceFaqs": {},
+          "heroPhotoAlt": "Lake at Wakefield in the northern Bronx"
+        }
+      ]
+    },
+    {
+      "title": "Westchester County",
+      "tag": "SAME OR NEXT DAY",
+      "blurb": "Serving Westchester County \u2014 same and next day for standard work, 24/7 emergency response.",
+      "areas": [
+        {
+          "name": "Mount Vernon",
+          "slug": "mount-vernon",
+          "borough": "Westchester County",
+          "driveTime": "30\u201340 minutes",
+          "nearby": [
+            "Wakefield",
+            "Yonkers",
+            "New Rochelle",
+            "Eastchester"
+          ],
+          "heroPhoto": "/images/mount-vernon-ny-metro-north-station.jpg",
+          "neighborhoodBlurb": "Mount Vernon is the southernmost city in Westchester County, directly bordering the Bronx. The housing stock includes older single-family and two-family homes with galvanized and cast iron plumbing common in pre-1960 construction, as well as newer development.",
+          "faqs": [
+            {
+              "q": "Do you serve Mount Vernon, NY for plumbing and drain work?",
+              "a": "Yes. Mount Vernon is a regular service area \u2014 it's directly adjacent to the Bronx. We do drain cleaning, pipe repair, water heater work, and emergency response throughout Mount Vernon."
+            },
+            {
+              "q": "Do Westchester County plumbing jobs require a permit?",
+              "a": "Most plumbing work in Westchester cities requires a permit from the local building department. Requirements vary by municipality \u2014 Mount Vernon, Yonkers, and New Rochelle each have their own building departments. We coordinate permits for work that requires them."
+            }
+          ],
+          "serviceFaqs": {},
+          "heroPhotoAlt": "Mount Vernon East Metro-North station in Mount Vernon, Westchester County NY"
+        },
+        {
+          "name": "Yonkers",
+          "slug": "yonkers",
+          "borough": "Westchester County",
+          "driveTime": "30\u201345 minutes",
+          "nearby": [
+            "Wakefield",
+            "Mount Vernon",
+            "Hastings-on-Hudson",
+            "Bronxville"
+          ],
+          "heroPhoto": "/images/yonkers-ny-city-hall-westchester.jpg",
+          "neighborhoodBlurb": "Yonkers is the largest city in Westchester County. The housing stock is diverse \u2014 from pre-war row houses and apartment buildings in south Yonkers to larger single-family homes in the northern neighborhoods. Older homes in south Yonkers often have galvanized and cast iron plumbing similar to Bronx pre-war buildings.",
+          "faqs": [
+            {
+              "q": "Do you serve all of Yonkers?",
+              "a": "Yes \u2014 south Yonkers, central Yonkers, and the northern neighborhoods. Yonkers is a large city; drive times vary from 30 minutes (south Yonkers) to 45 minutes (north)."
+            }
+          ],
+          "serviceFaqs": {},
+          "heroPhotoAlt": "Yonkers City Hall in downtown Yonkers, Westchester County New York"
+        },
+        {
+          "name": "New Rochelle",
+          "slug": "new-rochelle",
+          "borough": "Westchester County",
+          "driveTime": "35\u201350 minutes",
+          "nearby": [
+            "Eastchester",
+            "Mount Vernon",
+            "Pelham",
+            "Larchmont"
+          ],
+          "heroPhoto": "/images/new-rochelle-ny-westchester.avif",
+          "neighborhoodBlurb": "New Rochelle is a Westchester city with a mix of single-family homes, apartments, and condos. Older neighborhoods have housing stock from the early to mid-20th century with original or replacement plumbing systems common to that era.",
+          "faqs": [
+            {
+              "q": "Do you serve New Rochelle?",
+              "a": "Yes. New Rochelle is in our regular Westchester service area. Standard calls get same or next day service; emergencies get 24/7 response."
+            }
+          ],
+          "serviceFaqs": {},
+          "heroPhotoAlt": "New Rochelle, Westchester County New York"
+        },
+        {
+          "name": "White Plains",
+          "slug": "white-plains",
+          "borough": "Westchester County",
+          "driveTime": "45\u201360 minutes",
+          "nearby": [
+            "Greenburgh",
+            "Hartsdale",
+            "Scarsdale",
+            "Tarrytown"
+          ],
+          "heroPhoto": "/images/white-plains-ny-westchester-hudson-river.jpg",
+          "neighborhoodBlurb": "White Plains is Westchester County's county seat \u2014 a city with a mix of commercial downtown and residential neighborhoods ranging from apartments to single-family homes. Plumbing work in White Plains requires White Plains building department permits.",
+          "faqs": [],
+          "serviceFaqs": {},
+          "heroPhotoAlt": "Hudson River view from White Plains, Westchester County New York"
+        },
+        {
+          "name": "Bronxville",
+          "slug": "bronxville",
+          "borough": "Westchester County",
+          "driveTime": "35\u201345 minutes",
+          "nearby": [
+            "Eastchester",
+            "Tuckahoe",
+            "Yonkers",
+            "Mount Vernon"
+          ],
+          "heroPhoto": "/images/bronxville-ny-village-street.jpg",
+          "neighborhoodBlurb": "Bronxville is a small Westchester village with large older homes \u2014 many from the early 20th century with original or period-replacement plumbing. The housing stock is predominantly single-family and co-op buildings.",
+          "faqs": [],
+          "serviceFaqs": {},
+          "heroPhotoAlt": "Bronxville village street with Tudor-style buildings in Westchester County NY"
+        },
+        {
+          "name": "Tarrytown",
+          "slug": "tarrytown",
+          "borough": "Westchester County",
+          "driveTime": "45\u201360 minutes",
+          "nearby": [
+            "Sleepy Hollow",
+            "Elmsford",
+            "White Plains",
+            "Irvington"
+          ],
+          "heroPhoto": "/images/tarrytown-ny-westchester-village.avif",
+          "neighborhoodBlurb": "Tarrytown is a mid-Westchester village on the Hudson River with a mix of Victorian-era single-family homes and newer construction. Many older homes in Tarrytown have galvanized supply lines and cast iron drain stacks that are reaching end of life.",
+          "faqs": [
+            {
+              "q": "Do you serve Tarrytown and Sleepy Hollow for plumbing and drain work?",
+              "a": "Yes. Tarrytown and neighboring Sleepy Hollow are in our Westchester service area. Drive time is roughly 45\u201360 minutes from the Bronx. We handle drain cleaning, pipe repair, water heater work, and emergency response."
+            }
+          ],
+          "serviceFaqs": {},
+          "heroPhotoAlt": "Tarrytown village in Westchester County New York along the Hudson River"
+        },
+        {
+          "name": "Pleasantville",
+          "slug": "pleasantville",
+          "borough": "Westchester County",
+          "driveTime": "50\u201365 minutes",
+          "nearby": [
+            "Mount Pleasant",
+            "Hawthorne",
+            "Briarcliff Manor",
+            "Chappaqua"
+          ],
+          "heroPhoto": "/images/pleasantville-ny-westchester-gazebo.jpg",
+          "neighborhoodBlurb": "Pleasantville is a residential Westchester village with older single-family homes, many built in the mid-20th century. Homes in Pleasantville frequently have aging galvanized water supply lines and may still have original cast iron drain systems.",
+          "faqs": [
+            {
+              "q": "Do you serve Pleasantville and Hawthorne?",
+              "a": "Yes \u2014 Pleasantville and neighboring Hawthorne are in our Westchester service area. Standard calls are same or next day. Emergency calls are 24/7."
+            }
+          ],
+          "serviceFaqs": {},
+          "heroPhotoAlt": "Gazebo in Pleasantville, Westchester County New York"
+        },
+        {
+          "name": "Hawthorne",
+          "slug": "hawthorne",
+          "borough": "Westchester County",
+          "driveTime": "45\u201360 minutes",
+          "nearby": [
+            "Pleasantville",
+            "Mount Pleasant",
+            "Elmsford",
+            "White Plains"
+          ],
+          "heroPhoto": "/images/hawthorne-ny-westchester-metro-north.jpg",
+          "neighborhoodBlurb": "Hawthorne is a hamlet in the Town of Mount Pleasant with mostly single-family residential housing. Like much of central Westchester, older homes here often have galvanized supply lines and aging drain systems that benefit from periodic inspection and cleaning.",
+          "faqs": [],
+          "serviceFaqs": {},
+          "heroPhotoAlt": "Hawthorne Metro-North station in Hawthorne, Westchester County New York"
+        }
+      ]
+    }
+  ]
+}

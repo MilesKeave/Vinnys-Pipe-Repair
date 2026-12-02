@@ -1,0 +1,27 @@
+{
+  "_comment": "ONBOARDING: Factual reference context per neighborhood — used to write area-specific content that is factual, not generic. Fill in as you learn each area. This data is NOT auto-imported into pages — it is reference material for Claude when writing neighborhood content.",
+
+  "neighborhoods": {
+    "neighborhood-one": {
+      "name": "Neighborhood One",
+      "region": "REGION 1",
+      "developmentEra": "DECADE built, e.g. '1920s–1940s'",
+      "buildingTypes": "Describe typical building types — single-family, two-family, multi-family, commercial, mixed-use",
+      "typicalIssues": [
+        "Common SERVICE issue in this neighborhood type",
+        "Another common issue tied to building era or stock"
+      ],
+      "localContext": "Any local facts relevant to your trade — building regulations, common materials, neighborhood characteristics that affect your work.",
+      "historicalNotes": "Optional — interesting local history relevant to building stock or infrastructure."
+    },
+    "neighborhood-two": {
+      "name": "Neighborhood Two",
+      "region": "REGION 1",
+      "developmentEra": "",
+      "buildingTypes": "",
+      "typicalIssues": [],
+      "localContext": "",
+      "historicalNotes": ""
+    }
+  }
+}

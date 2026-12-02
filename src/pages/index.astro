@@ -1,0 +1,297 @@
+---
+import Base from '../layouts/Base.astro';
+import business from '../data/business.json';
+import services from '../data/services.json';
+import areasData from '../data/areas.json';
+import jobsData from '../data/jobs.json';
+import { getCollection } from 'astro:content';
+
+const homeFaqs = [
+  { q: "Do you offer 24/7 emergency plumbing in the Bronx?", a: "Yes. Call 646-938-4496 at any hour. A real person answers — no answering service. We'll ask what's happening, tell you honestly what it's likely to cost, and dispatch." },
+  { q: "What neighborhoods in the Bronx do you serve?", a: `Core Bronx: Mott Haven, Fordham, Tremont, Riverdale, Pelham Bay, Parkchester, and all surrounding neighborhoods. We also serve Westchester County — Mount Vernon, Yonkers, New Rochelle, White Plains. <a href="/service-areas/" style="color:var(--color-accent);">See all service areas &rarr;</a>` },
+  { q: "Are you licensed to do plumbing work in NYC?", a: "Yes. Fully insured. License details and certificates of insurance available on request." },
+  { q: "Do you work in Bronx co-ops and apartment buildings?", a: "Yes. We work in pre-war tenements, post-war co-ops, and newer buildings throughout the Bronx. For riser shutoffs and alteration work, we coordinate with building management." }
+];
+
+// All service areas for homepage — full coverage = stronger geo relevance signal
+const coreAreas = (areasData as any).groups.flatMap((g: any) => g.areas);
+
+const publishedJobs = jobsData.jobs.filter((j: any) => j.published !== false).slice(0, 3);
+
+const allPosts = await getCollection('blog');
+const recentPosts = allPosts.sort((a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime()).slice(0, 3);
+
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": [business.schemaType, "LocalBusiness"],
+    "@id": `${business.url}/#business`,
+    "name": business.name,
+    "url": business.url,
+    "telephone": business.phoneTel,
+    "email": business.email,
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": business.address.city,
+      "addressRegion": business.address.state,
+      "addressCountry": "US"
+    },
+    "openingHoursSpecification": [
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"], "opens": "07:00", "closes": "18:00" }
+    ],
+    // hasCredential — hidden until license number confirmed with client
+    // "hasCredential": [
+    //   { "@type": "EducationalOccupationalCredential", "credentialCategory": "license", "name": business.license, "identifier": business.licenseId }
+    // ],
+    "areaServed": business.areasServed.map(a => ({ "@type": "Place", "name": a })),
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": business.geo.latitude,
+      "longitude": business.geo.longitude
+    },
+    "foundingDate": business.founded,
+    "founder": { "@type": "Person", "name": business.founder },
+    "logo": `${business.url}${business.logo}`,
+    "sameAs": business.sameAs
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": `${business.url}/#website`,
+    "url": business.url,
+    "name": business.name,
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": `${business.url}/?s={search_term_string}`,
+      "query-input": "required name=search_term_string"
+    }
+  }
+];
+---
+<Base
+  title={`Drain Cleaning & Pipe Repair in the Bronx | ${business.name}`}
+  description={`${business.name} — licensed plumber serving the Bronx and Westchester. Drain cleaning, pipe repair, emergency response, water heater, sewer. 24/7. Call 646-938-4496.`}
+  canonical={`${business.url}/`}
+  schema={schema}
+>
+
+  <!-- ═══ HERO — Full-width dark panel, Barlow Condensed H1 ═══ -->
+  <section style="background:var(--color-surface);border:1px solid var(--color-border);border-left:4px solid var(--color-cta);border-radius:4px;overflow:hidden;margin-bottom:16px;">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:0;">
+
+      <div style="padding:clamp(28px,5vw,52px);">
+
+        <!-- Eyebrow -->
+        <div class="eyebrow" style="margin-bottom:16px;">
+          Bronx &amp; Westchester &middot; Since {business.founded}
+        </div>
+
+        <!-- H1 — Barlow Condensed, condensed authority -->
+        <h1 style="font-family:'Barlow Condensed',sans-serif;font-size:clamp(38px,5.5vw,64px);font-weight:800;line-height:1.0;letter-spacing:0.01em;text-transform:uppercase;margin:0 0 20px;color:var(--color-dark);max-width:18ch;">
+          {/* ONBOARDING: Write specific keyword H1 — drain cleaning + Bronx in first 5 words */}
+          Drain Cleaning &amp; Pipe Repair — The Bronx
+        </h1>
+
+        <p style="font-family:'Inter',sans-serif;font-size:16px;color:var(--color-text-body);line-height:1.65;margin:0 0 28px;max-width:48ch;">
+          {business.name} is a licensed plumber based in the Bronx. Drain cleaning, pipe repair, emergency response, water heater, sewer. We serve the Bronx and Westchester — same day near the shop, 24/7 for emergencies.
+        </p>
+
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:36px;">
+          <a href={`tel:${business.phoneTel}`} class="btn-call-lg">Call {business.phone}</a>
+          <a href="/contact/" class="btn-email-lg">Email</a>
+        </div>
+
+        <!-- Stats strip — Barlow Condensed numbers, sharp dividers -->
+        <div class="wp-hero-stats" style="display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--color-border);border-radius:3px;overflow:hidden;background:var(--color-border);">
+          <div style="background:var(--color-bg);padding:16px 14px;">
+            <div style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:28px;color:var(--color-accent);line-height:1;">{new Date().getFullYear() - parseInt(business.founded)}+</div>
+            <div style="font-family:'Inter',sans-serif;font-size:11px;color:var(--color-text-muted);margin-top:4px;line-height:1.3;text-transform:uppercase;letter-spacing:0.04em;">Years in<br/>the Bronx</div>
+          </div>
+          <div style="background:var(--color-bg);padding:16px 14px;">
+            <div style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:28px;color:var(--color-accent);line-height:1;">24/7</div>
+            <div style="font-family:'Inter',sans-serif;font-size:11px;color:var(--color-text-muted);margin-top:4px;line-height:1.3;text-transform:uppercase;letter-spacing:0.04em;">Emergency<br/>response</div>
+          </div>
+          <div style="background:var(--color-bg);padding:16px 14px;">
+            <div style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:28px;color:var(--color-accent);line-height:1;">INS</div>
+            <div style="font-family:'Inter',sans-serif;font-size:11px;color:var(--color-text-muted);margin-top:4px;line-height:1.3;text-transform:uppercase;letter-spacing:0.04em;">Fully<br/>Insured</div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Hero image -->
+      <div class="wp-hero-img-wrap" style="min-height:360px;position:relative;overflow:hidden;">
+        <img src="/images/vinny-bronx-hero.png" alt="Vinny's Pipe Repair service van on a Bronx street" width="800" height="560" loading="eager" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block;" />
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══ SERVICES GRID — exposed table style ═══ -->
+  <section style="margin-bottom:16px;">
+    <div style="display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:12px;">
+      <h2 style="font-family:'Barlow Condensed',sans-serif;font-size:clamp(22px,3vw,30px);font-weight:800;letter-spacing:0.02em;text-transform:uppercase;margin:0;color:var(--color-dark);">What We Do</h2>
+      <a href="/services/" style="font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:700;letter-spacing:0.04em;text-transform:uppercase;color:var(--color-accent);">All services &rarr;</a>
+    </div>
+    <div style="display:grid;gap:1px;background:var(--color-border);border:1px solid var(--color-border);border-radius:4px;overflow:hidden;">
+      {(services as any[]).map((svc) => (
+        <a href={svc.slug === 'emergency-plumber' ? '/emergency/' : `/services/${svc.slug}/`} class="grid-cell service-row" style={`background:var(--color-bg);padding:16px 18px 16px 20px;text-decoration:none;color:inherit;display:flex;align-items:center;gap:12px;border-left:3px solid ${svc.slug === 'drain-cleaning' ? 'var(--color-cta)' : 'var(--color-accent)'};`}>
+          <div style="flex:1;min-width:0;">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;">
+              <span class="svc-name" style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:17px;letter-spacing:0.02em;color:var(--color-dark);">{svc.name}</span>
+              {svc.emergency && <span class="badge-247">24/7</span>}
+            </div>
+            <span style="font-size:13px;color:var(--color-text-muted);line-height:1.4;">{svc.blurb}</span>
+          </div>
+          <span style="font-family:'Barlow Condensed',sans-serif;font-size:18px;color:var(--color-text-muted);flex-shrink:0;">&rarr;</span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- ═══ TWO-UP: AREAS + WORK ═══ -->
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;margin-bottom:16px;">
+
+    <!-- Service areas — dark panel, area tiles -->
+    <div style="background:var(--color-bg);border:1px solid var(--color-border);border-radius:4px;padding:28px 24px;">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:16px;">
+        <div style="width:3px;height:16px;background:var(--color-cta);border-radius:1px;flex-shrink:0;"></div>
+        <div style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:var(--color-accent);">Service Areas</div>
+      </div>
+      <h2 style="font-family:'Barlow Condensed',sans-serif;font-size:clamp(18px,2.5vw,24px);font-weight:800;letter-spacing:0.02em;text-transform:uppercase;margin:0 0 8px;color:var(--color-dark);">The Bronx &amp; Westchester</h2>
+      <p style="font-size:14px;color:var(--color-text-muted);line-height:1.6;margin:0 0 20px;">Based in the Bronx. <a href="/service-areas/" style="color:var(--color-accent);">See the full area map &rarr;</a></p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:6px;">
+        {coreAreas.map((area: any) => (
+          <a href={`/service-areas/${area.slug}/`} class="area-tile">
+            <svg width="10" height="12" viewBox="0 0 12 14" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;">
+              <path d="M6 0C3.24 0 1 2.24 1 5c0 3.75 5 9 5 9s5-5.25 5-9c0-2.76-2.24-5-5-5zm0 6.75A1.75 1.75 0 1 1 6 3.25a1.75 1.75 0 0 1 0 3.5z" fill="var(--color-accent)"/>
+            </svg>
+            {area.name}
+          </a>
+        ))}
+      </div>
+    </div>
+
+    <!-- Recent work — if no stories yet, shows build prompt -->
+    <div style="background:#2d3f50;border:1px solid var(--color-border);border-radius:4px;padding:28px 24px;">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:16px;">
+        <div style="width:3px;height:16px;background:var(--color-cta);border-radius:1px;flex-shrink:0;"></div>
+        <div style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:var(--color-accent);">Recent Work</div>
+      </div>
+      <h2 style="font-family:'Barlow Condensed',sans-serif;font-size:clamp(18px,2.5vw,24px);font-weight:800;letter-spacing:0.02em;text-transform:uppercase;margin:0 0 20px;color:#f0f4f8;">Jobs This Month</h2>
+      {publishedJobs.length > 0 ? (
+        <div style="display:grid;gap:1px;background:var(--color-border);border-radius:3px;overflow:hidden;">
+          {publishedJobs.map((job: any) => (
+            <a href={`/service-areas/${job.areaSlug}/${job.jobSlug}/`} class="job-row" style="background:#2d3f50;padding:14px 16px;text-decoration:none;display:block;border-left:3px solid transparent;">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:5px;">
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <span style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:10px;letter-spacing:0.08em;text-transform:uppercase;background:rgba(78,158,196,0.18);color:var(--color-accent);padding:3px 7px;border-radius:2px;">{job.tag}</span>
+                  <span style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:15px;color:#f0f4f8;">{job.title}</span>
+                </div>
+                <span style="font-size:14px;color:#7a9ab2;flex-shrink:0;">&rarr;</span>
+              </div>
+              <div style="font-size:13px;color:#9ab8cc;line-height:1.45;">{job.teaser}</div>
+            </a>
+          ))}
+        </div>
+      ) : (
+        <div style="background:var(--color-bg);border:1px solid var(--color-border);border-radius:3px;padding:24px 20px;font-size:14px;color:var(--color-text-muted);line-height:1.6;">
+          Job stories will appear here as Vinny sends photos and jobs are published in jobs.json. Each story becomes a URL and feeds this list. Launch target: 10–15 published stories.
+        </div>
+      )}
+    </div>
+
+  </div>
+
+  <!-- ═══ RESIDENTIAL / COMMERCIAL SPLIT ═══ -->
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin-bottom:16px;">
+    <!-- Residential — orange-red CTA (high conversion) -->
+    <a href="/residential/" style="display:block;background:var(--color-cta);color:#fff;border-radius:4px;padding:28px 26px;text-decoration:none;">
+      <div style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.75);margin-bottom:10px;">Homeowners &amp; Landlords</div>
+      <div style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:22px;letter-spacing:0.02em;text-transform:uppercase;margin-bottom:10px;line-height:1.1;">Residential plumbing &rarr;</div>
+      <div style="font-family:'Inter',sans-serif;font-size:14px;opacity:0.85;line-height:1.55;">Drain cleaning, pipe repair, water heater, emergency response for Bronx homeowners and landlords. Same-day in core neighborhoods.</div>
+    </a>
+    <!-- Commercial — deep navy -->
+    <a href="/commercial/" style="display:block;background:#0a1f33;border:1px solid var(--color-border);color:var(--color-dark);border-radius:4px;padding:28px 26px;text-decoration:none;">
+      <div style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--color-accent);margin-bottom:10px;">GCs &amp; Property Managers</div>
+      <div style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:22px;letter-spacing:0.02em;text-transform:uppercase;margin-bottom:10px;line-height:1.1;color:var(--color-dark);">Commercial work &rarr;</div>
+      <div style="font-family:'Inter',sans-serif;font-size:14px;color:var(--color-text-muted);line-height:1.55;">Commercial drain cleaning, multi-unit building pipe repair, boiler service. Permit coordination for Bronx and Westchester commercial properties.</div>
+    </a>
+  </div>
+
+  <!-- ═══ TESTIMONIALS ═══ -->
+  <section style="margin-bottom:16px;">
+    <div style="display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:12px;">
+      <h2 style="font-family:'Barlow Condensed',sans-serif;font-size:clamp(22px,3vw,30px);font-weight:800;letter-spacing:0.02em;text-transform:uppercase;margin:0;color:var(--color-dark);">What Customers Say</h2>
+      <a href="https://www.google.com/maps/search/?api=1&query=Vinny%27s+Pipe+Repair+%26+Drain+Cleaning" rel="noopener noreferrer" target="_blank" style="font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:700;letter-spacing:0.04em;text-transform:uppercase;color:var(--color-accent);">Leave a review &rarr;</a>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;">
+      {(business as any).testimonials?.map((t: any) => (
+        <div class="review-tile">
+          <div style="display:flex;gap:3px;margin-bottom:14px;">
+            {[1,2,3,4,5].map(() => (
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="var(--color-highlight)" xmlns="http://www.w3.org/2000/svg"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            ))}
+          </div>
+          <blockquote style="margin:0 0 16px;font-family:'Inter',sans-serif;font-size:14px;color:var(--color-text-body);line-height:1.65;font-style:italic;">"{t.text}"</blockquote>
+          <div style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:13px;letter-spacing:0.04em;text-transform:uppercase;color:var(--color-dark);">{t.name} &middot; <span style="color:var(--color-text-muted);font-weight:400;">{t.date}</span></div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- ═══ FAQ PREVIEW ═══ -->
+  <section style="margin-bottom:16px;">
+    <div style="display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:12px;">
+      <h2 style="font-family:'Barlow Condensed',sans-serif;font-size:clamp(22px,3vw,30px);font-weight:800;letter-spacing:0.02em;text-transform:uppercase;margin:0;color:var(--color-dark);">Common Questions</h2>
+      <a href="/faq/" style="font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:700;letter-spacing:0.04em;text-transform:uppercase;color:var(--color-accent);">All FAQs &rarr;</a>
+    </div>
+    <div style="display:grid;gap:1px;background:var(--color-border);border:1px solid var(--color-border);border-radius:4px;overflow:hidden;">
+      {homeFaqs.map((faq) => (
+        <details style="background:var(--color-bg);">
+          <summary style="display:flex;align-items:center;justify-content:space-between;padding:18px 20px;cursor:pointer;gap:12px;">
+            <span style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:17px;letter-spacing:0.01em;color:var(--color-dark);">{faq.q}</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent)" stroke-width="2.5" stroke-linecap="round" style="flex-shrink:0;"><polyline points="6 9 12 15 18 9"/></svg>
+          </summary>
+          <div style="padding:0 20px 18px;font-family:'Inter',sans-serif;font-size:14px;color:var(--color-text-body);line-height:1.65;" set:html={faq.a}></div>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <!-- ═══ BLOG PREVIEW ═══ -->
+  {recentPosts.length > 0 && (
+    <section style="margin-bottom:16px;">
+      <div style="display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:12px;">
+        <h2 style="font-family:'Barlow Condensed',sans-serif;font-size:clamp(22px,3vw,30px);font-weight:800;letter-spacing:0.02em;text-transform:uppercase;margin:0;color:var(--color-dark);">Plumbing Tips</h2>
+        <a href="/blog/" style="font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:700;letter-spacing:0.04em;text-transform:uppercase;color:var(--color-accent);">All articles &rarr;</a>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;">
+        {recentPosts.map((post) => (
+          <a href={`/blog/${post.id}/`} class="blog-card" style="display:block;padding:22px 20px;text-decoration:none;color:inherit;">
+            <div style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:var(--color-accent);margin-bottom:8px;">{post.data.category}</div>
+            <div style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:17px;letter-spacing:0.01em;color:var(--color-dark);line-height:1.25;margin-bottom:10px;">{post.data.title}</div>
+            <div style="font-family:'Inter',sans-serif;font-size:13px;color:var(--color-text-muted);line-height:1.55;">{post.data.excerpt}</div>
+            <div style="margin-top:14px;font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;letter-spacing:0.04em;text-transform:uppercase;color:var(--color-accent);">Read &rarr;</div>
+          </a>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <!-- ═══ BOTTOM CTA STRIP ═══ -->
+  <div style="background:#0a1f33;border:1px solid var(--color-border);border-top:3px solid var(--color-cta);border-radius:4px;padding:40px 34px;margin-bottom:12px;">
+    <div class="wp-cta-bar">
+      <div>
+        <div style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:var(--color-accent);margin-bottom:8px;">Ready to get it fixed?</div>
+        <h2 style="font-family:'Barlow Condensed',sans-serif;font-size:clamp(26px,4vw,40px);font-weight:800;letter-spacing:0.02em;text-transform:uppercase;margin:0 0 10px;color:var(--color-dark);line-height:1.0;">Call or message — we answer.</h2>
+        <p style="font-family:'Inter',sans-serif;font-size:15px;color:var(--color-text-muted);margin:0;max-width:52ch;line-height:1.6;">We'll ask the right questions and tell you honestly what you're looking at. No pressure, no upselling.</p>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;flex-shrink:0;">
+        <a href={`tel:${business.phoneTel}`} class="btn-call-xl">Call {business.phone}</a>
+        <a href="/contact/" class="btn-email-xl">Email</a>
+      </div>
+    </div>
+  </div>
+
+</Base>

@@ -1,0 +1,204 @@
+---
+import Base from '../layouts/Base.astro';
+import jobsData from '../data/jobs.json';
+import business from '../data/business.json';
+import services from '../data/services.json';
+
+// Residential job stories = not commercial
+const residentialJobs = (jobsData.jobs as any[]).filter(
+  (j) => j.commercial !== true && j.published !== false
+);
+
+const faqs = [
+  {
+    q: `Do you work in pre-war apartments, co-ops, and two-family homes?`,
+    a: `Yes. The majority of our residential work is in pre-war Bronx buildings — tenements with aging cast iron and galvanized pipes, Art Deco co-ops on the Grand Concourse, post-war six-stories, and two-family homes throughout the Bronx. We also work in Westchester single-family and older colonial homes. If your building has plumbing, we work in it.`
+  },
+  {
+    q: `How quickly can you respond to a residential plumbing call?`,
+    a: `Same day for most calls in the Bronx and southern Westchester. For active water emergencies — burst pipes, sewage backup, flooding — we respond 24/7. We quote the job before we start. No surprise billing after the fact.`
+  },
+  {
+    q: `Do you handle drain cleaning in occupied apartments?`,
+    a: `Yes. Clearing clogged drains in occupied apartments and co-ops is one of the most common calls we get. We work around tenants, use drop cloths, and leave the space clean. For recurring main line blockages in multi-unit buildings, we can scope and jet the main rather than just snake each individual fixture.`
+  },
+  {
+    q: `Can you replace galvanized or cast iron pipes in an older Bronx building?`,
+    a: `Yes. Galvanized and cast iron pipe replacement is routine work for us — the Bronx has a large stock of pre-war buildings where this comes up regularly. We assess what's failing, replace what needs replacing, and are straightforward about what can wait. We're not going to recommend a full repipe when a targeted repair will hold.`
+  },
+  {
+    q: `What residential plumbing services do you offer?`,
+    a: `Drain cleaning (snake and hydro-jet), sewer cleaning and repair, pipe repair and replacement (galvanized, cast iron, copper, PVC), water heater repair and installation, boiler repair and installation, leak detection, fixture installation (toilets, faucets, garbage disposals, dishwashers), and 24/7 emergency response.`
+  }
+];
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": business.url },
+    { "@type": "ListItem", "position": 2, "name": "Residential", "item": `${business.url}/residential/` }
+  ]
+};
+
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": `Residential ${business.serviceType} Contractor in ${business.serviceArea}`,
+  "description": `Residential plumbing contractor in ${business.serviceArea}. Drain cleaning, pipe repair and replacement, water heaters, boilers, fixture installation, and 24/7 emergency response for homeowners, landlords, and property owners.`,
+  "provider": {
+    "@type": business.schemaType,
+    "@id": `${business.url}/#business`,
+    "name": business.name,
+    "telephone": business.phoneTel,
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": business.address.street,
+      "addressLocality": business.address.city,
+      "addressRegion": business.address.state,
+      "postalCode": business.address.zip,
+      "addressCountry": "US"
+    }
+  },
+  "areaServed": business.areasServed.map((a: string) => ({ "@type": "Place", "name": a })),
+  "offers": {
+    "@type": "Offer",
+    "name": "Free estimate",
+    "price": "0",
+    "priceCurrency": "USD",
+    "description": `Free estimate for residential ${business.serviceType.toLowerCase()} in ${business.serviceArea}`
+  }
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": faqs.map(faq => ({
+    "@type": "Question",
+    "name": faq.q,
+    "acceptedAnswer": { "@type": "Answer", "text": faq.a }
+  }))
+};
+---
+<Base
+  title={`Residential ${business.serviceType} Contractor in ${business.serviceArea} | ${business.name}`}
+  description={`Residential plumber for homeowners and landlords in ${business.serviceArea}. Drain cleaning, pipe repair, water heaters, boilers, emergencies. ${business.name} — call ${business.phone}.`}
+  canonical={`${business.url}/residential/`}
+  schema={[breadcrumbSchema, serviceSchema, faqSchema]}
+>
+
+  <!-- Breadcrumb -->
+  <nav style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--color-text-light); margin-bottom: 16px;">
+    <a href="/" style="color: var(--color-text-light);">Home</a>
+    <span style="margin: 0 6px;">/</span>
+    <span style="color: var(--color-text-body);">Residential</span>
+  </nav>
+
+  <!-- Hero -->
+  <section class="section-card" style="padding: clamp(28px, 4vw, 52px); margin-bottom: 12px;">
+    <div class="eyebrow" style="margin-bottom: 14px;">{business.serviceArea.toUpperCase()} &middot; HOMEOWNERS &amp; LANDLORDS</div>
+    <h1 style="font-size: clamp(26px, 4vw, 40px); font-weight: 800; line-height: 1.1; letter-spacing: -0.03em; margin: 0 0 18px; max-width: 26ch;">Residential Plumber & Drain Cleaning in the Bronx & Westchester</h1>
+    <p style="font-size: 17px; color: var(--color-text-body); line-height: 1.65; margin: 0 0 16px; max-width: 64ch;">{business.name} handles residential plumbing for homeowners, landlords, and property owners across {business.serviceArea}. Drain cleaning, clogged drain clearing, pipe repair and replacement, water heater service, boiler repair, leak detection, fixture installation, and 24/7 emergency response.</p>
+    <p style="font-size: 16px; color: var(--color-text-body); line-height: 1.65; margin: 0 0 24px; max-width: 64ch;">We work in occupied homes — pre-war tenements, two-families, co-ops, and Westchester single-family houses. Drop cloths down, the job done right, the space left clean. Fully insured.</p>
+    <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+      <a href={`tel:${business.phoneTel}`} class="btn-call-lg">Call {business.phone}</a>
+      <a href="/contact/" class="btn-email-lg">Email</a>
+    </div>
+  </section>
+
+  <!-- Credentials bar -->
+  {/* LICENSED cell hidden until license number confirmed with client */}
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1px; background: var(--color-border); border-radius: 14px; overflow: hidden; margin-bottom: 12px;">
+    <div style="background: var(--color-surface); padding: 18px 20px;">
+      <div style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: var(--color-accent); letter-spacing: 0.08em; margin-bottom: 6px;">INSURED</div>
+      <div style="font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 14px; color: var(--color-dark);">Fully insured</div>
+      <div style="font-size: 13px; color: var(--color-text-muted); margin-top: 3px;">Certificates of insurance available on request</div>
+    </div>
+    <div style="background: var(--color-surface); padding: 18px 20px;">
+      <div style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: var(--color-accent); letter-spacing: 0.08em; margin-bottom: 6px;">EMERGENCY</div>
+      <div style="font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 14px; color: var(--color-dark);">24/7 emergency response</div>
+      <div style="font-size: 13px; color: var(--color-text-muted); margin-top: 3px;">We quote before we roll</div>
+    </div>
+    <div style="background: var(--color-surface); padding: 18px 20px;">
+      <div style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: var(--color-accent); letter-spacing: 0.08em; margin-bottom: 6px;">BASED</div>
+      <div style="font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 14px; color: var(--color-dark);">{business.address.city}</div>
+      <div style="font-size: 13px; color: var(--color-text-muted); margin-top: 3px;">Same-day in core neighborhoods</div>
+    </div>
+  </div>
+
+  <!-- Service hub links -->
+  {/* ONBOARDING: Add residential sub-pages for major service categories once you have content */}
+  <section class="section-card" style="padding: 32px 28px; margin-bottom: 12px;">
+    <h2 style="font-size: 19px; font-weight: 800; margin: 0 0 6px; letter-spacing: -0.02em;">Residential services</h2>
+    <p style="font-size: 14px; color: var(--color-text-muted); margin: 0 0 18px;">Each page covers that service in detail with real job stories from the neighborhoods we serve.</p>
+    <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+      {(services as any[]).filter((s: any) => s.slug !== 'emergency-service').map((svc: any) => (
+        <a href={`/services/${svc.slug}/`} class="pill-light">{svc.name}</a>
+      ))}
+    </div>
+  </section>
+
+  <!-- Residential job stories -->
+  {residentialJobs.length > 0 && (
+    <section class="section-card" style="padding: 32px 28px; margin-bottom: 12px;">
+      <h2 style="font-size: 19px; font-weight: 800; margin: 0 0 6px; letter-spacing: -0.02em;">Residential jobs across {business.serviceArea}</h2>
+      <p style="font-size: 14px; color: var(--color-text-muted); margin: 0 0 18px;">Real jobs, each with a full write-up of the problem and how we fixed it.</p>
+      <div style="display: grid; gap: 1px; background: var(--color-border); border-radius: 10px; overflow: hidden;">
+        {residentialJobs.slice(0, 10).map((job: any) => (
+          <a href={`/service-areas/${job.areaSlug}/${job.jobSlug}/`} class="job-row" style="background: var(--color-surface); padding: 16px 18px; text-decoration: none; display: block;">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 5px;">
+              <div style="display: flex; align-items: center; gap: 8px;">
+                <span style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; background: var(--color-bg); color: var(--color-accent); padding: 3px 7px; border-radius: 4px; letter-spacing: 0.06em;">{job.tag}</span>
+                <span style="font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 14px; color: var(--color-dark);">{job.title}</span>
+              </div>
+              <span style="font-size: 14px; color: var(--color-text-light); flex-shrink: 0;">&rarr;</span>
+            </div>
+            <div style="font-size: 13px; color: var(--color-text-muted); line-height: 1.45;">{job.teaser}</div>
+          </a>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <!-- FAQs -->
+  <section class="section-card" style="padding: 32px 28px; margin-bottom: 12px;">
+    <h2 style="font-size: 19px; font-weight: 800; margin: 0 0 20px; letter-spacing: -0.02em;">Questions from homeowners</h2>
+    <div style="display: grid; gap: 18px;">
+      {faqs.map((faq) => (
+        <div>
+          <h3 style="font-size: 15px; font-weight: 700; margin: 0 0 6px;">{faq.q}</h3>
+          <p style="font-size: 14px; color: var(--color-text-body); line-height: 1.6; margin: 0;">{faq.a}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Back links -->
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; margin-bottom: 12px;">
+    <a href="/services/" style="display: flex; align-items: center; gap: 12px; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 14px; padding: 18px 20px; text-decoration: none; color: inherit;">
+      <span style="font-size: 20px; color: var(--color-accent);">&rarr;</span>
+      <div>
+        <div style="font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 14px; color: var(--color-dark);">All services</div>
+        <div style="font-size: 13px; color: var(--color-text-muted); margin-top: 2px;">Full scope of what we do</div>
+      </div>
+    </a>
+    <a href="/commercial/" style="display: flex; align-items: center; gap: 12px; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 14px; padding: 18px 20px; text-decoration: none; color: inherit;">
+      <span style="font-size: 20px; color: var(--color-accent);">&rarr;</span>
+      <div>
+        <div style="font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 14px; color: var(--color-dark);">Commercial work</div>
+        <div style="font-size: 13px; color: var(--color-text-muted); margin-top: 2px;">GC and property manager jobs</div>
+      </div>
+    </a>
+  </div>
+
+  <!-- CTA -->
+  <div style="background: var(--color-link); color: var(--color-surface); border-radius: 18px; padding: 40px 34px; text-align: center;">
+    <h2 style="font-size: clamp(20px, 3vw, 28px); font-weight: 800; margin: 0 0 10px; letter-spacing: -0.02em;">Problem at your home?</h2>
+    <p style="font-size: 15px; opacity: 0.85; margin: 0 0 22px; max-width: 52ch; margin-left: auto; margin-right: auto;">Call us or send a message. We'll ask the right questions and tell you honestly what you're looking at.</p>
+    <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+      <a href={`tel:${business.phoneTel}`} class="btn-call-xl">Call {business.phone}</a>
+      <a href="/contact/" class="btn-email-xl">Email</a>
+    </div>
+  </div>
+
+</Base>

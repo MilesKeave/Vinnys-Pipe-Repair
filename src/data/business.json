@@ -1,0 +1,145 @@
+{
+  "_comment": "Vinny's Pipe Repair & Drain Cleaning — Bronx + Westchester. TODOs marked with TODO: prefix. Confirm with client before launch.",
+
+  "name": "Vinny's Pipe Repair & Drain Cleaning",
+  "shortName": "Vinny's",
+  "url": "https://www.vinnyspiperepairdraincleaning.com",
+  "phone": "(646) 938-4496",
+  "phoneTel": "+16469384496",
+  "email": "vinnysplumbing@gmail.com",
+  "formspreeId": "xkjrdydo",
+
+  "address": {
+    "street": "TODO Street Address",
+    "city": "Bronx",
+    "state": "NY",
+    "zip": "TODO",
+    "full": "TODO Street Address, Bronx, NY TODO"
+  },
+
+  "geo": {
+    "latitude": 40.8448,
+    "longitude": -73.8648,
+    "_note": "TODO: Update to exact business address coordinates"
+  },
+
+  "hours": "Monday-Saturday, 7am-6pm · 24/7 emergency service",
+  "hoursSchema": "Mo-Sa 07:00-18:00",
+  "founded": "2018",
+  "founder": "Vinny Laca",
+
+  "certifications": [
+    "Fully Insured"
+  ],
+
+  "areasServed": [
+    "The Bronx", "Westchester County",
+    "Mott Haven", "Fordham", "Riverdale", "Tremont", "Pelham Bay", "Parkchester",
+    "Mount Vernon", "Yonkers", "New Rochelle"
+  ],
+
+  "logo": "/images/vinny-logo-blue.png",
+  "logoPng": "/images/vinny-logo-white.png",
+
+  "gbpReviewUrl": "https://g.page/r/CSzAmj1mHjabEAI/review",
+
+  "gbpShareUrl": "https://share.google/GHhN4iZmTD39Zqauw",
+
+  "sameAs": [
+    "https://share.google/GHhN4iZmTD39Zqauw",
+    "https://www.yelp.com/biz/vinnys-pipe-repair-and-drain-cleaning-bronx",
+    "https://www.angi.com/companylist/us/ny/bronx/vinnys-pipe-repair-drain-cleaning-corporation-reviews-41742850.htm",
+    "https://www.homeadvisor.com/rated.VinnysPipeRepair.41742850.html",
+    "https://www.thumbtack.com/ny/bronx/24-hour-plumbers/vinnys-pipe-repair-drain-cleaning-corp/service/362193149452730369"
+  ],
+
+  "schemaType": "Plumber",
+  "serviceArea": "the Bronx and Westchester",
+  "serviceType": "Plumbing",
+  "tagline": "Licensed plumber — Bronx & Westchester.",
+
+  "brand": {
+    "_comment": "Dark navy base. Blue accent for info/links. Amber-gold CTA for action — high contrast on dark, distinct from blue. Edit these 12 values to repaint the site.",
+    "colorBg":          "#0f1215",
+    "colorSurface":     "#1e2a35",
+    "colorBorder":      "#3a5068",
+    "colorDark":        "#f0f4f8",
+    "colorAccent":      "#4e9ec4",
+    "colorLink":        "#72c0e0",
+    "colorCta":         "#4e9ec4",
+    "colorCtaHover":    "#3a8bb0",
+    "colorHighlight":   "#f0b429",
+    "colorAccentLight": "#a0d8f0",
+    "colorTextBody":    "#c8daea",
+    "colorTextMuted":   "#7a9ab2",
+    "colorTextLight":   "#536e82"
+  },
+
+  "testimonials": [
+    {
+      "name": "Jack J.",
+      "date": "November 2026",
+      "rating": 5,
+      "text": "Great experience! I had work done on the sewer line in my house, and everything went smoothly. He was professional, knowledgeable, and took the time to explain what needed to be done. Vinny did a great job, was reliable, and made sure everything was taken care of properly. I'm very happy with the service and would definitely recommend him to anyone looking for a good, honest plumber!"
+    },
+    {
+      "name": "Henry W.",
+      "date": "August 2026",
+      "rating": 5,
+      "text": "I have used Vinny's plumbing services more than 10 times over the past 5 years. Vinny is always prompt, very polite and does a great job at a very fair price. I would strongly recommend Vinny's plumbing services."
+    },
+    {
+      "name": "Laura Irving",
+      "date": "January 2025",
+      "rating": 5,
+      "text": "I recently hired Vinny's to remove and install a sink and toilet, and I couldn't be happier with the service. He was punctual, arriving right on time, and worked efficiently to complete the job. Everything was done exactly as promised, with great attention to detail. He also left the space neat and clean, which I truly appreciated. If you're looking for a professional who does excellent work without any hassle, I highly recommend him!"
+    },
+    {
+      "name": "Joann Regno",
+      "date": "December 2024",
+      "rating": 5,
+      "text": "Excellent customer service. Excellent workmanship. Excellent reliability. Excellent rates. Such a pleasant change compared to so many others I've had do work at my home."
+    },
+    {
+      "name": "Gerri S.",
+      "date": "October 2024",
+      "rating": 5,
+      "text": "Vinny works fast and very well. He's dependable and always on time."
+    },
+    {
+      "name": "Joe Mercado",
+      "date": "October 2024",
+      "rating": 5,
+      "text": "Vinny's pipe repair came well recommended, I needed a fast repair for a broken pipe in the basement and he came over on a Sunday when no one would do it. He fixed the problem and cleaned the area after the repair. I highly recommend them because not only he repaired it on a Sunday but his price was very reasonable."
+    },
+    {
+      "name": "Carol Opas",
+      "date": "March 2024",
+      "rating": 5,
+      "text": "Excellent response. Able to fix and replace faucet in kitchen. Will use him again. Also follows up."
+    },
+    {
+      "name": "Lourdes Ortiz",
+      "date": "February 2022",
+      "rating": 5,
+      "text": "I highly recommend Vinny for plumbing work — I even recommended him to my sister and the outcome was just as positive. He is professional, knowledgeable, punctual, and patient. He provided quality work that was affordable. Vinny is prompt in responding to calls and he thoroughly follows through on the work. I would definitely hire him again."
+    },
+    {
+      "name": "Marina P.",
+      "date": "February 2022",
+      "rating": 5,
+      "text": "Vinny installed my DIY project vanity cabinet, sink and faucet in my bathroom. He was very responsive and patient when I was buying the supplies. The work was done very fast. It looks beautiful."
+    },
+    {
+      "name": "Sal O.",
+      "date": "February 2022",
+      "rating": 5,
+      "text": "You want to call this man to your house! Vinny fixed all the problems that the previous plumber service made and solved a problem we had been working to fix for a whole week. He'll explain things out logically, and so he's easy to trust. Just follow the logic. He's now on my contact list."
+    }
+  ],
+
+  "ga4MeasurementId": "G-CNCFBW2J1Q",
+
+  "mapsEmbedUrl": null,
+  "_mapsNote": "TODO: Google Maps Share > Embed > copy iframe src."
+}

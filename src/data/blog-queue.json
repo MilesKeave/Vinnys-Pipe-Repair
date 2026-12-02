@@ -1,0 +1,39 @@
+{
+  "_comment": "ONBOARDING: Editorial calendar. 2 posts per month recommended. Each post maps to a file in src/content/blog/. Set posted:true when published. Plan 3 months ahead.",
+
+  "posts": [
+    {
+      "slug": "post-slug-here",
+      "title": "Blog Post Title — Written as a Question or Clear Topic",
+      "targetDate": "2026-02-01",
+      "intent": "informational",
+      "_intentOptions": ["informational", "commercial", "transactional"],
+      "primaryKeyword": "primary search term",
+      "secondaryKeywords": ["related term 1", "related term 2"],
+      "internalLinks": [
+        { "anchor": "Service One", "url": "/services/service-one/" },
+        { "anchor": "service areas", "url": "/service-areas/" }
+      ],
+      "audience": "residential",
+      "_audienceOptions": ["residential", "commercial"],
+      "posted": false,
+      "postedDate": null,
+      "notes": "TOPIC NOTES — what angle, what the customer is searching for, what the answer should be."
+    },
+    {
+      "slug": "second-post-slug",
+      "title": "Second Blog Post Title",
+      "targetDate": "2026-02-15",
+      "intent": "commercial",
+      "primaryKeyword": "service keyword + city",
+      "secondaryKeywords": ["related 1"],
+      "internalLinks": [
+        { "anchor": "Service Two", "url": "/services/service-two/" }
+      ],
+      "audience": "residential",
+      "posted": false,
+      "postedDate": null,
+      "notes": "TOPIC NOTES."
+    }
+  ]
+}

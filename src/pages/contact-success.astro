@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import business from '../data/business.json';
+---
+<Base
+  title={`Message Sent | ${business.name}`}
+  description={`Your message has been sent to ${business.name}.`}
+  canonical={`${business.url}/contact-success/`}
+  robots="noindex, nofollow"
+>
+  <script>
+    if (window.gtag) {
+      gtag('event', 'form_submission', { page_path: '/contact' });
+      gtag('event', 'lead', { lead_type: 'form_submission', page_path: '/contact' });
+    }
+  </script>
+
+  <div style="min-height: 50vh; display: flex; align-items: center; justify-content: center; padding: 40px 16px;">
+    <div class="section-card" style="max-width: 540px; width: 100%; padding: 48px 40px; text-align: center;">
+      <div style="font-family: 'IBM Plex Mono', monospace; font-size: 28px; color: var(--color-accent); margin-bottom: 16px;">&#10003;</div>
+      <h1 style="font-size: clamp(22px, 4vw, 30px); font-weight: 800; letter-spacing: -0.02em; margin: 0 0 12px;">Message sent</h1>
+      <p style="font-size: 16px; color: var(--color-text-body); line-height: 1.65; margin: 0 0 28px;">We received your message and will get back to you same day during business hours. For urgent issues, please call us directly.</p>
+      <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+        <a href={`tel:${business.phoneTel}`} class="btn-call-lg">Call {business.phone}</a>
+        <a href="/" class="btn-email-lg">Back to home</a>
+      </div>
+    </div>
+  </div>
+
+</Base>

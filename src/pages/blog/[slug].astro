@@ -1,0 +1,230 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection, render } from 'astro:content';
+import business from '../../data/business.json';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  return posts.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry }
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content, headings } = await render(entry);
+
+const allPosts = await getCollection('blog');
+const relatedPosts = allPosts.filter(p => p.id !== entry.id).slice(0, 3);
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": business.url },
+    { "@type": "ListItem", "position": 2, "name": "Blog", "item": `${business.url}/blog/` },
+    { "@type": "ListItem", "position": 3, "name": entry.data.title, "item": `${business.url}/blog/${entry.id}/` }
+  ]
+};
+
+const isoDate = new Date(entry.data.date + ' 00:00:00 UTC').toISOString().split('T')[0];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": entry.data.title,
+  "description": entry.data.excerpt,
+  "abstract": entry.data.excerpt,
+  "author": {
+    "@type": "Person",
+    "@id": `${business.url}/about/#owner`,
+    "name": "Vinny",
+    "jobTitle": "Owner",
+    "worksFor": {
+      "@type": "Organization",
+      "@id": `${business.url}/#business`,
+      "name": business.name
+    },
+    "url": `${business.url}/about/`
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": business.name,
+    "@id": `${business.url}/#business`
+  },
+  "url": `${business.url}/blog/${entry.id}/`,
+  "datePublished": isoDate,
+  "dateModified": isoDate,
+  "image": entry.data.photo ?? `${business.url}/images/og-default.png`
+};
+
+const h2Headings = headings.filter(h => h.depth === 2);
+const isCommercial = entry.data.audience === 'commercial';
+---
+<Base
+  title={`${entry.data.title} | ${business.name}`}
+  description={entry.data.excerpt}
+  canonical={`${business.url}/blog/${entry.id}/`}
+  schema={[breadcrumbSchema, articleSchema]}
+>
+
+  <!-- Breadcrumb -->
+  <nav style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--color-text-light); margin-bottom: 16px;">
+    <a href="/" style="color: var(--color-text-light);">Home</a>
+    <span style="margin: 0 6px;">/</span>
+    <a href="/blog/" style="color: var(--color-text-light);">Blog</a>
+    <span style="margin: 0 6px;">/</span>
+    <span style="color: var(--color-text-body);">{entry.data.title}</span>
+  </nav>
+
+  <div class="blog-layout">
+
+    <!-- TOC (sidebar col) -->
+    {h2Headings.length > 0 && (
+      <div class="blog-toc section-card" style="padding: 22px 20px; align-self: start;">
+        <div style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: var(--color-text-light); letter-spacing: 0.1em; margin-bottom: 12px;">ON THIS PAGE</div>
+        <nav style="display: grid; gap: 6px;">
+          {h2Headings.map((h) => (
+            <a href={`#${h.slug}`} class="toc-link" style="font-size: 14px; color: var(--color-text-body); line-height: 1.4; padding: 4px 0;">{h.text}</a>
+          ))}
+        </nav>
+      </div>
+    )}
+
+    <!-- Article -->
+    <article class="blog-article">
+      <div class="section-card" style="padding: clamp(24px, 4vw, 44px); margin-bottom: 12px;">
+        <div style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--color-text-light); letter-spacing: 0.08em; margin-bottom: 12px;">{entry.data.category} &middot; {entry.data.date} &middot; {entry.data.readTime}</div>
+        <h1 style="font-size: clamp(22px, 4vw, 34px); font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; margin: 0 0 14px;">{entry.data.title}</h1>
+        <p style="font-size: 18px; font-weight: 500; color: var(--color-text-body); line-height: 1.6; margin: 0 0 16px;">{entry.data.excerpt}</p>
+        <div style="font-size: 13px; color: var(--color-text-muted); margin-bottom: 24px;">By <a href="/about/" style="color: var(--color-link); font-weight: 600;">Vinny</a>, Owner · {business.name}</div>
+        {entry.data.photo && (
+          <img
+            src={entry.data.photo}
+            alt={entry.data.photoAlt ?? ''}
+            width="1680"
+            height="944"
+            loading="eager"
+            style="width: 100%; height: auto; border-radius: 10px; margin-bottom: 28px; display: block;"
+          />
+        )}
+        <div class="article-body">
+          <Content />
+        </div>
+
+        <!-- Mid-article inline CTA -->
+        <div style="background: var(--color-bg); border-radius: 12px; padding: 20px 22px; margin-top: 32px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;">
+          <div>
+            {isCommercial ? (
+              <>
+                <div style="font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 16px; margin-bottom: 2px;">Managing a commercial property?</div>
+                <div style="font-size: 13px; color: var(--color-text-muted);">{business.serviceArea} · Licensed &amp; insured</div>
+              </>
+            ) : (
+              <>
+                <div style="font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 16px; margin-bottom: 2px;">Ready to book? We're available same-day.</div>
+                <div style="font-size: 13px; color: var(--color-text-muted);">{business.serviceArea} · 24/7 for emergencies</div>
+              </>
+            )}
+          </div>
+          <div style="display: flex; gap: 8px; flex-shrink: 0; flex-wrap: wrap;">
+            <a href={`tel:${business.phoneTel}`} class="btn-call">Call {business.phone}</a>
+            {isCommercial ? (
+              <a href="/contact/" class="btn-email">Send us your scope</a>
+            ) : (
+              <>
+                <a href={`sms:${business.phoneTel}`} class="btn-email">Text us</a>
+                <a href={`mailto:${business.email}?subject=Website%20Inquiry&body=%0A%0A---%0AMessage%20sent%20via%20${business.url}`} class="btn-email">Email</a>
+              </>
+            )}
+          </div>
+        </div>
+
+        {entry.data.ctaHeading && (
+          <div style="background: var(--color-bg); border-radius: 12px; padding: 22px 24px; margin-top: 12px; display: flex; flex-direction: column; gap: 10px; align-items: flex-start;">
+            <div style="font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 18px;">{entry.data.ctaHeading}</div>
+            {entry.data.ctaBody && <div style="font-size: 14px; color: var(--color-text-body);">{entry.data.ctaBody}</div>}
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+              <a href={`tel:${business.phoneTel}`} class="btn-call-lg">Call {business.phone}</a>
+              <a href={`mailto:${business.email}?subject=Website%20Inquiry&body=%0A%0A---%0AMessage%20sent%20via%20${business.url}`} class="btn-email-lg">Email us</a>
+            </div>
+          </div>
+        )}
+      </div>
+    </article>
+
+    <!-- Related reading (sidebar) -->
+    {relatedPosts.length > 0 && (
+      <div class="blog-related section-card" style="padding: 22px 20px; align-self: start;">
+        <div style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: var(--color-text-light); letter-spacing: 0.1em; margin-bottom: 14px;">RELATED READING</div>
+        <div style="display: grid; gap: 10px;">
+          {relatedPosts.map((post) => (
+            <a href={`/blog/${post.id}/`} style="font-size: 14px; color: var(--color-link); line-height: 1.4; font-weight: 500;">{post.data.title}</a>
+          ))}
+        </div>
+      </div>
+    )}
+
+    <!-- Call block (sidebar, sticky) -->
+    <div class="blog-cta" style="background: #0a1f33; color: var(--color-dark); border-radius: 16px; padding: 22px 20px; align-self: start; position: sticky; top: 96px;">
+      {isCommercial ? (
+        <>
+          <div style="font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 17px; margin-bottom: 8px;">Commercial job?</div>
+          <div style="font-size: 13px; opacity: 0.8; margin-bottom: 14px; line-height: 1.5;">{business.serviceArea}. GC-friendly. Certs of insurance on request.</div>
+          <div style="display: flex; flex-direction: column; gap: 8px;">
+            <a href={`tel:${business.phoneTel}`} class="btn-call" style="display: block; text-align: center; padding: 11px 14px;">Call {business.phone}</a>
+            <a href="/contact/" style="display: block; text-align: center; padding: 10px 14px; border-radius: 9px; border: 1px solid rgba(255,253,250,0.25); font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 14px; color: var(--color-surface);">Send us your scope</a>
+          </div>
+        </>
+      ) : (
+        <>
+          <div style="font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 17px; margin-bottom: 8px;">Got a problem?</div>
+          <div style="font-size: 13px; opacity: 0.8; margin-bottom: 14px; line-height: 1.5;">{business.serviceArea}. 24/7 for emergencies.</div>
+          <div style="display: flex; flex-direction: column; gap: 8px;">
+            <a href={`tel:${business.phoneTel}`} class="btn-call" style="display: block; text-align: center; padding: 11px 14px;">Call {business.phone}</a>
+            <a href={`sms:${business.phoneTel}`} style="display: block; text-align: center; padding: 10px 14px; border-radius: 9px; border: 1px solid rgba(255,253,250,0.25); font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 14px; color: var(--color-surface);">Text us</a>
+            <a href={`mailto:${business.email}?subject=Website%20Inquiry&body=%0A%0A---%0AMessage%20sent%20via%20${business.url}`} style="display: block; text-align: center; padding: 10px 14px; border-radius: 9px; border: 1px solid rgba(255,253,250,0.25); font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 14px; color: var(--color-surface);">Email us</a>
+          </div>
+        </>
+      )}
+    </div>
+
+  </div>
+
+</Base>
+
+<style>
+  .article-body { font-size: 15px; color: var(--color-dark); line-height: 1.75; }
+  .article-body h2 { font-family: 'Archivo', sans-serif; font-size: 22px; font-weight: 800; margin: 28px 0 12px; letter-spacing: -0.02em; }
+  .article-body h3 { font-family: 'Archivo', sans-serif; font-size: 18px; font-weight: 700; margin: 22px 0 10px; }
+  .article-body p { margin: 0 0 16px; }
+  .article-body ul { padding-left: 20px; margin: 0 0 16px; }
+  .article-body li { margin-bottom: 6px; }
+  .article-body strong { font-weight: 600; }
+  .article-body a { color: var(--color-link); }
+
+  /* Desktop: 2-col grid with sidebar */
+  .blog-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    grid-template-rows: auto;
+    gap: 12px;
+    align-items: start;
+  }
+  .blog-toc     { grid-column: 2; grid-row: 1; }
+  .blog-article { grid-column: 1; grid-row: 1 / span 4; }
+  .blog-related { grid-column: 2; grid-row: 2; }
+  .blog-cta     { grid-column: 2; grid-row: 3; }
+
+  /* Mobile: single column */
+  @media (max-width: 768px) {
+    .blog-layout {
+      grid-template-columns: 1fr;
+      grid-template-rows: auto;
+    }
+    .blog-toc     { grid-column: 1; grid-row: auto; order: 1; }
+    .blog-article { grid-column: 1; grid-row: auto; order: 2; }
+    .blog-related { grid-column: 1; grid-row: auto; order: 3; }
+    .blog-cta     { grid-column: 1; grid-row: auto; order: 4; position: static; }
+  }
+</style>

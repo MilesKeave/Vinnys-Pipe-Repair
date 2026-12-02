@@ -1,0 +1,231 @@
+---
+import Base from '../../layouts/Base.astro';
+import business from '../../data/business.json';
+import areasData from '../../data/areas.json';
+import jobsData from '../../data/jobs.json';
+import services from '../../data/services.json';
+
+export async function getStaticPaths() {
+  const allAreas = (areasData as any).groups.flatMap((g: any) => g.areas);
+  return allAreas.map((area: any) => ({
+    params: { slug: area.slug },
+    props: { area }
+  }));
+}
+
+const { area } = Astro.props as any;
+
+const allAreas = (areasData as any).groups.flatMap((g: any) => g.areas);
+
+function getAreaSlug(name: string): string {
+  const found = allAreas.find((a: any) => a.name === name);
+  return found ? found.slug : name.toLowerCase().replace(/\s+/g, '-');
+}
+
+// Published jobs for this area
+const realJobs = (jobsData.jobs as any[]).filter(j => j.areaSlug === area.slug && j.published !== false);
+
+// Which services have a local service × area page for this area
+const localServiceSlugs = new Set(realJobs.flatMap((j: any) => j.services || []));
+
+// Hero photo: area override → first job photo → placeholder
+const heroJob = realJobs[0] ?? null;
+const heroPhoto = area.heroPhoto ?? (heroJob ? heroJob.photo : null);
+const heroAlt = area.heroPhotoAlt
+  ?? (area.heroPhoto ? `${area.name} — ${business.name} service area` : null)
+  ?? (heroJob ? heroJob.photoAlt : `${business.name} services in ${area.name}, ${area.borough}`);
+
+// Noindex area pages with no published job stories — avoids thin programmatic pages
+const robotsDirective = realJobs.length > 0 ? 'index, follow' : 'noindex, follow';
+
+// Nearby areas that have real job stories
+const nearbyWithJobs = (area.nearby ?? [])
+  .map((name: string) => allAreas.find((a: any) => a.name === name))
+  .filter((a: any) => a && (jobsData.jobs as any[]).some(j => j.areaSlug === a.slug && j.published !== false))
+  .slice(0, 3);
+
+const faqs = area.faqs && area.faqs.length > 0 ? area.faqs : [
+  {
+    q: `How quickly can you get to ${area.name}?`,
+    a: `From our ${business.address.city} shop, ${area.name} is about ${area.driveTime} away under normal conditions. Emergency calls get priority dispatch.`
+  },
+  {
+    q: `Do you handle all services in ${area.name}?`,
+    a: `Yes — full service coverage in ${area.name} including emergency response. Call ${business.phone} for same-day availability.`
+  },
+  {
+    q: `Can you handle whole-building work in ${area.name}?`,
+    a: `Yes. We coordinate around building occupancy for larger jobs to minimize disruption.`
+  }
+];
+
+// Service list for the area page sidebar
+const servicesList = (services as any[]).map(s => ({
+  name: s.name,
+  slug: s.slug,
+  emergency: s.emergency ?? false
+}));
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": business.url },
+    { "@type": "ListItem", "position": 2, "name": "Service Areas", "item": `${business.url}/service-areas/` },
+    { "@type": "ListItem", "position": 3, "name": area.name, "item": `${business.url}/service-areas/${area.slug}/` }
+  ]
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": faqs.map((faq: any) => ({
+    "@type": "Question",
+    "name": faq.q,
+    "acceptedAnswer": { "@type": "Answer", "text": faq.a }
+  }))
+};
+---
+<Base
+  title={area.metaTitle ?? `Plumber & Drain Cleaning in ${area.name}, ${area.borough} | ${business.name}`}
+  description={`Licensed plumber & drain cleaning in ${area.name}, ${area.borough}. Based in ${business.address.city} — ${area.driveTime} from ${area.name}. Same-day response, 24/7 emergencies. Call ${business.phone}.`}
+  canonical={`${business.url}/service-areas/${area.slug}/`}
+  robots={robotsDirective}
+  schema={[breadcrumbSchema, faqSchema]}
+>
+
+  <!-- Breadcrumb -->
+  <nav style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--color-text-light); margin-bottom: 16px;">
+    <a href="/" style="color: var(--color-text-light);">Home</a>
+    <span style="margin: 0 6px;">/</span>
+    <a href="/service-areas/" style="color: var(--color-text-light);">Service Areas</a>
+    <span style="margin: 0 6px;">/</span>
+    <span style="color: var(--color-text-body);">{area.name}</span>
+  </nav>
+
+  <!-- Hero -->
+  <section class="section-card" style="overflow: hidden; margin-bottom: 12px;">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 0; align-items: stretch;">
+      <div style="padding: clamp(28px, 4vw, 58px);">
+        <div class="eyebrow" style="margin-bottom: 14px;">SERVICE AREA &middot; {area.driveTime.toUpperCase()} FROM OUR SHOP</div>
+        <h1 style="font-size: clamp(24px, 4vw, 38px); font-weight: 800; line-height: 1.1; letter-spacing: -0.03em; margin: 0 0 14px;">
+          Plumber & Drain Cleaning in {area.name}, {area.borough}
+        </h1>
+        <p style="font-size: 16px; color: var(--color-text-body); line-height: 1.65; margin: 0 0 12px; max-width: 46ch;">We serve {area.name} from our {business.address.city} shop, about {area.driveTime} away. Full service coverage, emergency calls answered 24/7.</p>
+        {area.neighborhoodBlurb && <p style="font-size: 14px; color: var(--color-text-muted); line-height: 1.7; margin: 0 0 22px; max-width: 52ch;">{area.neighborhoodBlurb}</p>}
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <a href={`tel:${business.phoneTel}`} class="btn-call-lg">Call {business.phone}</a>
+          <a href="/contact/" class="btn-email-lg">Email</a>
+        </div>
+      </div>
+      <div style="overflow: hidden; min-height: 310px; position: relative;">
+        {heroPhoto ? (
+          <img src={heroPhoto} alt={heroAlt} style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 25%; display: block;" width="600" height="310" loading="eager" />
+        ) : (
+          <div class="placeholder" style="position: absolute; inset: 0; min-height: 310px;">
+            <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #a89c8c; text-align: center; padding: 20px;">[ {area.name.toUpperCase()} AREA IMAGE ]</span>
+          </div>
+        )}
+      </div>
+    </div>
+  </section>
+
+  <!-- Two-col: jobs + services -->
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; margin-bottom: 12px;">
+    <div class="section-card" style="padding: 32px 28px;">
+      <h2 style="font-size: 19px; font-weight: 800; margin: 0 0 18px; letter-spacing: -0.02em;">Work we've done in {area.name}</h2>
+      <div style="display: grid; gap: 1px; background: var(--color-border); border-radius: 10px; overflow: hidden;">
+        {realJobs.length > 0 ? realJobs.map((job: any) => (
+          <a href={`/service-areas/${area.slug}/${job.jobSlug}/`} class="job-row" style="background: var(--color-surface); padding: 16px 18px; text-decoration: none; display: block;">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 5px;">
+              <div style="display: flex; align-items: center; gap: 8px;">
+                <span style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; background: var(--color-bg); color: var(--color-accent); padding: 3px 7px; border-radius: 4px; letter-spacing: 0.06em;">{job.tag}</span>
+                <span style="font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 14px; color: var(--color-dark);">{job.title}</span>
+              </div>
+              <span style="font-size: 14px; color: var(--color-text-light); flex-shrink: 0;">&rarr;</span>
+            </div>
+            <div style="font-size: 13px; color: var(--color-text-muted); line-height: 1.45;">{job.teaser}</div>
+          </a>
+        )) : nearbyWithJobs.length > 0 ? nearbyWithJobs.map((nearby: any) => {
+          const nearbyJobs = (jobsData.jobs as any[]).filter(j => j.areaSlug === nearby.slug && j.published !== false);
+          const first = nearbyJobs[0];
+          return (
+            <a href={`/service-areas/${nearby.slug}/${first.jobSlug}/`} class="job-row" style="background: var(--color-surface); padding: 16px 18px; text-decoration: none; display: block;">
+              <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 5px;">
+                <div style="display: flex; align-items: center; gap: 8px;">
+                  <span style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; background: var(--color-bg); color: var(--color-accent); padding: 3px 7px; border-radius: 4px; letter-spacing: 0.06em;">{first.tag ?? nearby.name.toUpperCase()}</span>
+                  <span style="font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 14px; color: var(--color-dark);">{first.title}</span>
+                </div>
+                <span style="font-size: 14px; color: var(--color-text-light); flex-shrink: 0;">&rarr;</span>
+              </div>
+              <div style="font-size: 13px; color: var(--color-text-muted); line-height: 1.45;">{first.teaser}</div>
+            </a>
+          );
+        }) : (
+          <div style="background: var(--color-surface); padding: 18px 16px; font-size: 14px; color: var(--color-text-light); line-height: 1.55;">
+            We're building out our job story archive for {area.name}. <a href="/contact/" style="color: var(--color-accent);">Contact us</a> to discuss your project.
+          </div>
+        )}
+      </div>
+    </div>
+    <div class="section-card" style="padding: 32px 28px;">
+      <h2 style="font-size: 19px; font-weight: 800; margin: 0 0 18px; letter-spacing: -0.02em;">Services in {area.name}</h2>
+      <div style="display: grid; gap: 1px; background: var(--color-border); border-radius: 10px; overflow: hidden;">
+        {servicesList.map((svc: any) => {
+          const hasLocalPage = localServiceSlugs.has(svc.slug);
+          const href = hasLocalPage ? `/service-areas/${area.slug}/${svc.slug}/` : `/services/${svc.slug}/`;
+          return (
+            <a href={href} class="service-row" style="background: var(--color-surface); padding: 13px 16px; text-decoration: none; display: flex; justify-content: space-between; align-items: center;">
+              <div style="display: flex; align-items: center; gap: 8px;">
+                <span style="font-size: 14px; color: var(--color-dark); font-weight: 500;">{svc.name}</span>
+                {svc.emergency && <span class="badge-247">24/7</span>}
+              </div>
+              <span style="font-size: 14px; color: var(--color-text-light);">&rarr;</span>
+            </a>
+          );
+        })}
+      </div>
+      <div style="margin-top: 12px;">
+        <a href="/services/" style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--color-accent);">All services &rarr;</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Nearby neighborhoods -->
+  {area.nearby?.length > 0 && (
+    <div style="background: #0a1f33; color: var(--color-dark); border-radius: 18px; padding: 32px 28px; margin-bottom: 12px;">
+      <div style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--color-accent-light); letter-spacing: 0.08em; margin-bottom: 10px;">NEARBY</div>
+      <h2 style="font-size: 19px; font-weight: 800; margin: 0 0 12px; letter-spacing: -0.02em;">Neighborhoods near {area.name}</h2>
+      <p style="font-size: 14px; opacity: 0.78; margin: 0 0 16px;">We serve all these areas too.</p>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+        {area.nearby.map((neighborName: string) => (
+          <a href={`/service-areas/${getAreaSlug(neighborName)}/`} class="pill-dark">{neighborName}</a>
+        ))}
+      </div>
+    </div>
+  )}
+
+  <!-- FAQs -->
+  <section class="section-card" style="padding: 32px 28px; margin-bottom: 12px;">
+    <h2 style="font-size: 19px; font-weight: 800; margin: 0 0 20px; letter-spacing: -0.02em;">{area.name} questions</h2>
+    <div style="display: grid; gap: 18px;">
+      {faqs.map((faq: any) => (
+        <div>
+          <h3 style="font-size: 15px; font-weight: 700; margin: 0 0 6px;">{faq.q}</h3>
+          <p style="font-size: 14px; color: var(--color-text-body); line-height: 1.6; margin: 0;">{faq.a}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <div style="background: var(--color-link); color: var(--color-surface); border-radius: 18px; padding: 36px 34px; text-align: center;">
+    <h2 style="font-size: clamp(19px, 2.5vw, 24px); font-weight: 800; margin: 0 0 10px;">Need a plumber in {area.name}?</h2>
+    <p style="font-size: 15px; opacity: 0.85; margin: 0 0 22px;">Call or send a message. We're about {area.driveTime} away.</p>
+    <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+      <a href={`tel:${business.phoneTel}`} class="btn-call-xl">Call {business.phone}</a>
+      <a href="/contact/" class="btn-email-xl">Email</a>
+    </div>
+  </div>
+
+</Base>
