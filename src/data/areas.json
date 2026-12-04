@@ -168,8 +168,7 @@
           "driveTime": "15\u201325 minutes",
           "nearby": [
             "Concourse",
-            "Morris Heights",
-            "Washington Heights"
+            "Morris Heights"
           ],
           "heroPhoto": "/images/high-bridge-tower-highbridge-bronx.jpg",
           "neighborhoodBlurb": "Highbridge is a south-central Bronx neighborhood with dense pre-war apartment buildings. Original cast iron drain systems and galvanized supply pipes are common throughout the housing stock.",
@@ -334,6 +333,424 @@
           "faqs": [],
           "serviceFaqs": {},
           "heroPhotoAlt": "Lake at Wakefield in the northern Bronx"
+        },
+        {
+          "name": "Melrose",
+          "slug": "melrose",
+          "borough": "The Bronx",
+          "driveTime": "10–15 minutes",
+          "nearby": ["Mott Haven", "Morrisania", "Concourse", "Hunts Point"],
+          "neighborhoodBlurb": "Melrose is a South Bronx neighborhood wedged between Mott Haven and Morrisania, with one of the densest concentrations of pre-war tenement buildings in the borough. The six- and seven-story walkups here were built primarily in the 1910s–1930s, and their original cast iron soil stacks and horizontal runs are now 90–110 years old — well past the 75-year replacement horizon. Lateral root intrusion from street trees and grease accumulation in shared kitchen lines are the most common drain calls.",
+          "faqs": [
+            {
+              "q": "Why do Melrose apartment buildings have such frequent drain backups?",
+              "a": "Most Melrose tenements still have original cast iron horizontal drain runs from the 1920s and 1930s. At 90–100 years old, these pipes have heavy mineral scaling, deteriorated joints, and in many buildings, undersized 3-inch main lines shared across multiple apartments. A hydro-jet cleaning combined with a camera inspection usually shows exactly where the problem is concentrated."
+            },
+            {
+              "q": "Do you work with Melrose building supers and landlords on drain emergencies?",
+              "a": "Yes. Most drain emergencies in Melrose affect multiple apartments at once — a main line backup on the first floor will push water up through ground-floor fixtures. We coordinate directly with building supers and can be on-site within the hour for severe backups."
+            }
+          ],
+          "serviceFaqs": {}
+        },
+        {
+          "name": "Port Morris",
+          "slug": "port-morris",
+          "borough": "The Bronx",
+          "driveTime": "10–15 minutes",
+          "nearby": ["Mott Haven", "Hunts Point", "Melrose", "Longwood"],
+          "neighborhoodBlurb": "Port Morris is a South Bronx waterfront neighborhood at the southern tip of the Bronx peninsula, historically industrial but increasingly mixed-use with residential conversions. Industrial-to-residential conversions and older tenements here present unique plumbing challenges — many converted buildings were not originally designed for high-density residential water use, so drain systems are frequently undersized.",
+          "faqs": [
+            {
+              "q": "Do you serve Port Morris for drain and plumbing work?",
+              "a": "Yes — Port Morris is one of our closest service areas, about 10–15 minutes from our shop. We handle drain cleaning, pipe repair, water heater work, and emergency calls for both residential and commercial buildings."
+            },
+            {
+              "q": "What plumbing problems are common in Port Morris building conversions?",
+              "a": "Industrial-to-residential conversions often have undersized drain lines originally designed for light industrial use, not daily residential waste loads. We've seen 2-inch drain runs serving kitchen lines that should be 3-inch — a code violation that causes chronic backups until the line is properly upgraded."
+            }
+          ],
+          "serviceFaqs": {}
+        },
+        {
+          "name": "Belmont",
+          "slug": "belmont",
+          "borough": "The Bronx",
+          "driveTime": "15–25 minutes",
+          "nearby": ["Fordham", "Tremont", "East Tremont", "Norwood"],
+          "neighborhoodBlurb": "Belmont — the neighborhood centered on Arthur Avenue — is a central Bronx community known for its Italian-American character and dense pre-war residential stock. The buildings here, mostly four- to six-story walkups from the 1920s and 1930s, share the same aging cast iron and galvanized plumbing infrastructure as the surrounding South Bronx. Restaurant drain lines on Arthur Avenue are a distinct category — high grease loads in commercial kitchen drains require hydro-jetting on a regular maintenance schedule.",
+          "faqs": [
+            {
+              "q": "Do you clean commercial restaurant drains on Arthur Avenue?",
+              "a": "Yes. Restaurant and commercial kitchen drains on Arthur Avenue require hydro-jet cleaning — snaking alone won't clear the grease buildup in a high-volume kitchen drain. We schedule routine maintenance cleaning for restaurants and can respond same-day to emergency backups."
+            },
+            {
+              "q": "What are the most common plumbing issues in Belmont apartment buildings?",
+              "a": "Main line drain backups and galvanized supply line failures are the two most common calls in Belmont. The pre-war buildings here share aging infrastructure with similar buildings in Fordham and Tremont — cast iron horizontal runs deteriorating at 90+ years are the leading cause of recurring backups."
+            }
+          ],
+          "serviceFaqs": {}
+        },
+        {
+          "name": "Norwood",
+          "slug": "norwood",
+          "borough": "The Bronx",
+          "driveTime": "20–30 minutes",
+          "nearby": ["Fordham", "Bedford Park", "Woodlawn", "Wakefield"],
+          "neighborhoodBlurb": "Norwood is a north Bronx neighborhood between Fordham to the south and Woodlawn to the north. The housing stock is a mix of pre-war apartment buildings along the main corridors and 1940s–1960s single-family and two-family homes on the side streets. The transition from the dense South Bronx building stock to smaller residential homes means water heater and boiler calls are more common here than in areas dominated by large apartment buildings.",
+          "faqs": [
+            {
+              "q": "Do you serve Norwood for water heater and boiler work?",
+              "a": "Yes. Norwood has a large number of single-family and two-family homes with individual water heaters and boilers. We handle water heater replacement and repair, boiler service, and all plumbing work for both residential homes and apartment buildings in the neighborhood."
+            },
+            {
+              "q": "How quickly can you get to Norwood?",
+              "a": "Norwood is about 20–30 minutes from our shop in the Bronx. Same-day service for standard calls; emergency calls get priority dispatch at any hour."
+            }
+          ],
+          "serviceFaqs": {}
+        },
+        {
+          "name": "Bedford Park",
+          "slug": "bedford-park",
+          "borough": "The Bronx",
+          "driveTime": "20–30 minutes",
+          "nearby": ["Fordham", "Norwood", "University Heights", "Kingsbridge"],
+          "neighborhoodBlurb": "Bedford Park is a north-central Bronx neighborhood adjacent to Fordham University and the New York Botanical Garden. The housing here ranges from pre-war apartment buildings on the main avenues to semi-detached and attached row houses on the side streets — a mix that's reflected in the plumbing calls: main line drain work in the apartments, water heater and pipe repair in the smaller homes.",
+          "faqs": [
+            {
+              "q": "What are the most common plumbing calls in Bedford Park?",
+              "a": "In the apartment buildings along major corridors, main line drain backups are the most common call. In the row houses and semi-detached homes, it's water heater failures and galvanized supply line replacements. Both building types have housing stock from the 1920s–1950s, so aging systems are common throughout the neighborhood."
+            },
+            {
+              "q": "Do you handle plumbing near Fordham University campus buildings?",
+              "a": "Yes. We work in commercial and institutional buildings as well as residential. For large campus or commercial jobs, we schedule with facilities management to minimize disruption."
+            }
+          ],
+          "serviceFaqs": {}
+        },
+        {
+          "name": "East Tremont",
+          "slug": "east-tremont",
+          "borough": "The Bronx",
+          "driveTime": "10–20 minutes",
+          "nearby": ["Tremont", "Belmont", "Fordham", "Morris Heights"],
+          "neighborhoodBlurb": "East Tremont is a central Bronx neighborhood stretching east from the Tremont corridor. The housing stock is predominantly pre-war and post-war tenements, with the same aging cast iron drain infrastructure common throughout central Bronx. Many buildings in East Tremont have original 1930s-era soil stacks with deteriorating lead-caulked joints — a failure mode that starts with slow drains and ends with water damage to lower floors.",
+          "faqs": [
+            {
+              "q": "What causes the drains to back up so frequently in East Tremont apartments?",
+              "a": "Most East Tremont tenements have 90-year-old cast iron drain stacks with lead-caulked horizontal joints that are splitting. The joints allow roots and debris to enter, and scale buildup slowly reduces the pipe's inner diameter. A hydro-jet cleaning can restore flow, but once the joints fail structurally, section replacement is the permanent fix."
+            },
+            {
+              "q": "Can you fix a drain backup in East Tremont the same day?",
+              "a": "Yes — same-day for most drain emergencies. East Tremont is about 10–20 minutes from our shop. Call us at (646) 938-4496 and we'll give you an honest arrival window."
+            }
+          ],
+          "serviceFaqs": {}
+        },
+        {
+          "name": "Morris Heights",
+          "slug": "morris-heights",
+          "borough": "The Bronx",
+          "driveTime": "15–25 minutes",
+          "nearby": ["Highbridge", "University Heights", "East Tremont", "Concourse"],
+          "neighborhoodBlurb": "Morris Heights is a west Bronx neighborhood overlooking the Harlem River with dense pre-war apartment buildings along the main avenues. The elevation of the neighborhood means water pressure can be a concern for upper floors — lower pressure on the top floors of older buildings is often a sign of galvanized supply line scale restriction, not a city water pressure issue.",
+          "faqs": [
+            {
+              "q": "Why is water pressure low on the upper floors of Morris Heights apartment buildings?",
+              "a": "Low water pressure on upper floors in pre-war Morris Heights buildings is almost always caused by scale buildup inside galvanized steel supply lines. Galvanized pipes corrode from the inside over decades, reducing the inner diameter until flow is severely restricted. The fix is replacing the galvanized supply risers with copper or PEX — once that's done, upper-floor pressure typically returns to normal."
+            },
+            {
+              "q": "Do you serve Morris Heights for emergency plumbing?",
+              "a": "Yes. Morris Heights is about 15–25 minutes from our shop. We dispatch immediately for pipe bursts, flooding, and drain emergencies — 24/7."
+            }
+          ],
+          "serviceFaqs": {}
+        },
+        {
+          "name": "Spuyten Duyvil",
+          "slug": "spuyten-duyvil",
+          "borough": "The Bronx",
+          "driveTime": "25–35 minutes",
+          "nearby": ["Riverdale", "Fieldston", "Kingsbridge", "Marble Hill"],
+          "neighborhoodBlurb": "Spuyten Duyvil is a small northwest Bronx neighborhood at the confluence of the Harlem River and Hudson River. The area has a mix of co-op buildings and single-family homes, many built in the 1950s–1970s. Its location on a hillside and near the waterway means older homes can have drainage slope issues — inadequate pitch on drain lines causes chronic slow drains even in systems that have been recently cleaned.",
+          "faqs": [
+            {
+              "q": "What plumbing issues are specific to homes on hillsides like Spuyten Duyvil?",
+              "a": "Hillside properties can have drain lines that settled over decades and lost their proper pitch. When a drain line runs flat or has a reverse slope, waste sits in the pipe instead of flowing out — causing chronic slow drains and backups that clear temporarily but always return. A camera inspection shows the pitch and identifies exactly where the problem section is."
+            },
+            {
+              "q": "Do you serve Spuyten Duyvil and the nearby co-op buildings?",
+              "a": "Yes. We work in Spuyten Duyvil co-ops and single-family homes. Co-op work in this area typically involves coordination with building management for riser shutoffs on shared line repairs."
+            }
+          ],
+          "serviceFaqs": {}
+        },
+        {
+          "name": "Fieldston",
+          "slug": "fieldston",
+          "borough": "The Bronx",
+          "driveTime": "20–30 minutes",
+          "nearby": ["Riverdale", "Spuyten Duyvil", "Kingsbridge"],
+          "neighborhoodBlurb": "Fieldston is a private residential enclave within Riverdale featuring large early-20th century homes on winding, tree-lined streets. The housing stock is predominantly single-family detached homes built in the 1910s–1930s — older than much of the Bronx — meaning many properties still have original or early-replacement galvanized supply lines and cast iron drain systems that are well past their service life.",
+          "faqs": [
+            {
+              "q": "How old is the typical plumbing in Fieldston homes?",
+              "a": "Many Fieldston homes were built in the 1910s and 1920s, making the plumbing systems 90–110 years old. Original galvanized supply lines from this era are severely corroded inside — reduced to a fraction of their original diameter — and original cast iron drain systems commonly have failing joints and root intrusion. A full video inspection is the best starting point for understanding the state of an older Fieldston home's plumbing."
+            },
+            {
+              "q": "Do you handle permit work for plumbing replacements in Fieldston homes?",
+              "a": "Yes. Major plumbing work in Fieldston requires NYC DOB permits. We coordinate permit filing and inspections as part of the job."
+            }
+          ],
+          "serviceFaqs": {}
+        },
+        {
+          "name": "Marble Hill",
+          "slug": "marble-hill",
+          "borough": "The Bronx",
+          "driveTime": "25–35 minutes",
+          "nearby": ["Kingsbridge", "Riverdale", "Spuyten Duyvil"],
+          "neighborhoodBlurb": "Marble Hill is a neighborhood with a Bronx ZIP code (10463) that sits physically connected to the Bronx but is administered as part of Manhattan Community Board 8. In practice, it functions as part of the northwest Bronx — served by Bronx tradespeople, using Bronx infrastructure, and built with the same mid-century apartment buildings common in Kingsbridge. Plumbing systems here reflect the same aging cast iron and galvanized stock as the surrounding area.",
+          "faqs": [
+            {
+              "q": "Do you serve Marble Hill even though it has a Manhattan address?",
+              "a": "Yes. Marble Hill is a Bronx ZIP code neighborhood we serve regularly — it's geographically connected to Kingsbridge and northwest Bronx. Despite its Manhattan Community Board designation, it's a 25–35 minute drive from our shop and part of our regular service area."
+            },
+            {
+              "q": "What plumbing issues are most common in Marble Hill apartment buildings?",
+              "a": "Main line drain backups and water heater failures are the most common calls in Marble Hill's mid-century apartment stock. The buildings here share the aging cast iron and galvanized infrastructure typical of 1950s–1970s Bronx construction."
+            }
+          ],
+          "serviceFaqs": {}
+        },
+        {
+          "name": "Westchester Square",
+          "slug": "westchester-square",
+          "borough": "The Bronx",
+          "driveTime": "25–35 minutes",
+          "nearby": ["Pelham Bay", "Morris Park", "Throggs Neck", "City Island"],
+          "neighborhoodBlurb": "Westchester Square is a commercial and residential hub in the northeast Bronx, centered on the historic Westchester Square intersection where several neighborhoods converge. The area has a mix of mid-century apartment buildings, two-family homes, and older single-family properties — with plumbing systems ranging from 1940s original galvanized to more recent copper upgrades.",
+          "faqs": [
+            {
+              "q": "Do you serve Westchester Square for plumbing and drain work?",
+              "a": "Yes. Westchester Square is about 25–35 minutes from our shop in the Bronx. We handle drain cleaning, water heater work, pipe repair, and emergency response for all residential and commercial buildings in the area."
+            },
+            {
+              "q": "What plumbing problems are common in Westchester Square homes?",
+              "a": "Water heater failures and drain line blockages are the most frequent calls in Westchester Square's mid-century residential stock. Many homes here have original 1940s–1960s galvanized supply lines that are due for replacement — the signs are discolored water, reduced flow, and recurring pinhole leaks."
+            }
+          ],
+          "serviceFaqs": {}
+        },
+        {
+          "name": "Morris Park",
+          "slug": "morris-park",
+          "borough": "The Bronx",
+          "driveTime": "20–30 minutes",
+          "nearby": ["Pelham Bay", "Parkchester", "Van Nest", "Westchester Square"],
+          "neighborhoodBlurb": "Morris Park is a northeast Bronx neighborhood with a predominantly residential character — single-family homes, two-families, and mid-rise apartment buildings built primarily from the 1940s through 1970s. The post-war residential stock means galvanized supply lines installed at original construction are now 60–80 years old, and the original cast iron drain laterals in many homes are reaching the end of their reliable service life.",
+          "faqs": [
+            {
+              "q": "How do I know if my Morris Park home still has galvanized pipes?",
+              "a": "Galvanized supply lines typically show up as consistently low water pressure throughout the house, discolored (brownish) water when you first run a tap after it's been off for a while, and recurring pinhole leaks at fittings. If your home was built in the 1950s–1970s and hasn't had a major plumbing update, there's a good chance the supply lines are still galvanized."
+            },
+            {
+              "q": "Can you replace galvanized pipes in a Morris Park home without destroying the walls?",
+              "a": "In most Morris Park homes, yes — we can replace galvanized supply lines with minimal wall damage using flexible PEX tubing that can be run through existing wall cavities. The approach depends on your specific layout; we assess the job before opening anything."
+            }
+          ],
+          "serviceFaqs": {}
+        },
+        {
+          "name": "City Island",
+          "slug": "city-island",
+          "borough": "The Bronx",
+          "driveTime": "30–40 minutes",
+          "nearby": ["Pelham Bay", "Throggs Neck", "Co-op City"],
+          "neighborhoodBlurb": "City Island is a small island community in Long Island Sound, connected to the Bronx mainland by a drawbridge at City Island Avenue. The island has a New England fishing village character with older homes, seafood restaurants, and boat yards. The island's isolation from the mainland infrastructure means that when a plumbing emergency happens, response time matters — City Island residents benefit from having a Bronx-based plumber who knows the area.",
+          "faqs": [
+            {
+              "q": "Do you serve City Island for plumbing and drain emergencies?",
+              "a": "Yes. City Island is about 30–40 minutes from our shop. We handle drain cleaning, water heater repair, pipe repair, and emergency calls on the island. The bridge crossing is straightforward — there's no access issue."
+            },
+            {
+              "q": "What plumbing issues are common on City Island?",
+              "a": "City Island's older homes — many from the early-to-mid 20th century — commonly have cast iron and galvanized plumbing that's reached end of life. Saltwater proximity doesn't directly affect interior plumbing, but it does mean foundation moisture and exterior pipe exposure can accelerate corrosion on supply lines that enter below grade."
+            }
+          ],
+          "serviceFaqs": {}
+        },
+        {
+          "name": "Castle Hill",
+          "slug": "castle-hill",
+          "borough": "The Bronx",
+          "driveTime": "20–30 minutes",
+          "nearby": ["Parkchester", "Soundview", "Clason Point", "Van Nest"],
+          "neighborhoodBlurb": "Castle Hill is an east Bronx neighborhood between Parkchester and Soundview with a mix of apartment buildings and two-family homes. The neighborhood has a dense residential character with housing stock from the 1940s–1960s. Many homes here have aging galvanized supply lines and original cast iron drain systems that are due for maintenance or replacement.",
+          "faqs": [
+            {
+              "q": "Do you serve Castle Hill for drain cleaning and pipe repair?",
+              "a": "Yes. Castle Hill is about 20–30 minutes from our shop. We handle drain cleaning, pipe repair, water heater work, and emergency plumbing for both apartment buildings and two-family homes in the area."
+            },
+            {
+              "q": "What's the difference between drain cleaning and sewer repair for a Castle Hill two-family?",
+              "a": "Drain cleaning clears blockages in the interior drain lines inside the building. Sewer repair addresses the underground line from the building to the city main — typically under the street or sidewalk. If your drain backs up in multiple fixtures at once, it's usually the main sewer lateral. We camera-inspect before recommending repairs so you know exactly what you're dealing with."
+            }
+          ],
+          "serviceFaqs": {}
+        },
+        {
+          "name": "Van Nest",
+          "slug": "van-nest",
+          "borough": "The Bronx",
+          "driveTime": "20–30 minutes",
+          "nearby": ["Parkchester", "Morris Park", "Castle Hill"],
+          "neighborhoodBlurb": "Van Nest is a small east Bronx neighborhood with predominantly two-family and single-family homes built from the 1930s through the 1960s. The neighborhood has a quieter residential character compared to the denser apartment areas nearby. Galvanized supply line corrosion is the dominant plumbing issue in Van Nest's mid-century housing stock — homes this age typically have supply lines that are 60–80 years old with significant interior scale restriction.",
+          "faqs": [
+            {
+              "q": "My Van Nest two-family home has terrible water pressure — what's causing it?",
+              "a": "In a Van Nest two-family built between 1940 and 1970, weak water pressure on upper floors almost always points to galvanized supply line scale buildup. The galvanized pipes corrode from the inside and lose effective diameter over decades. If the water pressure is fine at the street-level hose bib but poor inside, the galvanized lines are the problem. Replacement with copper or PEX restores full pressure."
+            },
+            {
+              "q": "Do you serve Van Nest for emergency plumbing calls?",
+              "a": "Yes — we dispatch 24/7 for pipe bursts, major leaks, and drain emergencies. Van Nest is about 20–30 minutes from our shop."
+            }
+          ],
+          "serviceFaqs": {}
+        },
+        {
+          "name": "Longwood",
+          "slug": "longwood",
+          "borough": "The Bronx",
+          "driveTime": "10–15 minutes",
+          "nearby": ["Hunts Point", "Mott Haven", "Melrose", "Morrisania"],
+          "neighborhoodBlurb": "Longwood is a South Bronx neighborhood adjacent to Hunts Point, with pre-war tenement buildings and post-war public housing. The neighborhood went through significant deterioration in the 1970s–1980s and many buildings have had piecemeal plumbing repairs over the years — a situation that often leaves building owners and supers dealing with incomplete or incompatible patch jobs rather than properly functioning systems.",
+          "faqs": [
+            {
+              "q": "Do you work in NYCHA buildings and public housing in Longwood?",
+              "a": "NYCHA buildings have their own maintenance systems — we don't work inside NYCHA-managed buildings. For private residential buildings, two-families, and commercial properties in Longwood, we provide full plumbing and drain service."
+            },
+            {
+              "q": "What's the best approach for a Longwood building with years of patch-job plumbing repairs?",
+              "a": "A camera inspection of the drain system gives you an honest picture of what's been done and what's failing. We see buildings where old cast iron sections have been connected to PVC with incompatible transitions, or where drain lines have multiple partial blockages spread across different sections. The camera shows all of it in one pass, so repairs can be prioritized properly."
+            }
+          ],
+          "serviceFaqs": {}
+        },
+        {
+          "name": "Clason Point",
+          "slug": "clason-point",
+          "borough": "The Bronx",
+          "driveTime": "20–30 minutes",
+          "nearby": ["Soundview", "Castle Hill", "Parkchester", "Hunts Point"],
+          "neighborhoodBlurb": "Clason Point is a peninsula neighborhood in the east Bronx on the Westchester Creek waterfront. The area has a mix of single-family and two-family homes with an older housing stock that reflects the mid-20th century residential development of the east Bronx. Its waterfront location means some homes have foundation drainage issues — subsurface moisture and shifting soil over decades can cause drain line joints to separate underground.",
+          "faqs": [
+            {
+              "q": "Can underground drain lines fail in Clason Point because of soil conditions?",
+              "a": "Yes. The waterfront soil in areas like Clason Point has higher moisture content, and over decades, soil shifting can cause underground cast iron pipe joints to separate. This creates drain lines that back up intermittently and show no visible interior blockage — the camera goes underground and finds the separated joint or soil infiltration. These are sewer lateral repairs, not simple drain cleaning."
+            },
+            {
+              "q": "Do you serve Clason Point for drain and plumbing work?",
+              "a": "Yes — Clason Point is about 20–30 minutes from our shop. We handle all residential plumbing including drain cleaning, pipe repair, water heater work, and 24/7 emergency response."
+            }
+          ],
+          "serviceFaqs": {}
+        },
+        {
+          "name": "University Heights",
+          "slug": "university-heights",
+          "borough": "The Bronx",
+          "driveTime": "20–30 minutes",
+          "nearby": ["Kingsbridge", "Morris Heights", "Bedford Park", "Highbridge"],
+          "neighborhoodBlurb": "University Heights is a west Bronx neighborhood adjacent to Kingsbridge and Morris Heights, running along the ridge above the Harlem River. The area has dense pre-war and post-war apartment buildings with the aging plumbing infrastructure typical of west Bronx construction. University Avenue and the surrounding blocks have some of the oldest building stock in the Bronx — several buildings from the 1910s and 1920s still have original plumbing.",
+          "faqs": [
+            {
+              "q": "What are the most common plumbing failures in University Heights pre-war buildings?",
+              "a": "Cast iron soil stack deterioration, failing galvanized supply risers, and main line blockages are the three most common calls in University Heights. Buildings from the 1910s–1930s on University Avenue and Tremont Avenue often have all three issues simultaneously — a drain camera inspection usually reveals a combination of scale-restricted lines and structurally failing sections."
+            },
+            {
+              "q": "Do you serve University Heights for 24/7 emergency plumbing?",
+              "a": "Yes. University Heights is about 20–30 minutes from our shop. We dispatch immediately for pipe bursts, flooding, and major drain emergencies around the clock."
+            }
+          ],
+          "serviceFaqs": {}
+        },
+        {
+          "name": "Country Club",
+          "slug": "country-club",
+          "borough": "The Bronx",
+          "driveTime": "25–35 minutes",
+          "nearby": ["Throggs Neck", "Pelham Bay", "City Island", "Westchester Square"],
+          "neighborhoodBlurb": "Country Club is a small residential neighborhood in the northeast Bronx on the Eastchester Bay waterfront, adjacent to Throggs Neck. The area has single-family and two-family homes with a quieter, semi-suburban character uncommon in the South and Central Bronx. Much of the housing was built from the 1950s through the 1970s, with galvanized supply lines and early cast iron drain systems that are reaching or past their expected service life.",
+          "faqs": [
+            {
+              "q": "Do you serve Country Club in the northeast Bronx?",
+              "a": "Yes. Country Club is about 25–35 minutes from our shop and within our regular northeast Bronx service area. We handle drain cleaning, water heater work, pipe repair, and emergency calls for homes throughout the neighborhood."
+            },
+            {
+              "q": "What plumbing issues are most common in Country Club homes?",
+              "a": "Water heater failures, galvanized supply line replacements, and drain line cleaning are the most frequent calls in Country Club's 1950s–1970s single-family housing stock. Homes from this era have supply and drain systems that are now 60–75 years old — most are approaching the point where maintenance costs exceed the value of continued patching."
+            }
+          ],
+          "serviceFaqs": {}
+        },
+        {
+          "name": "Baychester",
+          "slug": "baychester",
+          "borough": "The Bronx",
+          "driveTime": "30–40 minutes",
+          "nearby": ["Co-op City", "Wakefield", "Eastchester", "Woodlawn"],
+          "neighborhoodBlurb": "Baychester is a north Bronx neighborhood adjacent to Co-op City and the Westchester County border. The area includes apartment buildings and single-family homes in the blocks between Co-op City and the Baychester Creek corridor. Many homes in Baychester were built in the 1950s–1960s and have galvanized supply lines and cast iron drain systems that are past their expected service life.",
+          "faqs": [
+            {
+              "q": "Do you serve Baychester for drain cleaning and plumbing?",
+              "a": "Yes. Baychester is about 30–40 minutes from our shop and within our regular north Bronx service area. We handle drain cleaning, pipe repair, water heater service, and emergency plumbing for homes and apartment buildings throughout the neighborhood."
+            },
+            {
+              "q": "My Baychester home has had the same slow drain problem for years — what should I do?",
+              "a": "A chronic slow drain that keeps coming back is almost never a simple clog — it's a structural drain line problem. The two most common causes in Baychester's 1950s–1960s housing stock are root intrusion through cracked underground cast iron joints and scale restriction from aging galvanized supply lines slowing the overall system. A drain camera pinpoints which one (or both) you're dealing with."
+            }
+          ],
+          "serviceFaqs": {}
+        },
+        {
+          "name": "Woodlawn",
+          "slug": "woodlawn",
+          "borough": "The Bronx",
+          "driveTime": "30–40 minutes",
+          "nearby": ["Wakefield", "Norwood", "Baychester", "Mount Vernon"],
+          "neighborhoodBlurb": "Woodlawn is a north Bronx neighborhood bordering Mount Vernon, Westchester, with a predominantly Irish-American character and dense residential housing stock. The area has a mix of attached row houses, semi-detached homes, and two-families built in the 1920s–1950s. Many of these homes still have original galvanized supply lines — the row house construction means supply and drain lines often run through shared wall cavities between attached properties.",
+          "faqs": [
+            {
+              "q": "What's tricky about plumbing in Woodlawn row houses and attached homes?",
+              "a": "Attached row houses in Woodlawn share party walls, and in older construction, supply lines and drain stacks sometimes run through or near the shared wall. Identifying which side of the wall a leak originates from can require camera inspection and sometimes dye testing. We've worked in Woodlawn row houses and know how to track down the source without unnecessary demo."
+            },
+            {
+              "q": "Do you serve Woodlawn and can you get there same day?",
+              "a": "Yes. Woodlawn is about 30–40 minutes from our shop. Same-day service for standard calls; immediate dispatch for pipe bursts and drain emergencies."
+            }
+          ],
+          "serviceFaqs": {}
+        },
+        {
+          "name": "Claremont",
+          "slug": "claremont",
+          "borough": "The Bronx",
+          "driveTime": "15–20 minutes",
+          "nearby": ["Morrisania", "Tremont", "Melrose", "Concourse"],
+          "neighborhoodBlurb": "Claremont Village is a south-central Bronx neighborhood with a mix of NYCHA developments and pre-war residential buildings. The older pre-war tenement stock in Claremont shares the same aging cast iron drain infrastructure as neighboring Morrisania and Melrose — buildings from the 1920s and 1930s with original soil stacks and galvanized risers that have never been fully replaced.",
+          "faqs": [
+            {
+              "q": "Do you serve Claremont Village for drain cleaning and pipe repair?",
+              "a": "Yes — for private residential buildings, two-family homes, and commercial properties. We serve Claremont Village about 15–20 minutes from our shop. NYCHA-managed buildings have their own maintenance systems, but everything else in the neighborhood is in our regular service area."
+            },
+            {
+              "q": "What are the most common drain problems in Claremont pre-war buildings?",
+              "a": "Main line backups are the most common emergency call in Claremont's pre-war tenements. The cast iron horizontal drain runs in these buildings were typically installed in the 1920s–1930s and have heavy scale accumulation, deteriorated lead-caulked joints, and in some cases, partial collapse from soil settlement. Hydro-jet cleaning is the first step; camera inspection determines whether replacement sections are needed."
+            }
+          ],
+          "serviceFaqs": {}
         }
       ]
     },
@@ -506,6 +923,272 @@
           "faqs": [],
           "serviceFaqs": {},
           "heroPhotoAlt": "Hawthorne Metro-North station in Hawthorne, Westchester County New York"
+        },
+        {
+          "name": "Eastchester",
+          "slug": "eastchester",
+          "borough": "Westchester County",
+          "driveTime": "30–40 minutes",
+          "nearby": ["Co-op City", "Baychester", "Mount Vernon", "New Rochelle", "Bronxville"],
+          "neighborhoodBlurb": "Eastchester is a town in southern Westchester County that borders the northeast Bronx — Wakefield and Baychester to the south, Tuckahoe and New Rochelle to the north. The town has a mix of older single-family homes from the early-to-mid 20th century and apartment buildings, with plumbing systems that reflect the same era as comparable Bronx neighborhoods just across the border.",
+          "faqs": [
+            {
+              "q": "Do you serve Eastchester, NY for plumbing and drain work?",
+              "a": "Yes. Eastchester is about 30–40 minutes from our shop in the Bronx — directly adjacent to our north Bronx service territory. We handle drain cleaning, pipe repair, water heater service, and emergency response throughout the town."
+            },
+            {
+              "q": "Does plumbing work in Eastchester require a Westchester County permit?",
+              "a": "Most major plumbing work in Eastchester requires a permit from the Town of Eastchester building department. Requirements vary by scope — simple repairs typically don't require permits, but replacements and new installations usually do. We coordinate permits as part of the job."
+            }
+          ],
+          "serviceFaqs": {}
+        },
+        {
+          "name": "Hastings-on-Hudson",
+          "slug": "hastings-on-hudson",
+          "borough": "Westchester County",
+          "driveTime": "35–50 minutes",
+          "nearby": ["Yonkers", "Greenburgh", "Irvington"],
+          "neighborhoodBlurb": "Hastings-on-Hudson is a river village in Westchester County south of Dobbs Ferry, with a mix of historic single-family homes and newer construction. Many of the older homes were built in the late 19th and early 20th centuries — these properties often have original or period-replacement galvanized supply lines and cast iron drain systems that are well past their service life. Homes on the Hudson River bluff also contend with steep terrain that can affect drain line pitch over time.",
+          "faqs": [
+            {
+              "q": "Do you serve Hastings-on-Hudson for plumbing and drain work?",
+              "a": "Yes. Hastings-on-Hudson is about 35–50 minutes from our Bronx shop. We handle drain cleaning, pipe repair, water heater work, and emergency plumbing for homes throughout the village."
+            },
+            {
+              "q": "What plumbing issues are common in older Hastings-on-Hudson homes?",
+              "a": "Galvanized supply line replacement and cast iron drain cleaning or replacement are the most common jobs in Hastings' older housing stock. Victorian-era and early-20th-century homes often have been partially updated over the decades — a camera inspection reveals which sections have been replaced and which originals are still in place."
+            }
+          ],
+          "serviceFaqs": {}
+        },
+        {
+          "name": "Pelham",
+          "slug": "pelham",
+          "borough": "Westchester County",
+          "driveTime": "35–45 minutes",
+          "nearby": ["New Rochelle", "Mount Vernon", "Eastchester", "Larchmont"],
+          "neighborhoodBlurb": "Pelham is a Westchester village adjacent to New Rochelle and the Bronx border. The village has a mix of early-20th-century single-family homes and mid-century construction, with many properties dating from the 1910s–1940s. The older homes here commonly have galvanized supply lines that have restricted to near-failure — often showing up as discolored water and weak pressure on upper floors.",
+          "faqs": [
+            {
+              "q": "Do you serve Pelham, NY for plumbing and drain cleaning?",
+              "a": "Yes. Pelham is about 35–45 minutes from our shop and within our regular Westchester service area. We handle drain cleaning, pipe repair, water heater service, and emergency response for homes and buildings throughout the village."
+            },
+            {
+              "q": "How do I know if my Pelham home needs galvanized pipe replacement?",
+              "a": "The key signs are: low water pressure on upper floors that hasn't improved with any other fix, brownish or rusty-colored water especially after the tap has been off for a few hours, and recurring pinhole leaks at fittings. Any Pelham home built before 1960 and not yet replumbed is a strong candidate for galvanized replacement."
+            }
+          ],
+          "serviceFaqs": {}
+        },
+        {
+          "name": "Larchmont",
+          "slug": "larchmont",
+          "borough": "Westchester County",
+          "driveTime": "40–55 minutes",
+          "nearby": ["New Rochelle", "Pelham", "Mamaroneck"],
+          "neighborhoodBlurb": "Larchmont is a Westchester village on Long Island Sound with predominantly single-family homes, many built in the early-to-mid 20th century. The waterfront character of Larchmont means some homes have foundation drainage concerns — below-grade spaces near the water table are more prone to sump system issues and groundwater infiltration through deteriorated pipe joints.",
+          "faqs": [
+            {
+              "q": "Do you serve Larchmont for plumbing and drain work?",
+              "a": "Yes. Larchmont is about 40–55 minutes from our shop. We handle drain cleaning, pipe repair, water heater work, and emergency plumbing for homes throughout the village."
+            },
+            {
+              "q": "What plumbing issues come up in Larchmont homes near the water?",
+              "a": "Homes close to the Long Island Sound waterfront can have higher groundwater that infiltrates underground drain lines through cracked cast iron joints — this shows up as slow drains that clear briefly after cleaning but return within weeks. A camera inspection typically finds root intrusion or soil infiltration through joint failures that need sewer lateral repair rather than cleaning."
+            }
+          ],
+          "serviceFaqs": {}
+        },
+        {
+          "name": "Greenburgh",
+          "slug": "greenburgh",
+          "borough": "Westchester County",
+          "driveTime": "40–55 minutes",
+          "nearby": ["White Plains", "Hartsdale", "Tarrytown", "Yonkers"],
+          "neighborhoodBlurb": "Greenburgh is a Westchester town that encompasses several communities including Hartsdale, Dobbs Ferry, Ardsley, Elmsford, and Tarrytown. The town has diverse housing stock from various eras — older homes in Hartsdale and central Greenburgh commonly have mid-century plumbing systems, while newer developments in other parts of the town have more recent infrastructure.",
+          "faqs": [
+            {
+              "q": "Do you serve the Town of Greenburgh for plumbing and drain work?",
+              "a": "Yes. We serve homes and businesses throughout the Town of Greenburgh — including Hartsdale, Elmsford, and surrounding communities — about 40–55 minutes from our Bronx shop. Emergency calls get 24/7 response."
+            },
+            {
+              "q": "Does plumbing work in Greenburgh require a permit from the town?",
+              "a": "Major plumbing work in the Town of Greenburgh typically requires a permit. The specific requirements depend on the scope of work and the village or hamlet where the property is located — some villages within Greenburgh have their own building departments. We handle permit coordination as part of the job."
+            }
+          ],
+          "serviceFaqs": {}
+        },
+        {
+          "name": "Hartsdale",
+          "slug": "hartsdale",
+          "borough": "Westchester County",
+          "driveTime": "45–60 minutes",
+          "nearby": ["White Plains", "Greenburgh", "Scarsdale", "Elmsford"],
+          "neighborhoodBlurb": "Hartsdale is a hamlet in the Town of Greenburgh, Westchester County, with mid-century single-family homes and apartment buildings. The housing stock from the 1940s–1970s commonly has galvanized supply lines that are now 60–80 years old — the main telltale sign is inconsistent water pressure and rust-colored water that appears when taps haven't been used overnight.",
+          "faqs": [
+            {
+              "q": "Do you serve Hartsdale for plumbing and drain cleaning?",
+              "a": "Yes. Hartsdale is about 45–60 minutes from our shop in the Bronx. We handle drain cleaning, galvanized pipe replacement, water heater service, and emergency plumbing for homes throughout the hamlet."
+            },
+            {
+              "q": "My Hartsdale home has rust-colored water in the morning — what does that mean?",
+              "a": "Rust-colored water first thing in the morning — before you've run the tap — is a classic sign of galvanized supply line corrosion. The iron oxide flakes off the inside of corroding galvanized pipe and settles in the lines overnight. When you open the tap in the morning, you flush out the overnight accumulation. Galvanized replacement with copper or PEX eliminates the problem permanently."
+            }
+          ],
+          "serviceFaqs": {}
+        },
+        {
+          "name": "Scarsdale",
+          "slug": "scarsdale",
+          "borough": "Westchester County",
+          "driveTime": "45–60 minutes",
+          "nearby": ["White Plains", "Hartsdale", "New Rochelle", "Eastchester"],
+          "neighborhoodBlurb": "Scarsdale is an affluent Westchester village with predominantly large single-family homes, many built in the 1910s–1940s. The older homes in Scarsdale often retain original or period-replacement plumbing systems — cast iron drain stacks and galvanized supply lines in a 1920s Tudor-style home can be approaching 100 years old. The large home footprints mean longer drain run lengths, which increases the chance of multiple blockage points developing.",
+          "faqs": [
+            {
+              "q": "Do you serve Scarsdale for plumbing and drain work?",
+              "a": "Yes. Scarsdale is about 45–60 minutes from our shop. We handle drain cleaning, pipe repair, water heater service, and emergency plumbing for homes and estates throughout the village."
+            },
+            {
+              "q": "What's involved in replacing galvanized pipes in a large Scarsdale home?",
+              "a": "In a large older home, galvanized replacement is a bigger job than in a typical two-family because the supply lines run longer distances with more branch points. We start with a thorough assessment — pressure testing, visual inspection of exposed lines, and camera inspection where possible — to map the full supply system before proposing a replacement scope. The goal is to get everything done in one mobilization rather than piecemeal."
+            }
+          ],
+          "serviceFaqs": {}
+        },
+        {
+          "name": "Tuckahoe",
+          "slug": "tuckahoe",
+          "borough": "Westchester County",
+          "driveTime": "35–45 minutes",
+          "nearby": ["Bronxville", "Eastchester", "New Rochelle", "Yonkers"],
+          "neighborhoodBlurb": "Tuckahoe is a small Westchester village adjacent to Bronxville with older single-family homes and apartment buildings, many from the early-to-mid 20th century. The village's proximity to the Bronx border means it's one of the closer Westchester destinations for our shop — shorter drive times translate to faster emergency response.",
+          "faqs": [
+            {
+              "q": "Do you serve Tuckahoe for plumbing and drain cleaning?",
+              "a": "Yes. Tuckahoe is about 35–45 minutes from our shop in the Bronx — one of the closer Westchester villages we serve. Same-day service for standard calls, 24/7 emergency response."
+            },
+            {
+              "q": "What are the most common plumbing problems in Tuckahoe homes?",
+              "a": "Older homes in Tuckahoe commonly need galvanized supply line replacement and drain cleaning for aging cast iron laterals. The early-20th-century housing stock is similar to comparable Bronx neighborhoods in terms of what's reaching end of service life."
+            }
+          ],
+          "serviceFaqs": {}
+        },
+        {
+          "name": "Sleepy Hollow",
+          "slug": "sleepy-hollow",
+          "borough": "Westchester County",
+          "driveTime": "45–60 minutes",
+          "nearby": ["Tarrytown", "Irvington", "Mount Pleasant"],
+          "neighborhoodBlurb": "Sleepy Hollow is a river village in Westchester County adjacent to Tarrytown on the Hudson River. The village has a mix of historic homes and newer construction — many older properties predate modern plumbing standards and have had multiple generations of repairs and partial updates that need proper assessment before the next project.",
+          "faqs": [
+            {
+              "q": "Do you serve Sleepy Hollow for plumbing and drain work?",
+              "a": "Yes. Sleepy Hollow is about 45–60 minutes from our shop in the Bronx. We handle drain cleaning, pipe repair, water heater service, and emergency plumbing for homes throughout the village."
+            },
+            {
+              "q": "What should I know before updating the plumbing in an older Sleepy Hollow home?",
+              "a": "Older homes in Sleepy Hollow often have a layered plumbing history — original cast iron from the 1920s, copper repairs from the 1960s, and PVC patches from the 1990s all coexisting in the same system. Before any major update, a camera inspection maps what's there so you know exactly what you're replacing versus what's still serviceable."
+            }
+          ],
+          "serviceFaqs": {}
+        },
+        {
+          "name": "Elmsford",
+          "slug": "elmsford",
+          "borough": "Westchester County",
+          "driveTime": "45–55 minutes",
+          "nearby": ["Tarrytown", "Greenburgh", "Hawthorne", "White Plains"],
+          "neighborhoodBlurb": "Elmsford is a small Westchester village in the Town of Greenburgh at the intersection of I-287 and I-87. The area has a mix of residential and commercial uses, with mid-century single-family homes and commercial buildings. Its location as a transportation hub means commercial plumbing calls — restaurant drains, commercial grease traps, and high-traffic restroom drain systems — are part of the work here.",
+          "faqs": [
+            {
+              "q": "Do you serve Elmsford for commercial and residential plumbing?",
+              "a": "Yes. Elmsford is about 45–55 minutes from our shop. We handle both residential plumbing — drain cleaning, pipe repair, water heaters — and commercial plumbing including kitchen drain cleaning, grease trap service, and emergency response for businesses."
+            },
+            {
+              "q": "How often do commercial restaurant drains in Elmsford need hydro-jet cleaning?",
+              "a": "High-volume commercial kitchens should have their drain lines hydro-jet cleaned every 3–6 months, depending on output. Grease accumulates faster than most operators expect — the signs are slowing floor drains and gurgling sinks. Regular scheduled maintenance is significantly cheaper than an emergency backup during service hours."
+            }
+          ],
+          "serviceFaqs": {}
+        },
+        {
+          "name": "Irvington",
+          "slug": "irvington",
+          "borough": "Westchester County",
+          "driveTime": "45–60 minutes",
+          "nearby": ["Tarrytown", "Sleepy Hollow", "Hastings-on-Hudson"],
+          "neighborhoodBlurb": "Irvington is a Hudson River village in Westchester County with Victorian-era and early-20th-century homes on the bluff above the river. Many properties here have original or period-replacement plumbing — Victorian-era homes from the 1880s–1910s can have lead supply lines in sections that haven't been updated, in addition to the cast iron drain systems typical of that era.",
+          "faqs": [
+            {
+              "q": "Do you serve Irvington for plumbing and drain work?",
+              "a": "Yes. Irvington is about 45–60 minutes from our shop. We handle drain cleaning, pipe repair, water heater service, and emergency plumbing for homes throughout the village."
+            },
+            {
+              "q": "My Irvington home is from the 1890s — could it still have lead pipes?",
+              "a": "Yes. Victorian-era homes from the 1880s–1920s sometimes have lead supply lines in sections closest to the original street connection — particularly the service entry from the main to the meter. This is different from the more common galvanized supply issue, though the two are often found together in homes of this age. We test and identify which material is present as part of a full plumbing assessment."
+            }
+          ],
+          "serviceFaqs": {}
+        },
+        {
+          "name": "Mount Pleasant",
+          "slug": "mount-pleasant",
+          "borough": "Westchester County",
+          "driveTime": "50–65 minutes",
+          "nearby": ["Pleasantville", "Hawthorne", "Briarcliff Manor", "Sleepy Hollow"],
+          "neighborhoodBlurb": "Mount Pleasant is a Westchester town that encompasses Pleasantville, Hawthorne, Valhalla, and Thornwood. The town is predominantly residential with single-family homes from the mid-20th century. The older housing stock in Hawthorne and central Mount Pleasant commonly has galvanized supply lines from the 1940s–1960s — these pipes are approaching or past their useful life and show up as recurring low pressure and water quality issues.",
+          "faqs": [
+            {
+              "q": "Do you serve the Town of Mount Pleasant for plumbing and drain work?",
+              "a": "Yes. The Town of Mount Pleasant — including Pleasantville, Hawthorne, Valhalla, and Thornwood — is in our regular Westchester service area. Standard calls are same or next day; emergency calls get 24/7 response."
+            },
+            {
+              "q": "What permits are required for plumbing work in Mount Pleasant?",
+              "a": "Major plumbing work in the Town of Mount Pleasant requires a permit from the town building department. The scope of the permit depends on the type of work — replacements and new installations require permits; minor repairs typically don't. We handle permit filing as part of larger jobs."
+            }
+          ],
+          "serviceFaqs": {}
+        },
+        {
+          "name": "Briarcliff Manor",
+          "slug": "briarcliff-manor",
+          "borough": "Westchester County",
+          "driveTime": "50–65 minutes",
+          "nearby": ["Pleasantville", "Mount Pleasant", "Chappaqua", "Sleepy Hollow"],
+          "neighborhoodBlurb": "Briarcliff Manor is a Westchester village with large single-family homes, many from the early-to-mid 20th century, set on generous wooded lots. The older homes here frequently have galvanized supply lines and cast iron drain systems that are approaching end of life — the larger property footprints and older construction make comprehensive plumbing assessment especially valuable before starting repairs.",
+          "faqs": [
+            {
+              "q": "Do you serve Briarcliff Manor for plumbing and drain work?",
+              "a": "Yes. Briarcliff Manor is about 50–65 minutes from our shop. We handle drain cleaning, pipe repair, water heater service, and emergency plumbing for homes throughout the village."
+            },
+            {
+              "q": "My Briarcliff Manor home has a septic system — do you work with septic systems?",
+              "a": "We handle the interior plumbing and drain lines inside the home. Septic tank pumping and leach field work is a separate specialty — we can refer you to a licensed septic contractor for the tank and field, while we handle everything from the fixtures to the building's main exit cleanout."
+            }
+          ],
+          "serviceFaqs": {}
+        },
+        {
+          "name": "Chappaqua",
+          "slug": "chappaqua",
+          "borough": "Westchester County",
+          "driveTime": "55–70 minutes",
+          "nearby": ["Pleasantville", "Mount Pleasant", "Briarcliff Manor"],
+          "neighborhoodBlurb": "Chappaqua is a hamlet in the Town of New Castle, Westchester County, with large single-family homes in a heavily wooded suburban setting. Many homes here are from the mid-20th century with plumbing systems that are 60–80 years old. The wooded setting means mature tree root systems are a significant contributor to underground drain line problems — cast iron sewer laterals in older Chappaqua homes are frequently compromised by root intrusion.",
+          "faqs": [
+            {
+              "q": "Do you serve Chappaqua for plumbing and drain work?",
+              "a": "Yes. Chappaqua is about 55–70 minutes from our shop — the furthest point in our regular Westchester service area. Same or next day for standard calls; 24/7 for emergencies."
+            },
+            {
+              "q": "How do tree roots get into my drain pipes in Chappaqua?",
+              "a": "Mature trees — common on Chappaqua's wooded properties — have extensive root systems that follow moisture to underground pipes. Cast iron sewer laterals develop small cracks at joints as they age, and tree roots detect the moisture and grow into the pipe through those cracks. Once inside, roots expand and eventually block the entire line. A camera inspection shows exactly where the intrusion is; in many cases, hydro-jet cutting removes the roots and extends the life of the existing pipe before full replacement is necessary."
+            }
+          ],
+          "serviceFaqs": {}
         }
       ]
     }

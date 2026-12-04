@@ -106,7 +106,7 @@ const faqSchema = {
   <!-- Hero -->
   <section class="section-card" style="overflow: hidden; margin-bottom: 12px;">
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 0; align-items: stretch;">
-      <div style="padding: clamp(28px, 4vw, 58px);">
+      <div class="wp-hero-text" style="padding: clamp(28px, 4vw, 58px);">
         <div class="eyebrow" style="margin-bottom: 14px;">SERVICE AREA &middot; {area.driveTime.toUpperCase()} FROM OUR SHOP</div>
         <h1 style="font-size: clamp(24px, 4vw, 38px); font-weight: 800; line-height: 1.1; letter-spacing: -0.03em; margin: 0 0 14px;">
           Plumber & Drain Cleaning in {area.name}, {area.borough}
@@ -118,7 +118,7 @@ const faqSchema = {
           <a href="/contact/" class="btn-email-lg">Email</a>
         </div>
       </div>
-      <div style="overflow: hidden; min-height: 310px; position: relative;">
+      <div class="wp-hero-img-wrap" style="overflow: hidden; min-height: 310px; position: relative;">
         {heroPhoto ? (
           <img src={heroPhoto} alt={heroAlt} style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 25%; display: block;" width="600" height="310" loading="eager" />
         ) : (
