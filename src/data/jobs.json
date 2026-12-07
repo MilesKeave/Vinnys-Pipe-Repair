@@ -118,13 +118,15 @@
       "photo": "/images/jobs/mott-haven-sewer-repair-main-drain-junction-replacement.jpg",
       "photoAlt": "Rebuilt main drain junction with new ABS no-hub Y-fittings and cleanout access in a Mott Haven Bronx apartment building basement",
       "services": [
-        "sewer-repair"
+        "sewer-repair",
+        "drain-cleaning",
+        "emergency-plumber"
       ],
       "commercial": false,
       "publishedDate": "2026-02-25",
       "metaTitle": "Main Drain Junction Replacement in Mott Haven, Bronx | Vinny's Pipe Repair",
       "metaDescription": "Mott Haven building had a failed main drain junction causing basement sewage backups. Vinny rebuilt the entire junction in ABS no-hub pipe with new Y-fittings and cleanout access.",
-      "relatedPost": null
+      "relatedPost": { "url": "/blog/why-does-my-drain-keep-backing-up/", "title": "Why Does My Drain Keep Backing Up?", "blurb": "How to tell whether the blockage is in the main line or just a fixture trap — and what it takes to fix it properly." }
     },
     {
       "published": true,
@@ -296,13 +298,14 @@
       "photo": "/images/jobs/yonkers-sewer-repair-underground-lateral-rubble-trench.jpg",
       "photoAlt": "New copper boiler piping with circulator pump installed in basement of a Yonkers Westchester County residential building",
       "services": [
-        "sewer-repair"
+        "sewer-repair",
+        "drain-cleaning"
       ],
       "commercial": false,
       "publishedDate": "2026-03-25",
       "metaTitle": "Sewer Line Replacement in Yonkers, NY | Vinny's Pipe Repair",
       "metaDescription": "Yonkers home had a collapsed clay sewer lateral under the foundation causing backups. Vinny excavated, removed the failed pipe, and installed new no-hub drain — gravity drainage fully restored.",
-      "relatedPost": null
+      "relatedPost": { "url": "/blog/why-does-my-drain-keep-backing-up/", "title": "Why Does My Drain Keep Backing Up?", "blurb": "How to tell whether the blockage is in the main line or just a fixture trap — and what it takes to fix it properly." }
     },
     {
       "published": true,
@@ -384,13 +387,14 @@
       "photo": "/images/jobs/throggs-neck-water-heater-ao-smith-flue-connection.jpg",
       "photoAlt": "New A.O. Smith ProLine commercial water heater with fresh copper ball valves and properly sealed flue connector in a Throggs Neck Bronx basement",
       "services": [
-        "water-heater"
+        "water-heater",
+        "emergency-plumber"
       ],
       "commercial": false,
       "publishedDate": "2026-04-08",
       "metaTitle": "Water Heater Replacement in Throggs Neck, Bronx | Vinny's Pipe Repair",
       "metaDescription": "Throggs Neck building had a failing water heater with a corroded flue connection. Vinny installed a new A.O. Smith ProLine with fresh copper connections and a properly sealed flue — draft-tested before sign-off.",
-      "relatedPost": null
+      "relatedPost": { "url": "/blog/water-heater-not-working-bronx/", "title": "Water Heater Not Working in the Bronx — How to Diagnose the Problem", "blurb": "Gas or electric — how to tell whether it's a tripped reset, a failed thermocouple, a dead heating element, or a tank that needs replacing." }
     },
     {
       "published": true,
@@ -606,13 +610,14 @@
       "photo": "/images/jobs/tremont-sewer-repair-below-slab-drain-replacement.jpg",
       "photoAlt": "Below-slab drain replacement in Tremont Bronx building — new 4-inch no-hub ABS pipe with cleanout access points in excavated concrete trench",
       "services": [
-        "sewer-repair"
+        "sewer-repair",
+        "drain-cleaning"
       ],
       "commercial": false,
       "publishedDate": "2026-01-22",
       "metaTitle": "Below-Slab Drain Replacement in Tremont, Bronx | Vinny's Pipe Repair",
       "metaDescription": "Tremont building had a collapsed main drain under the slab causing repeated sewage backups. Vinny excavated, removed the failed cast iron line, and installed new no-hub drain pipe with cleanout access — full gravity drainage restored.",
-      "relatedPost": null
+      "relatedPost": { "url": "/blog/why-does-my-drain-keep-backing-up/", "title": "Why Does My Drain Keep Backing Up?", "blurb": "How to tell whether the blockage is in the main line or just a fixture trap — and what it takes to fix it properly." }
     },
     {
       "published": true,
@@ -896,13 +901,14 @@
       "photo": "/images/jobs/fordham-water-heater-gas-burner-assembly-replacement.jpg",
       "photoAlt": "Gas water heater burner assembly removed through bottom access panel for thermocouple and burner replacement in a Fordham Bronx apartment building",
       "services": [
-        "water-heater"
+        "water-heater",
+        "emergency-plumber"
       ],
       "commercial": false,
       "publishedDate": "2026-11-27",
       "metaTitle": "Water Heater Burner Repair in Fordham, Bronx | Vinny's Pipe Repair",
       "metaDescription": "Fordham apartment building had no hot water after the pilot wouldn't hold. Vinny replaced the burner assembly and thermocouple — full hot water restored without replacing the tank.",
-      "relatedPost": null
+      "relatedPost": { "url": "/blog/water-heater-not-working-bronx/", "title": "Water Heater Not Working in the Bronx — How to Diagnose the Problem", "blurb": "Gas or electric — how to tell whether it's a tripped reset, a failed thermocouple, a dead heating element, or a tank that needs replacing." }
     },
     {
       "published": true,
@@ -919,13 +925,14 @@
       "photoAlt": "Corroded pre-war galvanized supply pipe exposed through opened drywall in a Tremont Bronx apartment, showing heavy interior corrosion at elbow",
       "services": [
         "leak-detection",
-        "pipe-repair"
+        "pipe-repair",
+        "emergency-plumber"
       ],
       "commercial": false,
       "publishedDate": "2026-11-27",
       "metaTitle": "Leak Detection & Galvanized Pipe Repair in Tremont, Bronx | Vinny's Pipe Repair",
       "metaDescription": "Tremont apartment had water staining and a wet wall — opened the drywall, found a corroded pre-war galvanized pipe leaking at the elbow. Vinny replaced the failed section with copper same day.",
-      "relatedPost": null
+      "relatedPost": { "url": "/blog/pipe-burst-bronx-what-to-do/", "title": "Pipe Burst at Night in the Bronx: What to Do Before the Plumber Arrives", "blurb": "The first 10 minutes after a pipe bursts matter most. Shut the water off, call an emergency plumber, then do these things in order while you wait." }
     },
     {
       "published": true,
@@ -1052,13 +1059,15 @@
       "photo": "/images/jobs/tremont-sewer-repair-exterior-excavation-deep-trench.jpg",
       "photoAlt": "Deep exterior sewer lateral excavation trench alongside a Tremont Bronx building, showing new Charlotte Pipe no-hub sewer pipe being laid at correct grade",
       "services": [
-        "sewer-repair"
+        "sewer-repair",
+        "drain-cleaning",
+        "emergency-plumber"
       ],
       "commercial": false,
       "publishedDate": "2026-11-27",
       "metaTitle": "Sewer Lateral Excavation in Tremont, Bronx | Vinny's Pipe Repair",
       "metaDescription": "Tremont building had a structurally collapsed sewer lateral causing daily backups. Vinny excavated a deep trench and installed new no-hub pipe to the city connection — zero backups since.",
-      "relatedPost": null
+      "relatedPost": { "url": "/blog/why-does-my-drain-keep-backing-up/", "title": "Why Does My Drain Keep Backing Up?", "blurb": "How to tell whether the blockage is in the main line or just a fixture trap — and what it takes to fix it properly." }
     },
     {
       "published": true,

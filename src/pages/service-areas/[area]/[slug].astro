@@ -67,6 +67,16 @@ const job = type === 'job' ? (Astro.props as any).job : null;
 const service = type === 'service' ? (Astro.props as any).service : null;
 const serviceJobs: any[] = type === 'service' ? (Astro.props as any).serviceJobs : [];
 
+// Service×area back-links for job stories — one pill per service the job is tagged with
+const serviceBackLinks: { slug: string; name: string }[] = type === 'job' && job?.services?.length > 0
+  ? job.services
+      .map((slug: string) => {
+        const svc = (servicesData as any[]).find((s: any) => s.slug === slug);
+        return svc ? { slug, name: svc.name } : null;
+      })
+      .filter(Boolean)
+  : [];
+
 // Service × area FAQs: prefer area-specific overrides, fall back to service-level FAQs
 const areaServiceFaqs: any[] = type === 'service'
   ? ((area as any)?.serviceFaqs?.[service?.slug] ?? [])
@@ -251,6 +261,18 @@ const schemas = [breadcrumbSchema, articleSchema, serviceSchema, faqSchema].filt
           <div style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: var(--color-accent); letter-spacing: 0.1em; margin-bottom: 8px;">RELATED READING</div>
           <a href={job.relatedPost.url} style="font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 15px; color: var(--color-link); text-decoration: none; line-height: 1.3; display: block; margin-bottom: 5px;">{job.relatedPost.title} &rarr;</a>
           {job.relatedPost.blurb && <p style="font-size: 13px; color: var(--color-text-body); margin: 0; line-height: 1.55; max-width: 56ch;">{job.relatedPost.blurb}</p>}
+        </div>
+      </div>
+    )}
+
+    <!-- Service×area links -->
+    {serviceBackLinks.length > 0 && (
+      <div class="section-card" style="padding: 20px 24px; margin-bottom: 12px;">
+        <div style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: var(--color-accent); letter-spacing: 0.1em; margin-bottom: 12px;">SERVICES IN {areaName.toUpperCase()}</div>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+          {serviceBackLinks.map((svc: any) => (
+            <a href={`/service-areas/${job.areaSlug}/${svc.slug}/`} class="pill-light">{svc.name} in {areaName} &rarr;</a>
+          ))}
         </div>
       </div>
     )}
