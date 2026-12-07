@@ -11,7 +11,7 @@
     "lede": "Vinny's Pipe Repair & Drain Cleaning clears blocked drains throughout the Bronx and Westchester. Drain cleaning is what we're built on — kitchen lines, bathroom drains, main sewer lines, and floor drains in pre-war and modern buildings alike. Same-day service, 24/7 emergency response.",
     "searchTitle": "Drain Cleaning",
     "metaTitle": "Drain Cleaning in the Bronx & Westchester | Vinny's Pipe Repair",
-    "metaDescription": "Same-day drain cleaning in the Bronx and Westchester. Hydro-jetting, snake, main line clearing. Licensed, 24/7 emergency. Call 646-938-4496.",
+    "metaDescription": "Same-day drain cleaning in the Bronx and Westchester. Hydro-jetting, snake, main line clearing. Licensed, 24/7 emergency. Call (646) 938-4496.",
     "cta": "Call for same-day drain cleaning →",
     "items": [
       "Kitchen sink drain clearing",
@@ -58,7 +58,7 @@
     "lede": "Pipe repair is core work for Bronx and Westchester buildings — galvanized pipes corroding in pre-war buildings, pinhole leaks in copper supply lines, and emergency burst pipe repairs in older two-families and co-ops. Vinny's handles diagnosis, full repair, and permits where required.",
     "searchTitle": "Pipe Repair",
     "metaTitle": "Pipe Repair in the Bronx & Westchester | Vinny's Pipe Repair",
-    "metaDescription": "Emergency pipe repair in the Bronx and Westchester. Burst pipes, galvanized replacement, copper pinhole leaks. Licensed, 24/7. Call 646-938-4496.",
+    "metaDescription": "Emergency pipe repair in the Bronx and Westchester. Burst pipes, galvanized replacement, copper pinhole leaks. Licensed, 24/7. Call (646) 938-4496.",
     "cta": "Call for emergency pipe repair →",
     "items": [
       "Burst pipe emergency repair",
@@ -104,7 +104,7 @@
     "lede": "Plumbing emergencies don't wait for business hours. Vinny's answers 24/7 for the Bronx and Westchester — burst pipes, sewage backups, no-heat situations in winter, gas smell emergencies. A real person picks up and tells you honestly what you're looking at before we roll.",
     "searchTitle": "Emergency Plumber",
     "metaTitle": "Emergency Plumber in the Bronx & Westchester | Vinny's Pipe Repair",
-    "metaDescription": "24/7 emergency plumber in the Bronx and Westchester. Burst pipes, sewage backup, no hot water. Real person answers. Call 646-938-4496.",
+    "metaDescription": "24/7 emergency plumber in the Bronx and Westchester. Burst pipes, sewage backup, no hot water. Real person answers. Call (646) 938-4496.",
     "cta": "Call now — we answer 24/7 →",
     "items": [
       "Burst pipe — shut off and repair",
@@ -132,7 +132,7 @@
       { "n": "04", "title": "Document", "body": "We photograph conditions on arrival and after repair for your insurance records. Important for water damage claims." }
     ],
     "detailFaqs": [
-      { "q": "Do you actually answer at 2am for a burst pipe in the Bronx?", "a": "Yes. That's what 24/7 means. Call 646-938-4496. We'll ask what's happening, tell you what to do right now (usually: find the shutoff), and dispatch." },
+      { "q": "Do you actually answer at 2am for a burst pipe in the Bronx?", "a": "Yes. That's what 24/7 means. Call (646) 938-4496. We'll ask what's happening, tell you what to do right now (usually: find the shutoff), and dispatch." },
       { "q": "What's the after-hours rate?", "a": "We quote before we roll. After-hours emergency calls carry a higher rate than standard hours — we tell you what it is before you decide. No surprises on the invoice." },
       { "q": "I smell gas — what do I do?", "a": "Get everyone out, don't use switches or appliances, don't call from inside the building. Call Con Edison (1-800-75-CONED) first — they handle gas emergencies and will dispatch. Once the utility has cleared it safe, call us for the plumbing-side repair if needed." },
       { "q": "My pipes froze. What should I do before you get there?", "a": "If you haven't lost water pressure yet, leave a trickle running to prevent complete freezing. Don't try to thaw with an open flame. If a pipe has already burst and water is coming out, find your main shutoff. We'll thaw and inspect the full run to find any cracks." }
@@ -150,7 +150,7 @@
     "lede": "No hot water in a Bronx or Westchester home is an emergency. Vinny's diagnoses water heater failures, repairs what can be repaired, and replaces units with correctly-sized equipment for the building's demand. Tank and tankless, gas and electric.",
     "searchTitle": "Water Heater Repair",
     "metaTitle": "Water Heater Repair & Replacement in the Bronx | Vinny's Pipe Repair",
-    "metaDescription": "Water heater repair and replacement in the Bronx and Westchester. Tank and tankless, gas and electric. Same-day response. Call 646-938-4496.",
+    "metaDescription": "Water heater repair and replacement in the Bronx and Westchester. Tank and tankless, gas and electric. Same-day response. Call (646) 938-4496.",
     "cta": "Call for water heater service →",
     "items": [
       "Water heater diagnosis",
@@ -180,7 +180,7 @@
     "detailFaqs": [
       { "q": "My water heater is 12 years old and not heating. Repair or replace?", "a": "At 12 years, most standard tank water heaters are past or near the end of their useful life (8–12 years for most units). If the repair cost is more than half the cost of a new unit, replacement almost always wins. We'll tell you which way the numbers go." },
       { "q": "Do I need a permit to replace a water heater in NYC?", "a": "Yes. Water heater replacement in NYC requires a permit from the NYC Department of Buildings (DOB). The work must be done by a licensed plumber. We handle permit coordination." },
-      { "q": "What temperature should my water heater be set to?", "a": "120°F is the standard recommended setting — hot enough to prevent Legionella bacterial growth, while reducing scalding risk. We set to 120°F on installation unless you have a specific reason to adjust." },
+      { "q": "What temperature should my water heater be set to?", "a": "120°F is the standard recommended setting — above the peak growth range for Legionella and within safe scalding limits for most households. For high-risk settings (nursing homes, care facilities), 140°F with a thermostatic mixing valve is recommended. We set to 120°F on installation unless you have a specific reason to adjust." },
       { "q": "Is tankless better than a tank water heater for a Bronx apartment?", "a": "Tankless is better for homes with consistent on-demand demand and adequate gas line capacity. For a Bronx two-family or co-op unit, tank water heaters are often the right fit — simpler, lower upfront cost, easier to service. We recommend based on your actual setup." }
     ],
     "relatedPost": null
@@ -196,7 +196,7 @@
     "lede": "Sewer line problems in Bronx and Westchester homes range from main line backups to cracked or collapsed laterals requiring excavation. Vinny's handles camera inspection, hydro-jetting, and full lateral replacement with NYC DOB permit coordination.",
     "searchTitle": "Sewer Repair",
     "metaTitle": "Sewer Repair in the Bronx & Westchester | Vinny's Pipe Repair",
-    "metaDescription": "Sewer backup, main line repair, and lateral replacement in the Bronx and Westchester. Camera inspection. Licensed. Call 646-938-4496.",
+    "metaDescription": "Sewer backup, main line repair, and lateral replacement in the Bronx and Westchester. Camera inspection. Licensed. Call (646) 938-4496.",
     "cta": "Call for sewer diagnosis →",
     "items": [
       "Sewer backup clearing",
@@ -242,7 +242,7 @@
     "lede": "Steam and hydronic boilers are the heat source for most pre-war Bronx buildings. Vinny's services and repairs hot water and steam boilers, handles no-heat emergencies in winter, and coordinates NYC DOB boiler registration and inspection requirements.",
     "searchTitle": "Boiler Repair",
     "metaTitle": "Boiler Repair & Service in the Bronx & Westchester | Vinny's Pipe Repair",
-    "metaDescription": "Boiler repair and no-heat emergency service in the Bronx and Westchester. Steam and hot water boilers. Licensed. Call 646-938-4496.",
+    "metaDescription": "Boiler repair and no-heat emergency service in the Bronx and Westchester. Steam and hot water boilers. Licensed. Call (646) 938-4496.",
     "cta": "Call for boiler service →",
     "items": [
       "No-heat emergency response",
@@ -288,7 +288,7 @@
     "lede": "Hidden leaks inside walls, under slabs, and between floors cause major damage before they're visible. Vinny's uses pressure testing and inspection to locate hidden leaks in Bronx and Westchester homes, minimizing unnecessary opening of walls and ceilings.",
     "searchTitle": "Leak Detection",
     "metaTitle": "Water Leak Detection in the Bronx & Westchester | Vinny's Pipe Repair",
-    "metaDescription": "Find hidden water leaks in walls, ceilings, and slabs — Bronx and Westchester. Pressure testing, non-invasive diagnosis. Call 646-938-4496.",
+    "metaDescription": "Find hidden water leaks in walls, ceilings, and slabs — Bronx and Westchester. Pressure testing, non-invasive diagnosis. Call (646) 938-4496.",
     "cta": "Call to schedule leak detection →",
     "items": [
       "Hidden leak detection",
@@ -334,7 +334,7 @@
     "lede": "Bathroom plumbing in Bronx and Westchester homes covers everything from a leaking tub spout to a full bathroom rough-in. Older buildings add complexity: non-standard rough-in dimensions, cast iron drain stacks, galvanized supply lines, and low water pressure from corroded risers. Vinny's handles repairs, replacements, and new installations — including NYC DOB permits where required.",
     "searchTitle": "Bathroom Plumbing",
     "metaTitle": "Bathroom Plumbing in the Bronx & Westchester | Vinny's Pipe Repair",
-    "metaDescription": "Bathroom plumbing repairs and installations in the Bronx and Westchester. Leaks, fixtures, rough-in, drain repairs. Licensed plumber. Call 646-938-4496.",
+    "metaDescription": "Bathroom plumbing repairs and installations in the Bronx and Westchester. Leaks, fixtures, rough-in, drain repairs. Licensed plumber. Call (646) 938-4496.",
     "cta": "Call for bathroom plumbing →",
     "items": [
       "Bathroom drain repairs and clearing",
@@ -380,7 +380,7 @@
     "lede": "Hydro-jetting uses pressurized water — typically 1,500 to 4,000 PSI depending on pipe size and material — to cut through grease, mineral scale, and debris that a drain snake can't remove. It's the standard solution for recurring kitchen drain clogs, main sewer line maintenance, and commercial kitchen grease lines in the Bronx and Westchester.",
     "searchTitle": "Hydro-Jetting",
     "metaTitle": "Hydro-Jetting Drain Cleaning in the Bronx | Vinny's Pipe Repair",
-    "metaDescription": "Hydro-jetting drain cleaning in the Bronx and Westchester. Grease buildup, root intrusion, recurring clogs. Same-day service. Call 646-938-4496.",
+    "metaDescription": "Hydro-jetting drain cleaning in the Bronx and Westchester. Grease buildup, root intrusion, recurring clogs. Same-day service. Call (646) 938-4496.",
     "cta": "Call for hydro-jetting →",
     "items": [
       "Kitchen grease line jetting",
@@ -426,7 +426,7 @@
     "lede": "Commercial plumbing in the Bronx covers restaurants, retail spaces, medical offices, multi-family apartment buildings, and mixed-use properties. The demands are different from residential work: higher fixture counts, grease lines, larger drain stacks, and NYC DEP and DOB compliance requirements. Vinny's handles commercial drain service, pipe repair, fixture installation, and emergency response for Bronx commercial properties.",
     "searchTitle": "Commercial Plumber",
     "metaTitle": "Commercial Plumbing in the Bronx & Westchester | Vinny's Pipe Repair",
-    "metaDescription": "Commercial plumbing in the Bronx — restaurants, multi-family buildings, retail, and offices. Drain service, pipe repair, emergency response. Call 646-938-4496.",
+    "metaDescription": "Commercial plumbing in the Bronx — restaurants, multi-family buildings, retail, and offices. Drain service, pipe repair, emergency response. Call (646) 938-4496.",
     "cta": "Call for commercial plumbing →",
     "items": [
       "Commercial drain cleaning and jetting",
@@ -455,7 +455,7 @@
     ],
     "detailFaqs": [
       { "q": "How often does a Bronx restaurant need its grease lines cleaned?", "a": "The NYC Department of Environmental Protection requires commercial food service establishments to clean grease interceptors frequently enough to prevent surcharges — the standard benchmark is cleaning when the grease and solids layer reaches 25% of the interceptor's design depth. For most busy Bronx restaurants, this means quarterly cleaning of the grease trap and annual hydro-jetting of the full grease line to the sewer. Restaurants that don't maintain records are at risk for DEP fines during inspections." },
-      { "q": "Who is responsible for drain repairs in a Bronx multi-family building — owner or tenant?", "a": "Under the NYC Housing Maintenance Code (§27-2005), the building owner is responsible for maintaining all plumbing in multiple dwellings in good repair — including main drain stacks, shared sewer lines, and any pipe that serves more than one unit. Individual fixture repairs (a tenant's faucet, their toilet flapper) may fall to the tenant depending on the lease, but anything structural or shared is the owner's responsibility." },
+      { "q": "Who is responsible for drain repairs in a Bronx multi-family building — owner or tenant?", "a": "Under the NYC Housing Maintenance Code, the building owner is responsible for maintaining all plumbing in multiple dwellings in good repair — including main drain stacks, shared sewer lines, and any pipe that serves more than one unit. Individual fixture repairs (a tenant's faucet, their toilet flapper) may fall to the tenant depending on the lease, but anything structural or shared is the owner's responsibility." },
       { "q": "Does commercial plumbing work in NYC require a licensed master plumber?", "a": "Yes. Under New York City Plumbing Code (Title 28 of the NYC Administrative Code), any plumbing work requiring a permit in NYC must be performed by or under the direct supervision of a licensed master plumber. This includes new installations, replacements, and alterations in commercial buildings. Simple maintenance like drain cleaning does not require a permit, but any work that modifies the plumbing system does. We coordinate licensed filing for jobs that require it." },
       { "q": "What is a backflow preventer and does my Bronx commercial building need one?", "a": "A backflow preventer stops contaminated water from flowing backward into the city water supply — required anywhere non-potable water systems (irrigation, boiler fill, cooling towers, fire suppression) connect to the potable water supply. NYC requires annual testing and certification of backflow preventers by a licensed tester. Buildings that miss their annual certification receive violations from the NYC DEP. We provide backflow testing and documentation." }
     ],
@@ -472,7 +472,7 @@
     "lede": "Fixture installation done right means the right rough-in dimensions, correct supply and drain connections, and no leaks at the first use. Vinny's installs toilets, faucets, sinks, showers, and bathtubs in Bronx and Westchester homes — including NYC permit coordination for renovations.",
     "searchTitle": "Fixture Installation",
     "metaTitle": "Plumbing Fixture Installation in the Bronx | Vinny's Pipe Repair",
-    "metaDescription": "Toilet, faucet, sink, and shower installation in the Bronx and Westchester. Permit coordination for renovations. Licensed plumber. Call 646-938-4496.",
+    "metaDescription": "Toilet, faucet, sink, and shower installation in the Bronx and Westchester. Permit coordination for renovations. Licensed plumber. Call (646) 938-4496.",
     "cta": "Call to schedule fixture installation →",
     "items": [
       "Toilet installation and replacement",

@@ -7,7 +7,7 @@ import jobsData from '../data/jobs.json';
 import { getCollection } from 'astro:content';
 
 const homeFaqs = [
-  { q: "Do you offer 24/7 emergency plumbing in the Bronx?", a: "Yes. Call 646-938-4496 at any hour. A real person answers — no answering service. We'll ask what's happening, tell you honestly what it's likely to cost, and dispatch." },
+  { q: "Do you offer 24/7 emergency plumbing in the Bronx?", a: "Yes. Call (646) 938-4496 at any hour. A real person answers — no answering service. We'll ask what's happening, tell you honestly what it's likely to cost, and dispatch." },
   { q: "What neighborhoods in the Bronx do you serve?", a: `Core Bronx: Mott Haven, Fordham, Tremont, Riverdale, Pelham Bay, Parkchester, and all surrounding neighborhoods. We also serve Westchester County — Mount Vernon, Yonkers, New Rochelle, White Plains. <a href="/service-areas/" style="color:var(--color-accent);">See all service areas &rarr;</a>` },
   { q: "Are you licensed to do plumbing work in NYC?", a: "Yes. Fully insured. License details and certificates of insurance available on request." },
   { q: "Do you work in Bronx co-ops and apartment buildings?", a: "Yes. We work in pre-war tenements, post-war co-ops, and newer buildings throughout the Bronx. For riser shutoffs and alteration work, we coordinate with building management." }
@@ -70,7 +70,7 @@ const schema = [
 ---
 <Base
   title={`Drain Cleaning & Pipe Repair in the Bronx | ${business.name}`}
-  description={`${business.name} — licensed plumber serving the Bronx and Westchester. Drain cleaning, pipe repair, emergency response, water heater, sewer. 24/7. Call 646-938-4496.`}
+  description={`${business.name} — licensed plumber serving the Bronx and Westchester. Drain cleaning, pipe repair, emergency response, water heater, sewer. 24/7. Call (646) 938-4496.`}
   canonical={`${business.url}/`}
   schema={schema}
 >

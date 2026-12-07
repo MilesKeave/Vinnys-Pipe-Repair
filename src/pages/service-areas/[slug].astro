@@ -104,31 +104,55 @@ const faqSchema = {
   </nav>
 
   <!-- Hero -->
-  <section class="section-card" style="overflow: hidden; margin-bottom: 12px;">
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 0; align-items: stretch;">
-      <div class="wp-hero-text" style="padding: clamp(28px, 4vw, 58px);">
+  <section class="section-card" style="margin-bottom: 12px;">
+    <div class="area-hero-grid">
+      <!-- H1 — always first on mobile -->
+      <div class="area-hero-heading" style="padding: clamp(28px, 4vw, 58px) clamp(28px, 4vw, 58px) 0;">
         <div class="eyebrow" style="margin-bottom: 14px;">SERVICE AREA &middot; {area.driveTime.toUpperCase()} FROM OUR SHOP</div>
-        <h1 style="font-size: clamp(24px, 4vw, 38px); font-weight: 800; line-height: 1.1; letter-spacing: -0.03em; margin: 0 0 14px;">
+        <h1 style="font-size: clamp(24px, 4vw, 38px); font-weight: 800; line-height: 1.1; letter-spacing: -0.03em; margin: 0;">
           Plumber & Drain Cleaning in {area.name}, {area.borough}
         </h1>
-        <p style="font-size: 16px; color: var(--color-text-body); line-height: 1.65; margin: 0 0 12px; max-width: 46ch;">We serve {area.name} from our {business.address.city} shop, about {area.driveTime} away. Full service coverage, emergency calls answered 24/7.</p>
+      </div>
+      <!-- Image — second on mobile -->
+      <div class="area-hero-img" style="display: flex; align-items: center; justify-content: center; padding: 20px;">
+        {heroPhoto ? (
+          <img src={heroPhoto} alt={heroAlt} style="width: 100%; height: auto; max-height: 380px; object-fit: cover; object-position: center 25%; display: block; border-radius: 14px;" width="600" height="380" loading="eager" />
+        ) : (
+          <div class="placeholder" style="width: 100%; min-height: 220px; border-radius: 14px; display: flex; align-items: center; justify-content: center;">
+            <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #a89c8c; text-align: center; padding: 20px;">[ {area.name.toUpperCase()} AREA IMAGE ]</span>
+          </div>
+        )}
+      </div>
+      <!-- Body + CTAs — third on mobile -->
+      <div class="area-hero-body" style="padding: 0 clamp(28px, 4vw, 58px) clamp(28px, 4vw, 58px);">
+        <p style="font-size: 16px; color: var(--color-text-body); line-height: 1.65; margin: 14px 0 12px; max-width: 46ch;">We serve {area.name} from our {business.address.city} shop, about {area.driveTime} away. Full service coverage, emergency calls answered 24/7.</p>
         {area.neighborhoodBlurb && <p style="font-size: 14px; color: var(--color-text-muted); line-height: 1.7; margin: 0 0 22px; max-width: 52ch;">{area.neighborhoodBlurb}</p>}
         <div style="display: flex; gap: 10px; flex-wrap: wrap;">
           <a href={`tel:${business.phoneTel}`} class="btn-call-lg">Call {business.phone}</a>
           <a href="/contact/" class="btn-email-lg">Email</a>
         </div>
       </div>
-      <div class="wp-hero-img-wrap" style="overflow: hidden; min-height: 310px; position: relative;">
-        {heroPhoto ? (
-          <img src={heroPhoto} alt={heroAlt} style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 25%; display: block;" width="600" height="310" loading="eager" />
-        ) : (
-          <div class="placeholder" style="position: absolute; inset: 0; min-height: 310px;">
-            <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #a89c8c; text-align: center; padding: 20px;">[ {area.name.toUpperCase()} AREA IMAGE ]</span>
-          </div>
-        )}
-      </div>
     </div>
   </section>
+
+  <style>
+    .area-hero-grid {
+      display: grid;
+    }
+    @media (min-width: 640px) {
+      .area-hero-grid {
+        grid-template-columns: 1fr 1fr;
+        grid-template-areas:
+          "heading image"
+          "body    image";
+        grid-template-rows: auto 1fr;
+        align-items: start;
+      }
+      .area-hero-heading { grid-area: heading; }
+      .area-hero-img     { grid-area: image; align-self: center; }
+      .area-hero-body    { grid-area: body; }
+    }
+  </style>
 
   <!-- Two-col: jobs + services -->
   <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; margin-bottom: 12px;">

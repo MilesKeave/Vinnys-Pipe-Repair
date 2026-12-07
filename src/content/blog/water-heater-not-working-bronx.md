@@ -41,7 +41,7 @@ Knowing which you have determines where to look first.
 
 ## How Old Is Your Water Heater?
 
-Water heater age is a major factor in whether to repair or replace. Find the serial number on the sticker on the side of the tank — the first four digits typically encode the month and year of manufacture. For example, A.O. Smith uses the first letter for the month (A=January, B=February, etc.) and the following two digits for the year.
+Water heater age is a major factor in whether to repair or replace. Find the serial number on the sticker on the side of the tank — the first digits typically encode the month and year of manufacture. For A.O. Smith units (one of the most common brands in Bronx buildings), the standard format uses the first letter for the month (A=January, B=February, etc.) and the following two digits for the year — but this varies by product line and era. If the formula doesn't add up, check A.O. Smith's serial decoder at aosmith.com or call their support line with the full serial number.
 
 **Replace if:**
 - The unit is 10–12+ years old
@@ -58,7 +58,7 @@ Water heater age is a major factor in whether to repair or replace. Find the ser
 
 Bronx apartment buildings — especially multi-family buildings with shared water heaters in the basement — have additional considerations:
 
-**Scale buildup from NYC water.** NYC municipal water is moderately hard. In a tank that's been in service 8+ years without flushing, sediment accumulates at the bottom of the tank. This insulates the water from the burner, extends heating time, causes rumbling, and reduces capacity.
+**Scale buildup from NYC water.** NYC municipal water is relatively soft compared to most U.S. cities, but buildings with aging galvanized plumbing can accumulate mineral deposits inside the pipes themselves. In tanks that have been in service 8+ years without flushing, sediment still accumulates at the bottom. This insulates the water from the burner, extends heating time, causes rumbling, and reduces capacity.
 
 **Basement conditions.** Water heaters in Bronx brick basements are often in tight utility rooms with marginal ventilation. Improper flue connections or inadequate combustion air can cause gas water heaters to operate inefficiently or shut down.
 

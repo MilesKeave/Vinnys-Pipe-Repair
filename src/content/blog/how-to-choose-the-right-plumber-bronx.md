@@ -15,7 +15,7 @@ The right plumber for Bronx and Westchester work is licensed by New York State, 
 
 ## Check the License First
 
-New York City requires a master plumber license for all plumbing work. The license number should appear on the company's website, truck, and invoices. You can verify a license on the NYC Department of Buildings website using the plumber's name or license number.
+New York City requires a master plumber license for plumbing work that requires a permit — which covers most repairs, replacements, and any work that modifies the system. The license number should appear on the company's website, truck, and invoices. You can verify a license on the NYC Department of Buildings website using the plumber's name or license number.
 
 This matters for two reasons: unlicensed plumbers can't pull permits for work that requires them, and their work isn't covered by insurance if something goes wrong. In a Bronx co-op or condo, work done without a licensed plumber can create liability for the building.
 
