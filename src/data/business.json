@@ -8,17 +8,15 @@
   "phoneTel": "+16469384496",
   "email": "vinnysplumbing@gmail.com",
   "address": {
-    "street": "TODO Street Address",
     "city": "Bronx",
     "state": "NY",
-    "zip": "TODO",
-    "full": "TODO Street Address, Bronx, NY TODO"
+    "_note": "Service-area business — no fixed street address published"
   },
 
   "geo": {
     "latitude": 40.8448,
     "longitude": -73.8648,
-    "_note": "TODO: Update to exact business address coordinates"
+    "_note": "Bronx centroid — update if exact location confirmed later"
   },
 
   "hours": "Monday-Saturday, 7am-6pm · 24/7 emergency service",
@@ -41,10 +39,10 @@
 
   "gbpReviewUrl": "https://g.page/r/CSzAmj1mHjabEAI/review",
 
-  "gbpShareUrl": "https://share.google/GHhN4iZmTD39Zqauw",
+  "gbpShareUrl": "https://share.google/ptf63qwIg5xq1x8aY",
 
   "sameAs": [
-    "https://share.google/GHhN4iZmTD39Zqauw",
+    "https://share.google/ptf63qwIg5xq1x8aY",
     "https://www.yelp.com/biz/vinnys-pipe-repair-and-drain-cleaning-bronx",
     "https://www.angi.com/companylist/us/ny/bronx/vinnys-pipe-repair-drain-cleaning-corporation-reviews-41742850.htm",
     "https://www.homeadvisor.com/rated.VinnysPipeRepair.41742850.html",

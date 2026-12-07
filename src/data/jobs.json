@@ -481,7 +481,7 @@
       "relatedPost": null
     },
     {
-      "published": true,
+      "published": false,
       "jobSlug": "multi-zone-hydronic-service-co-op-city",
       "areaSlug": "co-op-city",
       "title": "Multi-Zone Hydronic System Service — Co-op City",
@@ -491,7 +491,8 @@
       "answerBox": "Servicing a large multi-zone hydronic system involves identifying which zone circulators have failed, replacing the failed pumps with correctly sized units, re-bleeding the affected loops to remove trapped air, and re-balancing all zones at the manifold to ensure each zone receives proper flow. This Co-op City building's 10-plus zone Grundfos circulator manifold had two zones underperforming — the failed circulators were replaced and the full system rebalanced so every zone delivers even heat.",
       "problem": "A Co-op City building with a large multi-zone copper hydronic heating system had two zones consistently underperforming — tenants in those sections were filing maintenance complaints throughout the winter. The system had 10 or more zone circulators on a wall-mounted copper manifold with a large expansion tank and water heater. Visual inspection confirmed two of the Grundfos circulators had failed and were not moving water through their loops.",
       "solution": "Vinny replaced the two failed Grundfos zone circulators with correctly sized replacement units mounted on the existing manifold. After installation, both loops were bled to remove trapped air that had accumulated from the circulation loss. The full 10-zone system was then balanced at the manifold — each zone's flow rate was adjusted so all zones receive proportional heat. The expansion tank pressure was checked and the system was run through a full heating cycle to confirm all zones were performing before sign-off.",
-      "photo": "/images/jobs/co-op-city-boiler-service-multi-zone-grundfos-hydronic-system.jpg",
+      "photo": null,
+      "_photoNote": "NEEDS PHOTO — unpublished until Vinny provides a unique photo for this Co-op City job",
       "photoAlt": "Large multi-zone Grundfos hydronic heating system with 10-plus circulators, copper manifold, and expansion tank in a Co-op City Bronx building",
       "services": [
         "boiler-service"
@@ -525,7 +526,7 @@
       "relatedPost": null
     },
     {
-      "published": true,
+      "published": false,
       "jobSlug": "ball-valve-check-valve-mott-haven",
       "areaSlug": "concourse",
       "title": "Ball Valve & Check Valve Assembly — Concourse",
@@ -535,7 +536,8 @@
       "answerBox": "You add proper shutoffs and backflow protection by installing a full-port ball valve on each service branch for isolation, then placing a swing or spring check valve downstream of each shut-off — the check valve prevents backflow from the building system into the shared supply if pressure reverses. This Concourse building's service assembly shows green-handle globe ball valves and bronze check valves on each of three service connections, with new copper soldered throughout to replace the corroded original fittings.",
       "problem": "A Concourse apartment building's service connection manifold in the basement had no individual shutoff valves on the branch lines and no backflow check valves — both deficiencies flagged during a building inspection. The original fittings were corroded at the connections, and without isolation valves, any work on a single branch required cutting water to the whole building.",
       "solution": "Vinny replaced the corroded fittings with new copper pipe and installed a new service assembly with green-handle ball valves and inline bronze check valves on each of the three service branch connections. The assembly was sweated copper throughout with properly supported pipe. Each valve was cycled to confirm full operation and the check valves were tested to confirm they prevent reverse flow. Building management now has full isolation capability on each branch line.",
-      "photo": "/images/jobs/mott-haven-pipe-repair-ball-valve-check-valve-service-connection.jpg",
+      "photo": null,
+      "_photoNote": "NEEDS PHOTO — unpublished until Vinny provides a unique photo for this Concourse job",
       "photoAlt": "New copper service connection assembly with green-handle ball valves and backflow check valves in a Concourse Bronx apartment building basement",
       "services": [
         "pipe-repair"
@@ -680,7 +682,7 @@
       "relatedPost": null
     },
     {
-      "published": true,
+      "published": false,
       "jobSlug": "shower-rough-in-copper-pipe-highbridge",
       "areaSlug": "highbridge",
       "title": "Shower Rough-In & Valve — Highbridge",
@@ -690,7 +692,8 @@
       "answerBox": "Rough-in shower plumbing in an existing wall requires opening the drywall, running new copper hot and cold supply lines to the valve location, installing a pressure-balancing valve body at the correct height, capping off for a pressure test, then leaving the wall open for inspection before close-in. This Highbridge apartment needed a complete shower rough-in during a bathroom gut renovation — the new copper supply lines and brass pressure-balancing valve were pressure-tested at 80 PSI before the tile contractor closed the wall.",
       "problem": "A Highbridge apartment was undergoing a full bathroom renovation and the contractor had removed the original tub and shower assembly, leaving the plumbing rough-in exposed. The original valve was outdated and not up to current code for pressure-balancing requirements. The renovation contractor needed a licensed plumber to run new rough-in plumbing before the tile work could proceed.",
       "solution": "Vinny opened the wall to the stud bay and ran new 1/2-inch copper hot and cold supply lines to the shower valve location. A new brass pressure-balancing valve body was installed at the correct rough-in depth and height for the finish trim that would be installed after tile. Push-fit connections were used at the supply line transitions for a clean, reliable connection in the wall cavity. The completed rough-in was pressure-tested and left open for inspection. The tile contractor was able to proceed the same day.",
-      "photo": "/images/jobs/highbridge-pipe-repair-copper-rough-in-valve.jpg",
+      "photo": null,
+      "_photoNote": "NEEDS PHOTO — unpublished until Vinny provides a unique photo for this Highbridge job",
       "photoAlt": "New copper shower rough-in with brass pressure-balancing valve installed in a Highbridge Bronx apartment wall",
       "services": [
         "pipe-repair",

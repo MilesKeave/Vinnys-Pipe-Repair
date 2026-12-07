@@ -133,7 +133,7 @@ const faqSchema = {
   <!-- Two-col: jobs + services -->
   <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; margin-bottom: 12px;">
     <div class="section-card" style="padding: 32px 28px;">
-      <h2 style="font-size: 19px; font-weight: 800; margin: 0 0 18px; letter-spacing: -0.02em;">Work we've done in {area.name}</h2>
+      <h2 style="font-size: 19px; font-weight: 800; margin: 0 0 18px; letter-spacing: -0.02em;">{realJobs.length > 0 ? `Work we've done in ${area.name}` : 'Jobs in nearby areas'}</h2>
       <div style="display: grid; gap: 1px; background: var(--color-border); border-radius: 10px; overflow: hidden;">
         {realJobs.length > 0 ? realJobs.map((job: any) => (
           <a href={`/service-areas/${area.slug}/${job.jobSlug}/`} class="job-row" style="background: var(--color-surface); padding: 16px 18px; text-decoration: none; display: block;">
