@@ -73,6 +73,7 @@ const schema = [
   description={`${business.name} — licensed plumber serving the Bronx and Westchester. Drain cleaning, pipe repair, emergency response, water heater, sewer. 24/7. Call (646) 938-4496.`}
   canonical={`${business.url}/`}
   schema={schema}
+  lcpImage="/images/vinny-bronx-hero.webp"
 >
 
   <!-- ═══ HERO — Full-width dark panel, Barlow Condensed H1 ═══ -->
@@ -115,8 +116,8 @@ const schema = [
       </div>
 
       <!-- Hero image -->
-      <div class="wp-hero-img-wrap" style="min-height:360px;position:relative;overflow:hidden;">
-        <img src="/images/vinny-bronx-hero.png" alt="Vinny's Pipe Repair service van on a Bronx street" width="800" height="560" loading="eager" class="hero-img-desktop" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block;" />
+      <div class="wp-hero-img-wrap skeleton-wrap" style="min-height:360px;position:relative;overflow:hidden;">
+        <img src="/images/vinny-bronx-hero.webp" alt="Vinny's Pipe Repair service van on a Bronx street" width="800" height="560" loading="eager" fetchpriority="high" class="hero-img-desktop" data-skeleton style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block;" />
       </div>
 
     </div>

@@ -7,9 +7,10 @@ interface Props {
   canonical?: string;
   schema?: object | object[];
   robots?: string;
+  lcpImage?: string;
 }
 
-const { title, description, canonical, schema, robots = 'index, follow' } = Astro.props;
+const { title, description, canonical, schema, robots = 'index, follow', lcpImage } = Astro.props;
 const canonicalUrl = canonical ?? new URL(Astro.url.pathname || '/', business.url).href;
 const schemaArray = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
 
@@ -261,6 +262,7 @@ const { brand } = business;
   </script>
 
   <!-- Fonts: Barlow Condensed (headings/buttons) + Inter (body) — industrial Bronx aesthetic -->
+  {lcpImage && <link rel="preload" as="image" href={lcpImage} fetchpriority="high" />}
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" />
@@ -768,6 +770,28 @@ const { brand } = business;
     .hp-hero-body { grid-area: body; }
     #homepage-hero .wp-hero-img-wrap { grid-area: img; min-height: 360px; }
 
+    /* ── Skeleton shimmer ────────────────────────────────────── */
+    @keyframes skeleton-shimmer {
+      0%   { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+    .skeleton-wrap {
+      background: linear-gradient(90deg, #1c1c1c 25%, #2c2c2c 50%, #1c1c1c 75%);
+      background-size: 400% 100%;
+      animation: skeleton-shimmer 1.4s ease-in-out infinite;
+    }
+    .skeleton-wrap.skeleton-ready {
+      background: none;
+      animation: none;
+    }
+    img[data-skeleton] {
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+    img[data-skeleton].skeleton-loaded {
+      opacity: 1;
+    }
+
     /* ── Mobile overrides ────────────────────────────────────── */
     @media (max-width: 768px) {
       .wp-emergency-bar {
@@ -1065,6 +1089,22 @@ const { brand } = business;
       Email
     </a>
   </div>
+
+  <script>
+    document.querySelectorAll('img[data-skeleton]').forEach(function(img) {
+      function reveal() {
+        img.classList.add('skeleton-loaded');
+        var wrap = img.closest('.skeleton-wrap');
+        if (wrap) wrap.classList.add('skeleton-ready');
+      }
+      if ((img as HTMLImageElement).complete && (img as HTMLImageElement).naturalWidth > 0) {
+        reveal();
+      } else {
+        img.addEventListener('load', reveal);
+        img.addEventListener('error', reveal);
+      }
+    });
+  </script>
 
 </body>
 </html>

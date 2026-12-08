@@ -44,6 +44,7 @@ const personSchema = {
   description={`${business.name} is a licensed ${business.serviceType.toLowerCase()} contractor based in ${business.address.city}. Fully insured. Serving ${business.serviceArea}.`}
   canonical={`${business.url}/about/`}
   schema={[breadcrumbSchema, personSchema]}
+  lcpImage="/images/vinny-laca-bronx-plumber.webp"
 >
 
   <!-- Breadcrumb -->
@@ -60,13 +61,15 @@ const personSchema = {
         <div class="eyebrow" style="margin-bottom: 14px;">{business.address.city.toUpperCase()} &middot; SINCE {business.founded}</div>
         <h1 style="font-size: clamp(26px, 4vw, 40px); font-weight: 800; line-height: 1.1; letter-spacing: -0.03em; margin: 0;">The Bronx plumber who actually picks up.</h1>
       </div>
-      <div class="about-hero-img">
+      <div class="about-hero-img skeleton-wrap">
         <img
-          src="/images/vinny-laca-bronx-plumber.jpg"
+          src="/images/vinny-laca-bronx-plumber.webp"
           alt="Vinny Laca, owner of Vinny's Pipe Repair & Drain Cleaning, sitting in front of his work van in the Bronx"
           width="800"
           height="600"
           loading="eager"
+          fetchpriority="high"
+          data-skeleton
           style="width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block;"
         />
       </div>
@@ -103,13 +106,14 @@ const personSchema = {
   <!-- Equipment card -->
   <div class="section-card about-equip-card" style="overflow: hidden; margin-bottom: 12px;">
     <div class="about-equip-inner">
-      <div class="about-equip-img">
+      <div class="about-equip-img skeleton-wrap">
         <img
-          src="/images/vinny-pipe-repair-tools-bronx.jpg"
+          src="/images/vinny-pipe-repair-tools-bronx.webp"
           alt="Vinny's Pipe Repair service van interior showing Milwaukee tools and Spartan hydro-jet drain cleaning equipment"
           width="800"
           height="600"
           loading="lazy"
+          data-skeleton
           style="width: 100%; height: 100%; object-fit: cover; object-position: center; display: block;"
         />
       </div>
@@ -155,13 +159,14 @@ const personSchema = {
           <p style="font-size: 14px; color: var(--color-text-muted); line-height: 1.6; margin: 0;">Fully insured</p>
         </div>
       </div>
-      <div class="about-owner-img">
+      <div class="about-owner-img skeleton-wrap" style="border-radius: 14px; overflow: hidden;">
         <img
-          src="/images/vinny-pipe-repair-service-van-fully-stocked.jpg"
+          src="/images/vinny-pipe-repair-service-van-fully-stocked.webp"
           alt="Vinny's Pipe Repair service van interior, fully stocked with tools and drain cleaning equipment"
           width="800"
           height="600"
           loading="lazy"
+          data-skeleton
           style="width: 100%; height: 376px; object-fit: cover; object-position: center; display: block; border-radius: 14px;"
         />
       </div>
