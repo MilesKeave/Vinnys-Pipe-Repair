@@ -512,6 +512,38 @@
       "postedDate": null
     }
   ],
+  "brandPosts": [
+    {
+      "label": "Owner portrait — Meet Vinny",
+      "targetDate": "2026-12-10",
+      "photo": "/images/vinny-laca-bronx-plumber.jpg",
+      "body": "Meet Vinny Laca — owner, operator, and the one who shows up to every job. Over 10 years serving the Bronx and Westchester. Drain cleaning, pipe repair, water heaters, boilers, and 24/7 emergencies. Call (646) 938-4496.",
+      "buttonLabel": "About Vinny's Pipe Repair",
+      "buttonUrl": "/about/",
+      "posted": false,
+      "postedDate": null
+    },
+    {
+      "label": "Service van — 24/7 coverage",
+      "targetDate": "2026-12-17",
+      "photo": "/images/vinny-pipe-repair-service-van-bronx-evening.jpg",
+      "body": "The truck is in the Bronx 7 days a week. Drain cleaning, sewer repair, pipe work, water heaters, boilers, and 24/7 emergency calls across the Bronx and Westchester County. Call (646) 938-4496.",
+      "buttonLabel": "24/7 emergency plumber",
+      "buttonUrl": "/emergency/",
+      "posted": false,
+      "postedDate": null
+    },
+    {
+      "label": "Tools — fully stocked truck",
+      "targetDate": "2026-12-19",
+      "photo": "/images/vinny-pipe-repair-tools-bronx.jpg",
+      "body": "Every job, the truck arrives fully stocked — Spartan hydro-jet machine for heavy drain blockages, Milwaukee tools, and everything needed for pipe repair and emergency calls. No waiting on parts. No second trips. (646) 938-4496.",
+      "buttonLabel": "Drain cleaning service",
+      "buttonUrl": "/services/drain-cleaning/",
+      "posted": false,
+      "postedDate": null
+    }
+  ],
   "monthlyUpdates": [
     {
       "month": "December 2026",

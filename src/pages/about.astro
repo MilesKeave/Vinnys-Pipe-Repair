@@ -10,14 +10,6 @@ const team = [
   }
 ];
 
-// ONBOARDING: Uncomment and populate when license/cert info is confirmed
-// const credentials = [
-//   { label: "State License", detail: `${business.license}` },
-//   { label: "Fully Insured", detail: "Certificates available on request" },
-//   { label: "NYC Licensed Master Plumber", detail: "Licensed to perform plumbing work in New York City" }
-// ];
-
-// ONBOARDING: Replace with values that actually reflect how this business operates
 const values = [
   { title: "We pick up the phone", body: "A real person answers — not a voicemail box, not a call center. After hours, that still applies." },
   { title: "Price before work", body: "You know what it costs before we start. No hourly billing surprises." },
@@ -34,7 +26,6 @@ const breadcrumbSchema = {
   ]
 };
 
-// ONBOARDING: Fill in owner schema — name, jobTitle, photo, credentials
 const personSchema = {
   "@context": "https://schema.org",
   "@type": "Person",
@@ -63,84 +54,118 @@ const personSchema = {
   </nav>
 
   <!-- Hero -->
-  <section class="section-card" style="overflow: hidden; margin-bottom: 12px;">
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 0;">
-      <div style="padding: clamp(28px, 4vw, 52px);">
-        {/* ONBOARDING: Update eyebrow with city + founding year */}
+  <section class="section-card about-hero-card" style="overflow: hidden; margin-bottom: 12px;">
+    <div class="about-hero-inner">
+      <div class="about-hero-head">
         <div class="eyebrow" style="margin-bottom: 14px;">{business.address.city.toUpperCase()} &middot; SINCE {business.founded}</div>
-        <h1 style="font-size: clamp(26px, 4vw, 40px); font-weight: 800; line-height: 1.1; letter-spacing: -0.03em; margin: 0 0 18px;">The Bronx plumber who actually picks up.</h1>
+        <h1 style="font-size: clamp(26px, 4vw, 40px); font-weight: 800; line-height: 1.1; letter-spacing: -0.03em; margin: 0;">The Bronx plumber who actually picks up.</h1>
+      </div>
+      <div class="about-hero-img">
+        <img
+          src="/images/vinny-laca-bronx-plumber.jpg"
+          alt="Vinny Laca, owner of Vinny's Pipe Repair & Drain Cleaning, sitting in front of his work van in the Bronx"
+          width="800"
+          height="600"
+          loading="eager"
+          style="width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block;"
+        />
+      </div>
+      <div class="about-hero-body">
         <p style="font-size: 16px; color: var(--color-text-body); line-height: 1.7; margin: 0 0 16px;">{business.name} has been serving the <a href="/service-areas/bronx/" style="color: var(--color-link); font-weight: 600;">Bronx</a> and <a href="/service-areas/westchester/" style="color: var(--color-link); font-weight: 600;">Westchester County</a> for over 10 years. Vinny started the business because he saw how hard it was for building owners and tenants in the Bronx to get a licensed plumber who would show up, do the work right, and not disappear.</p>
         <p style="font-size: 16px; color: var(--color-text-body); line-height: 1.7; margin: 0 0 16px;">We handle <a href="/services/drain-cleaning/" style="color: var(--color-link); font-weight: 600;">drain cleaning</a>, <a href="/services/pipe-repair/" style="color: var(--color-link); font-weight: 600;">pipe repair</a>, <a href="/services/sewer-repair/" style="color: var(--color-link); font-weight: 600;">sewer work</a>, <a href="/services/water-heater/" style="color: var(--color-link); font-weight: 600;">water heaters</a>, <a href="/services/boiler-service/" style="color: var(--color-link); font-weight: 600;">boilers</a>, and <a href="/emergency/" style="color: var(--color-link); font-weight: 600;">24/7 emergencies</a> for homes, two-families, multi-family buildings, and commercial properties across the Bronx and Westchester.</p>
         <p style="font-size: 16px; color: var(--color-text-body); line-height: 1.7; margin: 0;">Fully insured. We answer the phone — and for <a href="/emergency/" style="color: var(--color-link); font-weight: 600;">emergencies after hours</a>, we still answer.</p>
       </div>
-      <div style="background: var(--color-surface); display: flex; flex-direction: column; justify-content: center; padding: clamp(28px, 4vw, 48px); gap: 28px;">
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2px; background: var(--color-border); border-radius: 10px; overflow: hidden;">
-          <div style="background: var(--color-bg); padding: 24px 20px; display: flex; flex-direction: column; gap: 4px;">
-            <div style="font-family: 'Barlow Condensed', sans-serif; font-size: clamp(32px, 5vw, 44px); font-weight: 800; color: var(--color-highlight); letter-spacing: -0.02em; line-height: 1;">10+</div>
-            <div style="font-size: 13px; color: var(--color-text-body); line-height: 1.4;">Years serving the Bronx & Westchester</div>
-          </div>
-          <div style="background: var(--color-bg); padding: 24px 20px; display: flex; flex-direction: column; gap: 4px;">
-            <div style="font-family: 'Barlow Condensed', sans-serif; font-size: clamp(32px, 5vw, 44px); font-weight: 800; color: var(--color-highlight); letter-spacing: -0.02em; line-height: 1;">24/7</div>
-            <div style="font-size: 13px; color: var(--color-text-body); line-height: 1.4;">Emergency response, nights & weekends</div>
-          </div>
-          <div style="background: var(--color-bg); padding: 24px 20px; display: flex; flex-direction: column; gap: 4px;">
-            <div style="font-family: 'Barlow Condensed', sans-serif; font-size: clamp(32px, 5vw, 44px); font-weight: 800; color: var(--color-highlight); letter-spacing: -0.02em; line-height: 1;">1</div>
-            <div style="font-size: 13px; color: var(--color-text-body); line-height: 1.4;">Owner on every job — Vinny does the work</div>
-          </div>
-          <div style="background: var(--color-bg); padding: 24px 20px; display: flex; flex-direction: column; gap: 4px;">
-            <div style="font-family: 'Barlow Condensed', sans-serif; font-size: clamp(32px, 5vw, 44px); font-weight: 800; color: var(--color-highlight); letter-spacing: -0.02em; line-height: 1;">$0</div>
-            <div style="font-size: 13px; color: var(--color-text-body); line-height: 1.4;">Free estimates — no surprise billing</div>
-          </div>
-        </div>
-      </div>
     </div>
   </section>
 
-  <!-- Owner featured card -->
-  <div class="section-card" style="overflow: hidden; margin-bottom: 12px; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); min-height: 400px;">
-    <div style="padding: clamp(22px, 3vw, 35px); display: flex; flex-direction: column; justify-content: flex-start;">
-      <div style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: var(--color-accent); letter-spacing: 0.1em; margin-bottom: 12px;">{team[0].role}</div>
-      <h2 style="font-size: clamp(22px, 3vw, 30px); font-weight: 800; margin: 0 0 14px; letter-spacing: -0.02em;">{team[0].name}</h2>
-      <p style="font-size: 15px; color: var(--color-text-body); line-height: 1.7; margin: 0 0 16px; max-width: 48ch;">{team[0].bio}</p>
-      <p style="font-size: 14px; color: var(--color-text-muted); line-height: 1.6; margin: 0;">Fully insured</p>
+  <!-- Stats strip -->
+  <div class="section-card" style="margin-bottom: 12px; padding: 0; overflow: hidden;">
+    <div class="about-stats-grid">
+      <div class="about-stat-cell about-stat-border-r">
+        <div style="font-family: 'Barlow Condensed', sans-serif; font-size: clamp(28px, 4vw, 42px); font-weight: 800; color: var(--color-highlight); letter-spacing: -0.02em; line-height: 1;">10+</div>
+        <div style="font-size: 12px; color: var(--color-text-body); line-height: 1.4;">Years in the Bronx & Westchester</div>
+      </div>
+      <div class="about-stat-cell about-stat-border-r">
+        <div style="font-family: 'Barlow Condensed', sans-serif; font-size: clamp(28px, 4vw, 42px); font-weight: 800; color: var(--color-highlight); letter-spacing: -0.02em; line-height: 1;">24/7</div>
+        <div style="font-size: 12px; color: var(--color-text-body); line-height: 1.4;">Emergency response, any hour</div>
+      </div>
+      <div class="about-stat-cell about-stat-border-r">
+        <div style="font-family: 'Barlow Condensed', sans-serif; font-size: clamp(28px, 4vw, 42px); font-weight: 800; color: var(--color-highlight); letter-spacing: -0.02em; line-height: 1;">1</div>
+        <div style="font-size: 12px; color: var(--color-text-body); line-height: 1.4;">Owner on every job</div>
+      </div>
+      <div class="about-stat-cell">
+        <div style="font-family: 'Barlow Condensed', sans-serif; font-size: clamp(28px, 4vw, 42px); font-weight: 800; color: var(--color-highlight); letter-spacing: -0.02em; line-height: 1;">$0</div>
+        <div style="font-size: 12px; color: var(--color-text-body); line-height: 1.4;">Free estimates</div>
+      </div>
     </div>
-    <div style="background: #0a1f33; display: flex; flex-direction: column; justify-content: center; padding: clamp(28px, 4vw, 44px); min-height: 280px; gap: 24px;">
+  </div>
+
+  <!-- Equipment card -->
+  <div class="section-card about-equip-card" style="overflow: hidden; margin-bottom: 12px;">
+    <div class="about-equip-inner">
+      <div class="about-equip-img">
+        <img
+          src="/images/vinny-pipe-repair-tools-bronx.jpg"
+          alt="Vinny's Pipe Repair service van interior showing Milwaukee tools and Spartan hydro-jet drain cleaning equipment"
+          width="800"
+          height="600"
+          loading="lazy"
+          style="width: 100%; height: 100%; object-fit: cover; object-position: center; display: block;"
+        />
+      </div>
+      <div class="about-equip-text">
+        <div class="about-equip-head">
+          <div style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: var(--color-accent); letter-spacing: 0.1em; margin-bottom: 10px;">THE TRUCK</div>
+          <h2 style="font-size: clamp(20px, 2.5vw, 26px); font-weight: 800; margin: 0; letter-spacing: -0.02em; line-height: 1.2;">Fully stocked on every call</h2>
+        </div>
+        <div class="about-equip-body">
+          <p style="font-size: 15px; color: var(--color-text-body); line-height: 1.65; margin: 0;">The truck carries everything needed for drain cleaning, pipe repair, and emergency jobs — including a Spartan hydro-jet machine for heavy main line blockages. No waiting on parts. No second trips.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Testimonials -->
+  <div class="section-card" style="background: #0a1f33; padding: clamp(24px, 3vw, 40px); margin-bottom: 12px;">
+    <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 24px;">
       <div style="font-size: 13px; color: var(--color-accent-light); font-family: 'IBM Plex Mono', monospace; letter-spacing: 0.08em;">WHAT CUSTOMERS SAY</div>
-      {business.testimonials.slice(0, 1).map((t: any) => (
-        <div>
-          <p style="font-size: 16px; color: var(--color-dark); line-height: 1.7; margin: 0 0 16px; font-style: italic;">&ldquo;{t.text}&rdquo;</p>
-          <div style="font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 15px; color: var(--color-highlight);">{t.name} &mdash; {t.date}</div>
+      <a href={business.gbpShareUrl} target="_blank" rel="noopener noreferrer" style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--color-accent); text-decoration: none; letter-spacing: 0.06em; white-space: nowrap;">See all reviews on Google &rarr;</a>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px;">
+      {business.testimonials.slice(0, 5).map((t: any) => (
+        <div style="background: rgba(255,255,255,0.05); border-radius: 10px; padding: 20px 18px; display: flex; flex-direction: column; gap: 12px;">
+          <div style="color: var(--color-highlight); font-size: 14px; letter-spacing: 0.05em;">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p style="font-size: 14px; color: var(--color-dark); line-height: 1.65; margin: 0; font-style: italic;">&ldquo;{t.text}&rdquo;</p>
+          <div style="font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 13px; color: var(--color-highlight);">{t.name} &mdash; {t.date}</div>
         </div>
       ))}
     </div>
   </div>
 
-  <!-- Team + Credentials -->
-  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; margin-bottom: 12px;">
-    {team.length > 1 && (
-      <div class="card" style="padding: 26px;">
-        <div style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: var(--color-accent); letter-spacing: 0.08em; margin-bottom: 12px;">{team[1].role}</div>
-        <h2 style="font-size: 20px; font-weight: 800; margin: 0 0 10px; letter-spacing: -0.01em;">{team[1].name}</h2>
-        <p style="font-size: 14px; color: var(--color-text-body); line-height: 1.6; margin: 0;">{team[1].bio}</p>
+  <!-- Owner card -->
+  <div class="section-card about-owner-card" style="overflow: hidden; margin-bottom: 12px;">
+    <div class="about-owner-inner">
+      <div class="about-owner-text">
+        <div class="about-owner-head">
+          <div style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: var(--color-accent); letter-spacing: 0.1em; margin-bottom: 12px;">{team[0].role}</div>
+          <h2 style="font-size: clamp(22px, 3vw, 30px); font-weight: 800; margin: 0; letter-spacing: -0.02em;">{team[0].name}</h2>
+        </div>
+        <div class="about-owner-body">
+          <p style="font-size: 15px; color: var(--color-text-body); line-height: 1.7; margin: 0 0 16px; max-width: 48ch;">{team[0].bio}</p>
+          <p style="font-size: 14px; color: var(--color-text-muted); line-height: 1.6; margin: 0;">Fully insured</p>
+        </div>
       </div>
-    )}
-    {/* LICENSE/CERT CARD — hidden until license number and certifications confirmed with client
-    <div class="card" style="padding: 26px;">
-      <div style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: var(--color-accent); letter-spacing: 0.08em; margin-bottom: 10px;">LICENSED &amp; CERTIFIED</div>
-      <div style="display: grid; gap: 10px;">
-        {credentials.map((cred) => (
-          <div style="display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; background: var(--color-bg); border-radius: 9px;">
-            <div style="font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 13px;">{cred.label}</div>
-            {cred.url ? (
-              <a href={cred.url} target="_blank" rel="noopener noreferrer" style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--color-accent); text-decoration: none;">{cred.detail} ↗</a>
-            ) : (
-              <div style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--color-text-muted);">{cred.detail}</div>
-            )}
-          </div>
-        ))}
+      <div class="about-owner-img">
+        <img
+          src="/images/vinny-pipe-repair-service-van-fully-stocked.jpg"
+          alt="Vinny's Pipe Repair service van interior, fully stocked with tools and drain cleaning equipment"
+          width="800"
+          height="600"
+          loading="lazy"
+          style="width: 100%; height: 376px; object-fit: cover; object-position: center; display: block; border-radius: 14px;"
+        />
       </div>
     </div>
-    */}
   </div>
 
   <!-- How we work -->
@@ -170,3 +195,93 @@ const personSchema = {
   </div>
 
 </Base>
+
+<style is:global>
+  /* ── About page desktop layouts ── */
+
+  /* Hero: left = heading+body, right = image */
+  .about-hero-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+      "head img"
+      "body img";
+    min-height: 380px;
+  }
+  .about-hero-head { grid-area: head; padding: clamp(28px, 4vw, 52px) clamp(28px, 4vw, 52px) 20px; }
+  .about-hero-body { grid-area: body; padding: 0 clamp(28px, 4vw, 52px) clamp(28px, 4vw, 52px); }
+  .about-hero-img  { grid-area: img; overflow: hidden; }
+  .about-hero-img img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
+
+  /* Stats: 4 columns */
+  .about-stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
+  .about-stat-cell  { padding: 20px 18px; display: flex; flex-direction: column; gap: 4px; }
+  .about-stat-border-r { border-right: 1px solid var(--color-border); }
+
+  /* Equipment: image left, text right */
+  .about-equip-inner { display: grid; grid-template-columns: 1fr 1fr; min-height: 320px; }
+  .about-equip-img   { overflow: hidden; min-height: 280px; }
+  .about-equip-text  { padding: clamp(22px, 3vw, 40px); display: flex; flex-direction: column; justify-content: center; gap: 16px; }
+  .about-equip-head  {}
+  .about-equip-body  {}
+
+  /* Owner: text left, image right */
+  .about-owner-inner { display: grid; grid-template-columns: 1fr 1fr; }
+  .about-owner-text  { padding: clamp(22px, 3vw, 35px); display: flex; flex-direction: column; gap: 16px; }
+  .about-owner-head  {}
+  .about-owner-body  {}
+  .about-owner-img   { display: flex; align-items: center; justify-content: center; padding: 12px; min-height: 400px; }
+
+  /* ── Mobile overrides ── */
+  @media (max-width: 640px) {
+
+    /* Hero: heading → image → body */
+    .about-hero-inner {
+      display: flex !important;
+      flex-direction: column;
+    }
+    .about-hero-head { order: 1; padding: 24px 20px 16px !important; }
+    .about-hero-img  { order: 2; min-height: 240px; padding: 0 12px; }
+    .about-hero-img img { border-radius: 12px !important; height: 240px; object-fit: cover; }
+    .about-hero-body { order: 3; padding: 16px 20px 24px !important; }
+
+    /* Stats: 2×2 grid */
+    .about-stats-grid { grid-template-columns: repeat(2, 1fr) !important; }
+    .about-stats-grid .about-stat-cell:nth-child(2) { border-right: none !important; }
+    .about-stats-grid .about-stat-cell:nth-child(3),
+    .about-stats-grid .about-stat-cell:nth-child(4) { border-top: 1px solid var(--color-border); }
+    .about-stats-grid .about-stat-cell:nth-child(3) { border-right: 1px solid var(--color-border) !important; }
+
+    /* Equipment: heading → image → body */
+    .about-equip-inner {
+      display: flex !important;
+      flex-direction: column;
+    }
+    .about-equip-img  { order: 2; min-height: 220px; padding: 0 12px; }
+    .about-equip-img img { border-radius: 12px !important; }
+    .about-equip-text { order: 1; padding: 20px 20px 0 !important; gap: 10px !important; }
+    .about-equip-head { order: 1; }
+    .about-equip-body { order: 3; padding: 16px 20px 20px !important; }
+    /* Re-stack text children */
+    .about-equip-text {
+      display: flex !important;
+      flex-direction: column;
+      gap: 0 !important;
+      padding: 0 !important;
+    }
+    .about-equip-head { padding: 20px 20px 16px !important; }
+    .about-equip-body { padding: 16px 20px 20px !important; }
+
+    /* Owner: heading → image → body */
+    .about-owner-inner {
+      display: flex !important;
+      flex-direction: column;
+    }
+    .about-owner-text  { padding: 0 !important; gap: 0 !important; }
+    .about-owner-head  { order: 1; padding: 20px 20px 16px !important; }
+    .about-owner-img   { order: 2; min-height: auto !important; padding: 0 12px !important; }
+    .about-owner-img img { height: 240px !important; border-radius: 12px !important; }
+    .about-owner-body  { order: 3; padding: 16px 20px 20px !important; }
+  }
+</style>

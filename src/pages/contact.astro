@@ -14,7 +14,6 @@ const breadcrumbSchema = {
 const facts = [
   { label: "LOCATION", value: `${business.address.city}, ${business.address.state} — Service area business` },
   { label: "HOURS", value: business.hours },
-  // LICENSE — hidden until confirmed with client: { label: "LICENSE", value: business.license },
   { label: "AREAS", value: business.serviceArea }
 ];
 ---
@@ -32,35 +31,38 @@ const facts = [
     <span style="color: var(--color-text-body);">Contact</span>
   </nav>
 
-  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; margin-bottom: 12px;">
+  <div class="contact-outer">
 
-    <!-- Left col -->
-    <div style="display: grid; gap: 12px; align-content: start;">
-      <div class="section-card" style="padding: 32px 28px;">
-        {/* ONBOARDING: Update H1 with specific location reference */}
-        <h1 style="font-size: clamp(24px, 4vw, 34px); font-weight: 800; letter-spacing: -0.03em; margin: 0 0 12px;">Contact your {business.address.city} {business.serviceType.toLowerCase()} contractor</h1>
-        <p style="font-size: 16px; color: var(--color-text-body); line-height: 1.65; margin: 0 0 14px;">Call for emergencies and same-day work. Send a message for estimates, questions, or scheduling.</p>
-        {/* ONBOARDING: Update with real description of how calls are handled */}
-        <p style="font-size: 15px; color: var(--color-text-body); line-height: 1.65; margin: 0 0 14px;">We're a small shop — when you call, you get a real person. During business hours that's usually the owner or office. After hours it forwards to whoever is on call.</p>
-        <p style="font-size: 15px; color: var(--color-text-body); line-height: 1.65; margin: 0;">For non-emergency work, the message form is the easiest way to give us the details upfront — address, what's going on, any photos if you have them. We'll respond same day during business hours with a straight answer on whether we can help and roughly what it'll cost.</p>
-      </div>
+    <!-- Description card -->
+    <div class="contact-desc section-card" style="padding: 32px 28px; display: flex; flex-direction: column; justify-content: center;">
+      <h1 style="font-size: clamp(24px, 4vw, 34px); font-weight: 800; letter-spacing: -0.03em; margin: 0 0 12px;">Contact your {business.address.city} {business.serviceType.toLowerCase()} contractor</h1>
+      <!-- Mobile-only image — hidden on desktop -->
+      <img
+        class="contact-desc-mobile-img"
+        src="/images/vinny-pipe-repair-logo-cap-closeup.jpg"
+        alt="Vinny's Pipe Repair & Drain Cleaning branded cap — Bronx plumber"
+        width="800"
+        height="600"
+        loading="lazy"
+      />
+      <p style="font-size: 16px; color: var(--color-text-body); line-height: 1.65; margin: 0 0 14px;">Call for emergencies and same-day work. Send a message for estimates, questions, or scheduling.</p>
+      <p style="font-size: 15px; color: var(--color-text-body); line-height: 1.65; margin: 0 0 14px;">We're a small shop — when you call, you get a real person. During business hours that's usually the owner or office. After hours it forwards to whoever is on call.</p>
+      <p style="font-size: 15px; color: var(--color-text-body); line-height: 1.65; margin: 0;">For non-emergency work, the message form is the easiest way to give us the details upfront — address, what's going on, any photos if you have them. We'll respond same day during business hours with a straight answer on whether we can help and roughly what it'll cost.</p>
+    </div>
 
-      <!-- Call block -->
-      <a href={`tel:${business.phoneTel}`} class="wp-call-block">
+    <!-- Info col: call + email + facts -->
+    <div class="contact-info-col" style="display: grid; gap: 12px; align-content: stretch;">
+      <a href={`tel:${business.phoneTel}`} class="wp-call-block" style="display: flex; flex-direction: column; justify-content: center;">
         <div class="mono-meta" style="margin-bottom: 6px;">CALL US</div>
         <div style="font-family: 'Archivo', sans-serif; font-weight: 800; font-size: clamp(22px, 4vw, 30px); letter-spacing: -0.02em; line-height: 1.1;">{business.phone}</div>
         <div style="font-size: 14px; margin-top: 6px; opacity: 0.78;">{business.hours} · 24/7 for emergencies</div>
       </a>
-
-      <!-- Email block -->
-      <a href={`mailto:${business.email}?subject=Website%20Inquiry%20%7C%20${business.url}&body=%0A%0A---%0AMessage%20sent%20via%20${business.url}`} class="wp-email-block">
+      <a href={`mailto:${business.email}?subject=Website%20Inquiry%20%7C%20${business.url}&body=%0A%0A---%0AMessage%20sent%20via%20${business.url}`} class="wp-email-block" style="display: flex; flex-direction: column; justify-content: center;">
         <div class="wp-fact-label" style="margin-bottom: 6px;">EMAIL</div>
         <div style="font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 18px; letter-spacing: -0.01em;">{business.email}</div>
         <div style="font-size: 13px; color: var(--color-text-muted); margin-top: 4px;">We reply same day during business hours.</div>
       </a>
-
-      <!-- Facts -->
-      <div class="section-card" style="padding: 24px 28px;">
+      <div class="section-card" style="padding: 24px 28px; display: flex; flex-direction: column; justify-content: center;">
         <div class="wp-facts">
           {facts.map((fact) => (
             <div style="display: flex; flex-direction: column; gap: 2px;">
@@ -72,8 +74,8 @@ const facts = [
       </div>
     </div>
 
-    <!-- Right col -->
-    <div style="display: grid; gap: 12px; align-content: start;">
+    <!-- Form col: form + map + photo -->
+    <div class="contact-form-col" style="display: grid; gap: 12px; align-content: start;">
       <div class="section-card" style="padding: 32px 28px;">
         <h2 style="font-size: 19px; font-weight: 800; margin: 0 0 20px; letter-spacing: -0.02em;">Or send us the details</h2>
         <form method="POST" action="/api/contact/" style="display: grid; gap: 14px;">
@@ -104,7 +106,6 @@ const facts = [
         </form>
       </div>
 
-      <!-- Map -->
       {business.mapsEmbedUrl && (
         <div style="border-radius: 16px; overflow: hidden; border: 1px solid var(--color-border); height: 200px;">
           <iframe
@@ -119,8 +120,66 @@ const facts = [
           ></iframe>
         </div>
       )}
+
+      <!-- Photo tile — hidden on mobile -->
+      <div class="contact-photo-tile" style="border-radius: 16px; overflow: hidden; border: 1px solid var(--color-border);">
+        <img
+          src="/images/vinny-pipe-repair-logo-cap-closeup.jpg"
+          alt="Vinny's Pipe Repair & Drain Cleaning branded cap — Bronx plumber"
+          width="800"
+          height="600"
+          loading="lazy"
+          style="width: 100%; height: 460px; object-fit: cover; object-position: center 65%; display: block;"
+        />
+      </div>
     </div>
 
   </div>
 
 </Base>
+
+<style is:global>
+  /* ── Contact page layout ── */
+  .contact-outer {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+      "desc form"
+      "info form";
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  .contact-desc     { grid-area: desc; }
+  .contact-info-col { grid-area: info; }
+  .contact-form-col { grid-area: form; }
+
+  /* Mobile-only image hidden on desktop */
+  .contact-desc-mobile-img { display: none; }
+
+  /* ── Mobile ── */
+  @media (max-width: 640px) {
+    .contact-outer {
+      display: flex !important;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .contact-desc     { order: 1; }
+    .contact-form-col { order: 2; }
+    .contact-info-col { order: 3; }
+
+    /* Show inline image between H1 and text */
+    .contact-desc-mobile-img {
+      display: block !important;
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      object-position: center 65%;
+      border-radius: 12px;
+      margin: 14px 0 18px;
+    }
+
+    /* Hide the standalone photo tile */
+    .contact-photo-tile { display: none !important; }
+  }
+</style>

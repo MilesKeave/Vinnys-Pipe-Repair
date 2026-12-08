@@ -757,6 +757,17 @@ const { brand } = business;
       flex-wrap: wrap;
     }
 
+    /* ── Homepage hero grid (desktop: head+body left, image right) ── */
+    .hp-hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: auto 1fr;
+      grid-template-areas: "head img" "body img";
+    }
+    .hp-hero-head { grid-area: head; }
+    .hp-hero-body { grid-area: body; }
+    #homepage-hero .wp-hero-img-wrap { grid-area: img; min-height: 360px; }
+
     /* ── Mobile overrides ────────────────────────────────────── */
     @media (max-width: 768px) {
       .wp-emergency-bar {
@@ -777,9 +788,16 @@ const { brand } = business;
       .section-header { padding: 22px 16px !important; border-radius: 4px !important; }
       .card { border-radius: 4px !important; }
       .blog-card { border-radius: 4px !important; }
-      /* Hero image — rises above text on mobile */
-      .wp-hero-img-wrap { min-height: 200px !important; max-height: 240px !important; order: -1; padding: 0 !important; }
-      .wp-hero-img-wrap img { min-height: 200px !important; }
+      /* Hero image — rises above text on mobile, rounded */
+      .wp-hero-img-wrap { min-height: 220px !important; max-height: 260px !important; order: -1; padding: 12px 12px 0 !important; overflow: visible !important; }
+      .wp-hero-img-wrap img { min-height: 220px !important; border-radius: 10px !important; }
+      /* Homepage hero img uses position:absolute — override to static on mobile so border-radius applies */
+      .wp-hero-img-wrap .hero-img-desktop { position: static !important; inset: auto !important; width: 100% !important; height: 220px !important; object-fit: cover !important; border-radius: 10px !important; display: block !important; }
+      /* Homepage: H1 → image → body text on mobile */
+      .hp-hero-grid { display: flex !important; flex-direction: column; }
+      .hp-hero-head { order: 1; padding: 20px 18px 14px !important; }
+      #homepage-hero .wp-hero-img-wrap { order: 2 !important; padding-top: 0 !important; padding-bottom: 12px !important; }
+      .hp-hero-body { order: 3; padding: 14px 18px 20px !important; }
       /* Hero text — compact padding, smaller description */
       .wp-hero-text { padding: 20px 18px 18px !important; }
       .wp-hero-text > p { font-size: 14px !important; line-height: 1.55 !important; margin-bottom: 14px !important; }
