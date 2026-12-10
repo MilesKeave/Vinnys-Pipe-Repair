@@ -1,21 +1,24 @@
+import type { APIRoute } from 'astro';
 import { createSign } from 'node:crypto';
 import { readFileSync } from 'node:fs';
-import { resolve, dirname } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { resolve } from 'node:path';
 
-const __dirname = dirname(fileURLToPath(import.meta.url));
-const business = JSON.parse(readFileSync(resolve(__dirname, '../src/data/business.json'), 'utf8'));
+export const prerender = false;
 
 // ---------------------------------------------------------------------------
 // Helpers
 // ---------------------------------------------------------------------------
 
-function b64url(buf) {
+function escHtml(str: unknown): string {
+  return String(str ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+function b64url(buf: Buffer | string): string {
   return Buffer.from(buf).toString('base64')
     .replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 }
 
-function makeJWT(clientEmail, privateKey, scope) {
+function makeJWT(clientEmail: string, privateKey: string, scope: string): string {
   const now = Math.floor(Date.now() / 1000);
   const header  = b64url(JSON.stringify({ alg: 'RS256', typ: 'JWT' }));
   const payload = b64url(JSON.stringify({
@@ -29,9 +32,9 @@ function makeJWT(clientEmail, privateKey, scope) {
   return `${signing}.${b64url(sign.sign(privateKey))}`;
 }
 
-async function getAccessToken(scope) {
-  const clientEmail = process.env.GOOGLE_CLIENT_EMAIL;
-  const privateKey  = (process.env.GOOGLE_PRIVATE_KEY || '').replace(/\\n/g, '\n');
+async function getAccessToken(scope: string): Promise<string> {
+  const clientEmail = process.env.GOOGLE_CLIENT_EMAIL ?? '';
+  const privateKey  = (process.env.GOOGLE_PRIVATE_KEY ?? '').replace(/\\n/g, '\n');
   const jwt = makeJWT(clientEmail, privateKey, scope);
   const resp = await fetch('https://oauth2.googleapis.com/token', {
     method: 'POST',
@@ -41,13 +44,13 @@ async function getAccessToken(scope) {
       assertion: jwt,
     }),
   });
-  const data = await resp.json();
+  const data: any = await resp.json();
   if (!data.access_token) throw new Error(`Token error: ${JSON.stringify(data)}`);
   return data.access_token;
 }
 
-function parseCookies(cookieHeader) {
-  const cookies = {};
+function parseCookies(cookieHeader: string | null): Record<string, string> {
+  const cookies: Record<string, string> = {};
   if (!cookieHeader) return cookies;
   for (const part of cookieHeader.split(';')) {
     const [k, ...vs] = part.trim().split('=');
@@ -56,57 +59,45 @@ function parseCookies(cookieHeader) {
   return cookies;
 }
 
-async function readBody(req) {
-  return new Promise((resolve, reject) => {
-    let body = '';
-    req.on('data', (chunk) => (body += chunk));
-    req.on('end', () => resolve(body));
-    req.on('error', reject);
-  });
-}
-
-function parseFormBody(body) {
-  const params = new URLSearchParams(body);
-  const obj = {};
-  for (const [k, v] of params.entries()) obj[k] = v;
-  return obj;
-}
-
-function escHtml(str) {
-  return String(str ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-}
-
 // ---------------------------------------------------------------------------
-// Coverage board — reads from jobs.json + services.json + areas.json
+// Data helpers — read from src/data at runtime
 // ---------------------------------------------------------------------------
 
-function buildCoverageData() {
-  const jobsRaw = JSON.parse(readFileSync(resolve(__dirname, '../src/data/jobs.json'), 'utf8'));
-  const jobs    = (jobsRaw.jobs || []).filter(j => j.published !== false);
-  const counts  = {};
+function dataPath(filename: string): string {
+  return resolve(process.cwd(), 'src/data', filename);
+}
+
+function readJson(filename: string): any {
+  return JSON.parse(readFileSync(dataPath(filename), 'utf8'));
+}
+
+function buildCoverageData(): Record<string, Record<string, number>> {
+  const jobsRaw = readJson('jobs.json');
+  const jobs = (jobsRaw.jobs ?? []).filter((j: any) => j.published !== false);
+  const counts: Record<string, Record<string, number>> = {};
   for (const job of jobs) {
     if (!counts[job.areaSlug]) counts[job.areaSlug] = {};
-    for (const svc of (job.services || [])) {
+    for (const svc of (job.services ?? [])) {
       counts[job.areaSlug][svc] = (counts[job.areaSlug][svc] || 0) + 1;
     }
   }
   return counts;
 }
 
-function renderCoverageTable() {
-  const servicesRaw = JSON.parse(readFileSync(resolve(__dirname, '../src/data/services.json'), 'utf8'));
-  const services    = (Array.isArray(servicesRaw) ? servicesRaw : []).filter(s => s.slug !== 'emergency-service');
-  const areasRaw    = JSON.parse(readFileSync(resolve(__dirname, '../src/data/areas.json'), 'utf8'));
-  const allAreas    = (areasRaw.groups ?? []).flatMap(g => g.areas ?? []);
-  const counts      = buildCoverageData();
+function renderCoverageTable(): string {
+  const servicesRaw = readJson('services.json');
+  const services = (Array.isArray(servicesRaw) ? servicesRaw : []).filter((s: any) => s.slug !== 'emergency-service');
+  const areasRaw = readJson('areas.json');
+  const allAreas = (areasRaw.groups ?? []).flatMap((g: any) => g.areas ?? []);
+  const counts = buildCoverageData();
 
-  const headers = services.map(s =>
+  const headers = services.map((s: any) =>
     `<th style="padding:6px 10px;font-size:.8rem;font-weight:600;text-align:center;white-space:nowrap;">${escHtml(s.name)}</th>`
   ).join('');
 
-  const rows = allAreas.map(area => {
-    const cells = services.map(svc => {
-      const cnt = (counts[area.slug] || {})[svc.slug] || 0;
+  const rows = allAreas.map((area: any) => {
+    const cells = services.map((svc: any) => {
+      const cnt = (counts[area.slug] ?? {})[svc.slug] ?? 0;
       const emoji = cnt >= 2 ? '🟢' : cnt === 1 ? '🟡' : '🔴';
       return `<td style="text-align:center;font-size:1.2rem;padding:6px 10px;">${emoji}</td>`;
     }).join('');
@@ -132,19 +123,15 @@ function renderCoverageTable() {
   `;
 }
 
-// ---------------------------------------------------------------------------
-// GBP tracker
-// ---------------------------------------------------------------------------
-
-function renderGBPTracker() {
-  let posts = [];
+function renderGBPTracker(): string {
+  let posts: any[] = [];
   try {
-    const gbpRaw = JSON.parse(readFileSync(resolve(__dirname, '../src/data/gbp-posts.json'), 'utf8'));
+    const gbpRaw = readJson('gbp-posts.json');
     posts = gbpRaw.posts ?? gbpRaw ?? [];
   } catch { return '<p style="color:#888;">No GBP posts data found.</p>'; }
 
   let firstUnpostedIdx = -1;
-  const rows = posts.map((post, i) => {
+  const rows = posts.map((post: any, i: number) => {
     const isPosted = post.posted === true || post.postedConfirmed === true;
     if (!isPosted && firstUnpostedIdx === -1) firstUnpostedIdx = i;
     const highlight = !isPosted && i === firstUnpostedIdx ? 'background:#1a2f4a;' : '';
@@ -183,14 +170,14 @@ function renderGBPTracker() {
 // HTML rendering
 // ---------------------------------------------------------------------------
 
-function renderPasswordForm(error = '') {
+function renderPasswordForm(businessName: string, error = ''): string {
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Admin — ${escHtml(business.name)}</title>
+<title>Admin — ${escHtml(businessName)}</title>
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
   body{background:#0d0d0d;color:#e5e5e5;font-family:system-ui,sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center}
@@ -204,8 +191,8 @@ function renderPasswordForm(error = '') {
 </head>
 <body>
   <div class="card">
-    <h1>${escHtml(business.name)} Admin</h1>
-    <form method="POST" action="/api/admin">
+    <h1>${escHtml(businessName)} Admin</h1>
+    <form method="POST" action="/api/admin/">
       <label for="password">Password</label>
       <input type="password" id="password" name="password" autofocus />
       <button type="submit">Sign in</button>
@@ -216,7 +203,7 @@ function renderPasswordForm(error = '') {
 </html>`;
 }
 
-function renderDashboard(gscData, ga4Data) {
+function renderDashboard(businessName: string, gscData: any, ga4Data: any): string {
   const coverageHtml = renderCoverageTable();
   const gbpHtml      = renderGBPTracker();
 
@@ -235,7 +222,7 @@ function renderDashboard(gscData, ga4Data) {
             <th style="padding:4px 8px;text-align:right;">Pos</th>
           </tr></thead>
           <tbody>
-            ${(gscData.queriesData?.rows ?? []).map(r => `
+            ${(gscData.queriesData?.rows ?? []).map((r: any) => `
               <tr style="border-bottom:1px solid #222;">
                 <td style="padding:5px 8px;">${escHtml(r.keys?.[0] ?? '')}</td>
                 <td style="padding:5px 8px;text-align:right;">${r.clicks}</td>
@@ -261,7 +248,7 @@ function renderDashboard(gscData, ga4Data) {
             <th style="padding:4px 8px;text-align:right;">Users</th>
           </tr></thead>
           <tbody>
-            ${(ga4Data?.rows ?? []).map(r => `
+            ${(ga4Data?.rows ?? []).map((r: any) => `
               <tr style="border-bottom:1px solid #222;">
                 <td style="padding:5px 8px;font-size:.8rem;">${escHtml(r.dimensionValues?.[0]?.value ?? '')}</td>
                 <td style="padding:5px 8px;text-align:right;">${r.metricValues?.[0]?.value ?? 0}</td>
@@ -282,7 +269,7 @@ function renderDashboard(gscData, ga4Data) {
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Admin — ${escHtml(business.name)}</title>
+<title>Admin — ${escHtml(businessName)}</title>
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
   body{background:#0d0d0d;color:#e5e5e5;font-family:system-ui,sans-serif;padding:2rem 1rem;max-width:1100px;margin:0 auto}
@@ -295,7 +282,7 @@ function renderDashboard(gscData, ga4Data) {
 </style>
 </head>
 <body>
-  <h1>${escHtml(business.name)} Admin <a href="/api/admin?signout=1" class="signout">Sign out</a></h1>
+  <h1>${escHtml(businessName)} Admin <a href="/api/admin/?signout=1" class="signout">Sign out</a></h1>
   <div class="grid">
     <section class="card"><h2>Job Story Coverage</h2>${coverageHtml}</section>
     <section class="card"><h2>GBP Post Queue</h2>${gbpHtml}</section>
@@ -307,89 +294,86 @@ function renderDashboard(gscData, ga4Data) {
 }
 
 // ---------------------------------------------------------------------------
-// Main handler
+// Astro API route handlers
 // ---------------------------------------------------------------------------
 
-export default async function handler(req, res) {
-  const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD;
+const HTML = { 'Content-Type': 'text/html; charset=utf-8' };
+
+async function handleRequest(request: Request): Promise<Response> {
+  const ADMIN_PASSWORD = import.meta.env.ADMIN_PASSWORD;
   if (!ADMIN_PASSWORD) {
-    res.writeHead(500, { 'Content-Type': 'text/plain' });
-    res.end('ADMIN_PASSWORD env var not set.');
-    return;
+    return new Response('ADMIN_PASSWORD env var not set.', { status: 500 });
   }
 
-  // Sign out
-  if (req.url?.includes('signout=1')) {
-    res.writeHead(302, {
-      'Set-Cookie': 'admin_auth=; HttpOnly; Path=/; Max-Age=0',
-      Location: '/api/admin',
-    });
-    res.end();
-    return;
-  }
-
-  const cookies = parseCookies(req.headers.cookie);
-
-  // Check auth
+  const business = readJson('business.json');
+  const businessName: string = business.name ?? 'Admin';
+  const url = new URL(request.url);
+  const cookies = parseCookies(request.headers.get('cookie'));
   const isAuthed = cookies.admin_auth === ADMIN_PASSWORD;
 
-  if (req.method === 'POST') {
-    const body = await readBody(req);
-    const { password } = parseFormBody(body);
+  // Sign out
+  if (url.searchParams.get('signout') === '1') {
+    return new Response(null, {
+      status: 302,
+      headers: {
+        'Set-Cookie': 'admin_auth=; HttpOnly; Path=/; Max-Age=0',
+        Location: '/api/admin/',
+      },
+    });
+  }
+
+  // POST — login
+  if (request.method === 'POST') {
+    const formData = await request.formData();
+    const password = (formData.get('password') as string | null) ?? '';
     if (password === ADMIN_PASSWORD) {
-      res.writeHead(302, {
-        'Set-Cookie': `admin_auth=${ADMIN_PASSWORD}; HttpOnly; Path=/; Max-Age=86400; SameSite=Strict`,
-        Location: '/api/admin',
+      return new Response(null, {
+        status: 302,
+        headers: {
+          'Set-Cookie': `admin_auth=${ADMIN_PASSWORD}; HttpOnly; Path=/; Max-Age=86400; SameSite=Strict`,
+          Location: '/api/admin/',
+        },
       });
-      res.end();
-    } else {
-      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
-      res.end(renderPasswordForm('Wrong password'));
     }
-    return;
+    return new Response(renderPasswordForm(businessName, 'Wrong password'), {
+      status: 200,
+      headers: HTML,
+    });
   }
 
+  // Not authed — show login
   if (!isAuthed) {
-    res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
-    res.end(renderPasswordForm());
-    return;
+    return new Response(renderPasswordForm(businessName), { status: 200, headers: HTML });
   }
 
-  // Authenticated — load data
+  // Authed — load data
   let gscData = null;
   let ga4Data = null;
 
   try {
-    if (process.env.GOOGLE_CLIENT_EMAIL && process.env.GOOGLE_PRIVATE_KEY) {
+    if (import.meta.env.GOOGLE_CLIENT_EMAIL && import.meta.env.GOOGLE_PRIVATE_KEY) {
       const gscToken = await getAccessToken('https://www.googleapis.com/auth/webmasters.readonly');
-      const siteUrl  = process.env.GSC_SITE_URL ?? business.url;
-
-      const gscBase = `https://www.googleapis.com/webmasters/v3/sites/${encodeURIComponent(siteUrl)}/searchAnalytics/query`;
-      const dateRange = (() => {
-        const end = new Date(), start = new Date(end);
-        start.setDate(start.getDate() - 28);
-        const fmt = d => d.toISOString().split('T')[0];
-        return { startDate: fmt(start), endDate: fmt(end) };
-      })();
+      const siteUrl  = import.meta.env.GSC_SITE_URL ?? business.url;
+      const gscBase  = `https://www.googleapis.com/webmasters/v3/sites/${encodeURIComponent(siteUrl)}/searchAnalytics/query`;
+      const end   = new Date();
+      const start = new Date(end);
+      start.setDate(start.getDate() - 28);
+      const fmt = (d: Date) => d.toISOString().split('T')[0];
+      const dateRange = { startDate: fmt(start), endDate: fmt(end) };
 
       const [totalsRes, queriesRes] = await Promise.all([
         fetch(gscBase, { method: 'POST', headers: { Authorization: `Bearer ${gscToken}`, 'Content-Type': 'application/json' }, body: JSON.stringify({ ...dateRange, dimensions: [] }) }),
         fetch(gscBase, { method: 'POST', headers: { Authorization: `Bearer ${gscToken}`, 'Content-Type': 'application/json' }, body: JSON.stringify({ ...dateRange, dimensions: ['query'], rowLimit: 10, orderBy: [{ fieldName: 'clicks', sortOrder: 'DESCENDING' }] }) }),
       ]);
-      gscData = {
-        totalsData: await totalsRes.json(),
-        queriesData: await queriesRes.json(),
-      };
+      gscData = { totalsData: await totalsRes.json(), queriesData: await queriesRes.json() };
     }
-  } catch (e) {
-    console.error('GSC error:', e.message);
-  }
+  } catch (e: any) { console.error('GSC error:', e.message); }
 
   try {
-    if (process.env.GOOGLE_CLIENT_EMAIL && process.env.GOOGLE_PRIVATE_KEY && process.env.GA4_PROPERTY_ID) {
+    if (import.meta.env.GOOGLE_CLIENT_EMAIL && import.meta.env.GOOGLE_PRIVATE_KEY && import.meta.env.GA4_PROPERTY_ID) {
       const ga4Token = await getAccessToken('https://www.googleapis.com/auth/analytics.readonly');
       const ga4Resp = await fetch(
-        `https://analyticsdata.googleapis.com/v1beta/properties/${process.env.GA4_PROPERTY_ID}:runReport`,
+        `https://analyticsdata.googleapis.com/v1beta/properties/${import.meta.env.GA4_PROPERTY_ID}:runReport`,
         {
           method: 'POST',
           headers: { Authorization: `Bearer ${ga4Token}`, 'Content-Type': 'application/json' },
@@ -404,10 +388,10 @@ export default async function handler(req, res) {
       );
       ga4Data = await ga4Resp.json();
     }
-  } catch (e) {
-    console.error('GA4 error:', e.message);
-  }
+  } catch (e: any) { console.error('GA4 error:', e.message); }
 
-  res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
-  res.end(renderDashboard(gscData, ga4Data));
+  return new Response(renderDashboard(businessName, gscData, ga4Data), { status: 200, headers: HTML });
 }
+
+export const GET: APIRoute  = ({ request }) => handleRequest(request);
+export const POST: APIRoute = ({ request }) => handleRequest(request);
