@@ -130,7 +130,7 @@ const { brand } = business;
       });
 
       // ── Contact form — submit attempt ────────────────────────
-      var form = document.querySelector('form[action*="formspree"]');
+      var form = document.querySelector('form[action*="/api/contact/"]');
       if (form) {
         form.addEventListener('submit', function () {
           gtag('event', 'form_submit', {
