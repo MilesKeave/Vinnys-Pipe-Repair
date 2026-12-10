@@ -4,7 +4,7 @@ import { Resend } from 'resend';
 export const prerender = false;
 
 const resend = new Resend(import.meta.env.RESEND_API_KEY);
-const TO_EMAIL   = 'vinnysplumbing@gmail.com';
+const TO_EMAIL   = ['vinnysplumbing@gmail.com', 'miles.j.keaveny@gmail.com'];
 const FROM_EMAIL = "Vinny's Pipe Repair <noreply@vinnyspiperepairdraincleaning.com>";
 
 export const POST: APIRoute = async ({ request }) => {
