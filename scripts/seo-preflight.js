@@ -31,7 +31,8 @@ import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const __dirname = fileURLToPath(new URL('.', import.meta.url));
-const DIST = join(__dirname, '../dist');
+// Vercel adapter outputs static assets to dist/client/, fall back to dist/
+const DIST = existsSync(join(__dirname, '../dist/client')) ? join(__dirname, '../dist/client') : join(__dirname, '../dist');
 
 // ONBOARDING: Reads from business.json automatically
 const business   = JSON.parse(readFileSync(join(__dirname, '../src/data/business.json'), 'utf8'));
@@ -112,7 +113,10 @@ function buildValidPaths(distDir) {
 
 function auditPage(html, relPath, validPaths) {
   const issues = [];
-  const isNoindexAllowed = NOINDEX_ALLOWED.some(p => relPath.endsWith(p));
+  // Also allow noindex on any direct service-areas hub page (1 path segment under service-areas/)
+  // These are intentionally noindexed when they have no published job stories — by design
+  const isServiceAreaHub = /^service-areas\/[^/]+\/index\.html$/.test(relPath);
+  const isNoindexAllowed = NOINDEX_ALLOWED.some(p => relPath.endsWith(p)) || isServiceAreaHub;
 
   // 1. Title
   const title = get(html, /<title[^>]*>([\s\S]*?)<\/title>/i);

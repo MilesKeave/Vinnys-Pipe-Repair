@@ -24,7 +24,8 @@ import { fileURLToPath } from 'node:url';
 
 const __dirname = fileURLToPath(new URL('.', import.meta.url));
 const ROOT      = join(__dirname, '..');
-const DIST      = join(ROOT, 'dist');
+// Vercel adapter outputs static assets to dist/client/, fall back to dist/
+const DIST      = existsSync(join(ROOT, 'dist/client')) ? join(ROOT, 'dist/client') : join(ROOT, 'dist');
 const PUBLIC    = join(ROOT, 'public');
 const CI        = process.argv.includes('--ci');
 const JSON_MODE = process.argv.includes('--json');

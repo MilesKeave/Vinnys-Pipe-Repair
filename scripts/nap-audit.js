@@ -121,10 +121,10 @@ for (const filePath of walkSrc(SRC_DIR)) {
       warn(filePath, lineNo, `Business name missing possessive — should be "${CANONICAL.name}"`);
     }
 
-    // — Non-canonical email at this domain
+    // — Non-canonical email at this domain (noreply@ is a legitimate system sender address, not a NAP field)
     const emailMatches = line.matchAll(EMAIL_DOMAIN_RE);
     for (const m of emailMatches) {
-      if (m[0] !== CANONICAL.email) {
+      if (m[0] !== CANONICAL.email && !m[0].startsWith('noreply@')) {
         err(filePath, lineNo, `Non-canonical email "${m[0]}" — canonical is "${CANONICAL.email}"`);
       }
     }
