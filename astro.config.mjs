@@ -7,6 +7,7 @@ export default defineConfig({
   site: 'https://www.vinnyspiperepairdraincleaning.com',
   output: 'static',
   adapter: vercel(),
+  security: { checkOrigin: false },
   trailingSlash: 'always',
   integrations: [sitemap({
     filter: (page) => !page.includes('/contact-success') && !page.includes('/privacy-policy'),

@@ -40,7 +40,7 @@ export const POST: APIRoute = async ({ request }) => {
     from:    FROM_EMAIL,
     to:      TO_EMAIL,
     replyTo: email || undefined,
-    subject: `New website inquiry — ${name}`,
+    subject: `Vinny's Site — ${name} · ${new Date().toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', hour12: true })}`,
     text: [
       `Name:      ${name}`,
       phone   ? `Phone:     ${phone}`   : '',

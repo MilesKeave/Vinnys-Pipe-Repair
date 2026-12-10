@@ -22115,3 +22115,465 @@
 {"message":"A collision will result in a hard error in following versions of Astro.","label":"router","level":"warn"}
 {"message":"The route \"/x-5\" is defined in both \"/x-5\" and \"/x-5/\". A static route cannot be defined more than once.","label":"router","level":"warn"}
 {"message":"A collision will result in a hard error in following versions of Astro.","label":"router","level":"warn"}
+{"message":"/src/pages/contact.astro?astro&type=style&index=0&lang.css","label":"watch","level":"info"}
+{"message":"The route \"/about-us\" is defined in both \"/about-us\" and \"/about-us/\". A static route cannot be defined more than once.","label":"router","level":"warn"}
+{"message":"A collision will result in a hard error in following versions of Astro.","label":"router","level":"warn"}
+{"message":"The route \"/common-plumbing-problems-new-york-homes\" is defined in both \"/common-plumbing-problems-new-york-homes\" and \"/common-plumbing-problems-new-york-homes/\". A static route cannot be defined more than once.","label":"router","level":"warn"}
+{"message":"A collision will result in a hard error in following versions of Astro.","label":"router","level":"warn"}
+{"message":"The route \"/contact-us\" is defined in both \"/contact-us\" and \"/contact-us/\". A static route cannot be defined more than once.","label":"router","level":"warn"}
+{"message":"A collision will result in a hard error in following versions of Astro.","label":"router","level":"warn"}
+{"message":"The route \"/home-slider\" is defined in both \"/home-slider\" and \"/home-slider/\". A static route cannot be defined more than once.","label":"router","level":"warn"}
+{"message":"A collision will result in a hard error in following versions of Astro.","label":"router","level":"warn"}
+{"message":"The route \"/home-video\" is defined in both \"/home-video\" and \"/home-video/\". A static route cannot be defined more than once.","label":"router","level":"warn"}
+{"message":"A collision will result in a hard error in following versions of Astro.","label":"router","level":"warn"}
+{"message":"The route \"/how-to-choose-plumber-bronx-westchester-queens\" is defined in both \"/how-to-choose-plumber-bronx-westchester-queens\" and \"/how-to-choose-plumber-bronx-westchester-queens/\". A static route cannot be defined more than once.","label":"router","level":"warn"}
+{"message":"A collision will result in a hard error in following versions of Astro.","label":"router","level":"warn"}
+{"message":"The route \"/image-gallery\" is defined in both \"/image-gallery\" and \"/image-gallery/\". A static route cannot be defined more than once.","label":"router","level":"warn"}
+{"message":"A collision will result in a hard error in following versions of Astro.","label":"router","level":"warn"}
+{"message":"The route \"/our-team\" is defined in both \"/our-team\" and \"/our-team/\". A static route cannot be defined more than once.","label":"router","level":"warn"}
+{"message":"A collision will result in a hard error in following versions of Astro.","label":"router","level":"warn"}
+{"message":"The route \"/plumbing-maintenance-tips-homeowners\" is defined in both \"/plumbing-maintenance-tips-homeowners\" and \"/plumbing-maintenance-tips-homeowners/\". A static route cannot be defined more than once.","label":"router","level":"warn"}
+{"message":"A collision will result in a hard error in following versions of Astro.","label":"router","level":"warn"}
+{"message":"The route \"/pricing-plan\" is defined in both \"/pricing-plan\" and \"/pricing-plan/\". A static route cannot be defined more than once.","label":"router","level":"warn"}
+{"message":"A collision will result in a hard error in following versions of Astro.","label":"router","level":"warn"}
+{"message":"The route \"/services/plumbing-services\" is defined in both \"/services/plumbing-services\" and \"/services/plumbing-services/\". A static route cannot be defined more than once.","label":"router","level":"warn"}
+{"message":"A collision will result in a hard error in following versions of Astro.","label":"router","level":"warn"}
+{"message":"The route \"/video-gallery\" is defined in both \"/video-gallery\" and \"/video-gallery/\". A static route cannot be defined more than once.","label":"router","level":"warn"}
+{"message":"A collision will result in a hard error in following versions of Astro.","label":"router","level":"warn"}
+{"message":"The route \"/x\" is defined in both \"/x\" and \"/x/\". A static route cannot be defined more than once.","label":"router","level":"warn"}
+{"message":"A collision will result in a hard error in following versions of Astro.","label":"router","level":"warn"}
+{"message":"The route \"/x-2\" is defined in both \"/x-2\" and \"/x-2/\". A static route cannot be defined more than once.","label":"router","level":"warn"}
+{"message":"A collision will result in a hard error in following versions of Astro.","label":"router","level":"warn"}
+{"message":"The route \"/x-3\" is defined in both \"/x-3\" and \"/x-3/\". A static route cannot be defined more than once.","label":"router","level":"warn"}
+{"message":"A collision will result in a hard error in following versions of Astro.","label":"router","level":"warn"}
+{"message":"The route \"/x-4\" is defined in both \"/x-4\" and \"/x-4/\". A static route cannot be defined more than once.","label":"router","level":"warn"}
+{"message":"A collision will result in a hard error in following versions of Astro.","label":"router","level":"warn"}
+{"message":"The route \"/x-5\" is defined in both \"/x-5\" and \"/x-5/\". A static route cannot be defined more than once.","label":"router","level":"warn"}
+{"message":"A collision will result in a hard error in following versions of Astro.","label":"router","level":"warn"}
+{"message":"The route \"/about-us\" is defined in both \"/about-us\" and \"/about-us/\". A static route cannot be defined more than once.","label":"router","level":"warn"}
+{"message":"A collision will result in a hard error in following versions of Astro.","label":"router","level":"warn"}
+{"message":"The route \"/common-plumbing-problems-new-york-homes\" is defined in both \"/common-plumbing-problems-new-york-homes\" and \"/common-plumbing-problems-new-york-homes/\". A static route cannot be defined more than once.","label":"router","level":"warn"}
+{"message":"A collision will result in a hard error in following versions of Astro.","label":"router","level":"warn"}
+{"message":"The route \"/contact-us\" is defined in both \"/contact-us\" and \"/contact-us/\". A static route cannot be defined more than once.","label":"router","level":"warn"}
+{"message":"A collision will result in a hard error in following versions of Astro.","label":"router","level":"warn"}
+{"message":"The route \"/home-slider\" is defined in both \"/home-slider\" and \"/home-slider/\". A static route cannot be defined more than once.","label":"router","level":"warn"}
+{"message":"A collision will result in a hard error in following versions of Astro.","label":"router","level":"warn"}
+{"message":"The route \"/home-video\" is defined in both \"/home-video\" and \"/home-video/\". A static route cannot be defined more than once.","label":"router","level":"warn"}
+{"message":"A collision will result in a hard error in following versions of Astro.","label":"router","level":"warn"}
+{"message":"The route \"/how-to-choose-plumber-bronx-westchester-queens\" is defined in both \"/how-to-choose-plumber-bronx-westchester-queens\" and \"/how-to-choose-plumber-bronx-westchester-queens/\". A static route cannot be defined more than once.","label":"router","level":"warn"}
+{"message":"A collision will result in a hard error in following versions of Astro.","label":"router","level":"warn"}
+{"message":"The route \"/image-gallery\" is defined in both \"/image-gallery\" and \"/image-gallery/\". A static route cannot be defined more than once.","label":"router","level":"warn"}
+{"message":"A collision will result in a hard error in following versions of Astro.","label":"router","level":"warn"}
+{"message":"The route \"/our-team\" is defined in both \"/our-team\" and \"/our-team/\". A static route cannot be defined more than once.","label":"router","level":"warn"}
+{"message":"A collision will result in a hard error in following versions of Astro.","label":"router","level":"warn"}
+{"message":"The route \"/plumbing-maintenance-tips-homeowners\" is defined in both \"/plumbing-maintenance-tips-homeowners\" and \"/plumbing-maintenance-tips-homeowners/\". A static route cannot be defined more than once.","label":"router","level":"warn"}
+{"message":"A collision will result in a hard error in following versions of Astro.","label":"router","level":"warn"}
+{"message":"The route \"/pricing-plan\" is defined in both \"/pricing-plan\" and \"/pricing-plan/\". A static route cannot be defined more than once.","label":"router","level":"warn"}
+{"message":"A collision will result in a hard error in following versions of Astro.","label":"router","level":"warn"}
+{"message":"The route \"/services/plumbing-services\" is defined in both \"/services/plumbing-services\" and \"/services/plumbing-services/\". A static route cannot be defined more than once.","label":"router","level":"warn"}
+{"message":"A collision will result in a hard error in following versions of Astro.","label":"router","level":"warn"}
+{"message":"The route \"/video-gallery\" is defined in both \"/video-gallery\" and \"/video-gallery/\". A static route cannot be defined more than once.","label":"router","level":"warn"}
+{"message":"A collision will result in a hard error in following versions of Astro.","label":"router","level":"warn"}
+{"message":"The route \"/x\" is defined in both \"/x\" and \"/x/\". A static route cannot be defined more than once.","label":"router","level":"warn"}
+{"message":"A collision will result in a hard error in following versions of Astro.","label":"router","level":"warn"}
+{"message":"The route \"/x-2\" is defined in both \"/x-2\" and \"/x-2/\". A static route cannot be defined more than once.","label":"router","level":"warn"}
+{"message":"A collision will result in a hard error in following versions of Astro.","label":"router","level":"warn"}
+{"message":"The route \"/x-3\" is defined in both \"/x-3\" and \"/x-3/\". A static route cannot be defined more than once.","label":"router","level":"warn"}
+{"message":"A collision will result in a hard error in following versions of Astro.","label":"router","level":"warn"}
+{"message":"The route \"/x-4\" is defined in both \"/x-4\" and \"/x-4/\". A static route cannot be defined more than once.","label":"router","level":"warn"}
+{"message":"A collision will result in a hard error in following versions of Astro.","label":"router","level":"warn"}
+{"message":"The route \"/x-5\" is defined in both \"/x-5\" and \"/x-5/\". A static route cannot be defined more than once.","label":"router","level":"warn"}
+{"message":"A collision will result in a hard error in following versions of Astro.","label":"router","level":"warn"}
+{"message":"Configuration file updated. Restarting...","label":null,"level":"info"}
+{"message":"The route \"/about-us\" is defined in both \"/about-us\" and \"/about-us/\". A static route cannot be defined more than once.","label":"router","level":"warn"}
+{"message":"A collision will result in a hard error in following versions of Astro.","label":"router","level":"warn"}
+{"message":"The route \"/common-plumbing-problems-new-york-homes\" is defined in both \"/common-plumbing-problems-new-york-homes\" and \"/common-plumbing-problems-new-york-homes/\". A static route cannot be defined more than once.","label":"router","level":"warn"}
+{"message":"A collision will result in a hard error in following versions of Astro.","label":"router","level":"warn"}
+{"message":"The route \"/contact-us\" is defined in both \"/contact-us\" and \"/contact-us/\". A static route cannot be defined more than once.","label":"router","level":"warn"}
+{"message":"A collision will result in a hard error in following versions of Astro.","label":"router","level":"warn"}
+{"message":"The route \"/home-slider\" is defined in both \"/home-slider\" and \"/home-slider/\". A static route cannot be defined more than once.","label":"router","level":"warn"}
+{"message":"A collision will result in a hard error in following versions of Astro.","label":"router","level":"warn"}
+{"message":"The route \"/home-video\" is defined in both \"/home-video\" and \"/home-video/\". A static route cannot be defined more than once.","label":"router","level":"warn"}
+{"message":"A collision will result in a hard error in following versions of Astro.","label":"router","level":"warn"}
+{"message":"The route \"/how-to-choose-plumber-bronx-westchester-queens\" is defined in both \"/how-to-choose-plumber-bronx-westchester-queens\" and \"/how-to-choose-plumber-bronx-westchester-queens/\". A static route cannot be defined more than once.","label":"router","level":"warn"}
+{"message":"A collision will result in a hard error in following versions of Astro.","label":"router","level":"warn"}
+{"message":"The route \"/image-gallery\" is defined in both \"/image-gallery\" and \"/image-gallery/\". A static route cannot be defined more than once.","label":"router","level":"warn"}
+{"message":"A collision will result in a hard error in following versions of Astro.","label":"router","level":"warn"}
+{"message":"The route \"/our-team\" is defined in both \"/our-team\" and \"/our-team/\". A static route cannot be defined more than once.","label":"router","level":"warn"}
+{"message":"A collision will result in a hard error in following versions of Astro.","label":"router","level":"warn"}
+{"message":"The route \"/plumbing-maintenance-tips-homeowners\" is defined in both \"/plumbing-maintenance-tips-homeowners\" and \"/plumbing-maintenance-tips-homeowners/\". A static route cannot be defined more than once.","label":"router","level":"warn"}
+{"message":"A collision will result in a hard error in following versions of Astro.","label":"router","level":"warn"}
+{"message":"The route \"/pricing-plan\" is defined in both \"/pricing-plan\" and \"/pricing-plan/\". A static route cannot be defined more than once.","label":"router","level":"warn"}
+{"message":"A collision will result in a hard error in following versions of Astro.","label":"router","level":"warn"}
+{"message":"The route \"/services/plumbing-services\" is defined in both \"/services/plumbing-services\" and \"/services/plumbing-services/\". A static route cannot be defined more than once.","label":"router","level":"warn"}
+{"message":"A collision will result in a hard error in following versions of Astro.","label":"router","level":"warn"}
+{"message":"The route \"/video-gallery\" is defined in both \"/video-gallery\" and \"/video-gallery/\". A static route cannot be defined more than once.","label":"router","level":"warn"}
+{"message":"A collision will result in a hard error in following versions of Astro.","label":"router","level":"warn"}
+{"message":"The route \"/x\" is defined in both \"/x\" and \"/x/\". A static route cannot be defined more than once.","label":"router","level":"warn"}
+{"message":"A collision will result in a hard error in following versions of Astro.","label":"router","level":"warn"}
+{"message":"The route \"/x-2\" is defined in both \"/x-2\" and \"/x-2/\". A static route cannot be defined more than once.","label":"router","level":"warn"}
+{"message":"A collision will result in a hard error in following versions of Astro.","label":"router","level":"warn"}
+{"message":"The route \"/x-3\" is defined in both \"/x-3\" and \"/x-3/\". A static route cannot be defined more than once.","label":"router","level":"warn"}
+{"message":"A collision will result in a hard error in following versions of Astro.","label":"router","level":"warn"}
+{"message":"The route \"/x-4\" is defined in both \"/x-4\" and \"/x-4/\". A static route cannot be defined more than once.","label":"router","level":"warn"}
+{"message":"A collision will result in a hard error in following versions of Astro.","label":"router","level":"warn"}
+{"message":"The route \"/x-5\" is defined in both \"/x-5\" and \"/x-5/\". A static route cannot be defined more than once.","label":"router","level":"warn"}
+{"message":"A collision will result in a hard error in following versions of Astro.","label":"router","level":"warn"}
+{"message":"connected.","label":"vite","level":"info"}
+{"message":"connected.","label":"vite","level":"info"}
+{"message":"Re-optimizing dependencies because vite config has changed","label":"vite","level":"info"}
+{"message":"server restarted.","label":"vite","level":"info"}
+{"message":"Syncing content","label":"content","level":"info"}
+{"message":"Synced content","label":"content","level":"info"}
+{"message":"Configuration file updated. Restarting...","label":null,"level":"info"}
+{"message":"The route \"/about-us\" is defined in both \"/about-us\" and \"/about-us/\". A static route cannot be defined more than once.","label":"router","level":"warn"}
+{"message":"A collision will result in a hard error in following versions of Astro.","label":"router","level":"warn"}
+{"message":"The route \"/common-plumbing-problems-new-york-homes\" is defined in both \"/common-plumbing-problems-new-york-homes\" and \"/common-plumbing-problems-new-york-homes/\". A static route cannot be defined more than once.","label":"router","level":"warn"}
+{"message":"A collision will result in a hard error in following versions of Astro.","label":"router","level":"warn"}
+{"message":"The route \"/contact-us\" is defined in both \"/contact-us\" and \"/contact-us/\". A static route cannot be defined more than once.","label":"router","level":"warn"}
+{"message":"A collision will result in a hard error in following versions of Astro.","label":"router","level":"warn"}
+{"message":"The route \"/home-slider\" is defined in both \"/home-slider\" and \"/home-slider/\". A static route cannot be defined more than once.","label":"router","level":"warn"}
+{"message":"A collision will result in a hard error in following versions of Astro.","label":"router","level":"warn"}
+{"message":"The route \"/home-video\" is defined in both \"/home-video\" and \"/home-video/\". A static route cannot be defined more than once.","label":"router","level":"warn"}
+{"message":"A collision will result in a hard error in following versions of Astro.","label":"router","level":"warn"}
+{"message":"The route \"/how-to-choose-plumber-bronx-westchester-queens\" is defined in both \"/how-to-choose-plumber-bronx-westchester-queens\" and \"/how-to-choose-plumber-bronx-westchester-queens/\". A static route cannot be defined more than once.","label":"router","level":"warn"}
+{"message":"A collision will result in a hard error in following versions of Astro.","label":"router","level":"warn"}
+{"message":"The route \"/image-gallery\" is defined in both \"/image-gallery\" and \"/image-gallery/\". A static route cannot be defined more than once.","label":"router","level":"warn"}
+{"message":"A collision will result in a hard error in following versions of Astro.","label":"router","level":"warn"}
+{"message":"The route \"/our-team\" is defined in both \"/our-team\" and \"/our-team/\". A static route cannot be defined more than once.","label":"router","level":"warn"}
+{"message":"A collision will result in a hard error in following versions of Astro.","label":"router","level":"warn"}
+{"message":"The route \"/plumbing-maintenance-tips-homeowners\" is defined in both \"/plumbing-maintenance-tips-homeowners\" and \"/plumbing-maintenance-tips-homeowners/\". A static route cannot be defined more than once.","label":"router","level":"warn"}
+{"message":"A collision will result in a hard error in following versions of Astro.","label":"router","level":"warn"}
+{"message":"The route \"/pricing-plan\" is defined in both \"/pricing-plan\" and \"/pricing-plan/\". A static route cannot be defined more than once.","label":"router","level":"warn"}
+{"message":"A collision will result in a hard error in following versions of Astro.","label":"router","level":"warn"}
+{"message":"The route \"/services/plumbing-services\" is defined in both \"/services/plumbing-services\" and \"/services/plumbing-services/\". A static route cannot be defined more than once.","label":"router","level":"warn"}
+{"message":"A collision will result in a hard error in following versions of Astro.","label":"router","level":"warn"}
+{"message":"The route \"/video-gallery\" is defined in both \"/video-gallery\" and \"/video-gallery/\". A static route cannot be defined more than once.","label":"router","level":"warn"}
+{"message":"A collision will result in a hard error in following versions of Astro.","label":"router","level":"warn"}
+{"message":"The route \"/x\" is defined in both \"/x\" and \"/x/\". A static route cannot be defined more than once.","label":"router","level":"warn"}
+{"message":"A collision will result in a hard error in following versions of Astro.","label":"router","level":"warn"}
+{"message":"The route \"/x-2\" is defined in both \"/x-2\" and \"/x-2/\". A static route cannot be defined more than once.","label":"router","level":"warn"}
+{"message":"A collision will result in a hard error in following versions of Astro.","label":"router","level":"warn"}
+{"message":"The route \"/x-3\" is defined in both \"/x-3\" and \"/x-3/\". A static route cannot be defined more than once.","label":"router","level":"warn"}
+{"message":"A collision will result in a hard error in following versions of Astro.","label":"router","level":"warn"}
+{"message":"The route \"/x-4\" is defined in both \"/x-4\" and \"/x-4/\". A static route cannot be defined more than once.","label":"router","level":"warn"}
+{"message":"A collision will result in a hard error in following versions of Astro.","label":"router","level":"warn"}
+{"message":"The route \"/x-5\" is defined in both \"/x-5\" and \"/x-5/\". A static route cannot be defined more than once.","label":"router","level":"warn"}
+{"message":"A collision will result in a hard error in following versions of Astro.","label":"router","level":"warn"}
+{"message":"connected.","label":"vite","level":"info"}
+{"message":"connected.","label":"vite","level":"info"}
+{"message":"server restarted.","label":"vite","level":"info"}
+{"message":"Syncing content","label":"content","level":"info"}
+{"message":"Synced content","label":"content","level":"info"}
+{"message":"Configuration file updated. Restarting...","label":null,"level":"info"}
+{"message":"The route \"/about-us\" is defined in both \"/about-us\" and \"/about-us/\". A static route cannot be defined more than once.","label":"router","level":"warn"}
+{"message":"A collision will result in a hard error in following versions of Astro.","label":"router","level":"warn"}
+{"message":"The route \"/common-plumbing-problems-new-york-homes\" is defined in both \"/common-plumbing-problems-new-york-homes\" and \"/common-plumbing-problems-new-york-homes/\". A static route cannot be defined more than once.","label":"router","level":"warn"}
+{"message":"A collision will result in a hard error in following versions of Astro.","label":"router","level":"warn"}
+{"message":"The route \"/contact-us\" is defined in both \"/contact-us\" and \"/contact-us/\". A static route cannot be defined more than once.","label":"router","level":"warn"}
+{"message":"A collision will result in a hard error in following versions of Astro.","label":"router","level":"warn"}
+{"message":"The route \"/home-slider\" is defined in both \"/home-slider\" and \"/home-slider/\". A static route cannot be defined more than once.","label":"router","level":"warn"}
+{"message":"A collision will result in a hard error in following versions of Astro.","label":"router","level":"warn"}
+{"message":"The route \"/home-video\" is defined in both \"/home-video\" and \"/home-video/\". A static route cannot be defined more than once.","label":"router","level":"warn"}
+{"message":"A collision will result in a hard error in following versions of Astro.","label":"router","level":"warn"}
+{"message":"The route \"/how-to-choose-plumber-bronx-westchester-queens\" is defined in both \"/how-to-choose-plumber-bronx-westchester-queens\" and \"/how-to-choose-plumber-bronx-westchester-queens/\". A static route cannot be defined more than once.","label":"router","level":"warn"}
+{"message":"A collision will result in a hard error in following versions of Astro.","label":"router","level":"warn"}
+{"message":"The route \"/image-gallery\" is defined in both \"/image-gallery\" and \"/image-gallery/\". A static route cannot be defined more than once.","label":"router","level":"warn"}
+{"message":"A collision will result in a hard error in following versions of Astro.","label":"router","level":"warn"}
+{"message":"The route \"/our-team\" is defined in both \"/our-team\" and \"/our-team/\". A static route cannot be defined more than once.","label":"router","level":"warn"}
+{"message":"A collision will result in a hard error in following versions of Astro.","label":"router","level":"warn"}
+{"message":"The route \"/plumbing-maintenance-tips-homeowners\" is defined in both \"/plumbing-maintenance-tips-homeowners\" and \"/plumbing-maintenance-tips-homeowners/\". A static route cannot be defined more than once.","label":"router","level":"warn"}
+{"message":"A collision will result in a hard error in following versions of Astro.","label":"router","level":"warn"}
+{"message":"The route \"/pricing-plan\" is defined in both \"/pricing-plan\" and \"/pricing-plan/\". A static route cannot be defined more than once.","label":"router","level":"warn"}
+{"message":"A collision will result in a hard error in following versions of Astro.","label":"router","level":"warn"}
+{"message":"The route \"/services/plumbing-services\" is defined in both \"/services/plumbing-services\" and \"/services/plumbing-services/\". A static route cannot be defined more than once.","label":"router","level":"warn"}
+{"message":"A collision will result in a hard error in following versions of Astro.","label":"router","level":"warn"}
+{"message":"The route \"/video-gallery\" is defined in both \"/video-gallery\" and \"/video-gallery/\". A static route cannot be defined more than once.","label":"router","level":"warn"}
+{"message":"A collision will result in a hard error in following versions of Astro.","label":"router","level":"warn"}
+{"message":"The route \"/x\" is defined in both \"/x\" and \"/x/\". A static route cannot be defined more than once.","label":"router","level":"warn"}
+{"message":"A collision will result in a hard error in following versions of Astro.","label":"router","level":"warn"}
+{"message":"The route \"/x-2\" is defined in both \"/x-2\" and \"/x-2/\". A static route cannot be defined more than once.","label":"router","level":"warn"}
+{"message":"A collision will result in a hard error in following versions of Astro.","label":"router","level":"warn"}
+{"message":"The route \"/x-3\" is defined in both \"/x-3\" and \"/x-3/\". A static route cannot be defined more than once.","label":"router","level":"warn"}
+{"message":"A collision will result in a hard error in following versions of Astro.","label":"router","level":"warn"}
+{"message":"The route \"/x-4\" is defined in both \"/x-4\" and \"/x-4/\". A static route cannot be defined more than once.","label":"router","level":"warn"}
+{"message":"A collision will result in a hard error in following versions of Astro.","label":"router","level":"warn"}
+{"message":"The route \"/x-5\" is defined in both \"/x-5\" and \"/x-5/\". A static route cannot be defined more than once.","label":"router","level":"warn"}
+{"message":"A collision will result in a hard error in following versions of Astro.","label":"router","level":"warn"}
+{"message":"connected.","label":"vite","level":"info"}
+{"message":"connected.","label":"vite","level":"info"}
+{"message":"Re-optimizing dependencies because lockfile has changed","label":"vite","level":"info"}
+{"message":"server restarted.","label":"vite","level":"info"}
+{"message":"Syncing content","label":"content","level":"info"}
+{"message":"Synced content","label":"content","level":"info"}
+{"message":".vercel/output/static/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/about/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/commercial/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/blog/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/contact/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/contact-success/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/faq/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/emergency/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/privacy-policy/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/residential/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/services/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/blog/common-plumbing-problems-new-york-homes/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/blog/how-much-does-drain-cleaning-cost-bronx/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/blog/plumbing-maintenance-tips-prevent-expensive-repairs/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/blog/how-to-choose-the-right-plumber-bronx/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/blog/water-heater-not-working-bronx/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/blog/pipe-burst-bronx-what-to-do/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/blog/why-does-my-drain-keep-backing-up/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/services/boiler-service/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/services/drain-cleaning/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/services/emergency-plumber/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/services/bathroom-plumbing/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/services/commercial-plumbing/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/services/hydro-jetting/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/services/sewer-repair/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/services/pipe-repair/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/services/leak-detection/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/services/fixture-installation/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/baychester/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/castle-hill/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/belmont/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/bronxville/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/chappaqua/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/claremont/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/services/water-heater/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/city-island/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/bedford-park/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/briarcliff-manor/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/country-club/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/east-tremont/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/clason-point/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/concourse/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/co-op-city/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/eastchester/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/elmsford/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/fieldston/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/fordham/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/greenburgh/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/hartsdale/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/hastings-on-hudson/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/hawthorne/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/highbridge/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/hunts-point/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/kingsbridge/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/irvington/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/longwood/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/larchmont/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/marble-hill/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/melrose/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/morrisania/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/morris-park/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/morris-heights/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/mott-haven/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/mount-pleasant/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/new-rochelle/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/norwood/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/mount-vernon/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/pelham/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/parkchester/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/pelham-bay/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/pleasantville/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/scarsdale/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/port-morris/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/sleepy-hollow/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/spuyten-duyvil/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/riverdale/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/tarrytown/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/soundview/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/throggs-neck/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/tremont/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/university-heights/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/tuckahoe/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/van-nest/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/westchester-square/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/wakefield/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/white-plains/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/yonkers/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/woodlawn/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/concourse/drain-cleaning/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/concourse/pvc-drain-rough-in-basement-ball-valve-mott-haven/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/co-op-city/bathroom-plumbing/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/co-op-city/shower-pan-liner-co-op-city/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/fordham/bathroom-plumbing/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/fordham/ball-valve-iron-copper-fordham/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/fordham/bathroom-toilet-shower-renovation-fordham/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/fordham/below-slab-drain-cleanout-fordham/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/fordham/copper-service-line-repair-fordham/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/fordham/boiler-service/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/fordham/emergency-plumber/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/fordham/fixture-installation/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/fordham/no-hub-drain-pipe-fernco-couplings-fordham/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/fordham/gas-water-heater-burner-replacement-fordham/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/fordham/pipe-repair/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/fordham/water-heater/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/fordham/sewer-repair/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/highbridge/emergency-plumber/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/fordham/navien-boiler-brick-basement-fordham/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/highbridge/fixture-installation/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/highbridge/zoeller-sump-pump-pit-service-highbridge/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/hunts-point/flooded-boiler-room-emergency-bronx/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/hunts-point/drain-cleaning/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/hunts-point/emergency-plumber/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/hunts-point/sewer-repair/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/hunts-point/sewer-lateral-exterior-excavation-bronx/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/hunts-point/spartan-drain-cleaning-bronx/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/kingsbridge/boiler-service/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/kingsbridge/pipe-repair/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/kingsbridge/navien-boiler-installation-kingsbridge/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/kingsbridge/press-fit-valve-copper-kingsbridge/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/morrisania/bathroom-plumbing/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/morrisania/copper-supply-rough-in-ball-valves-mott-haven/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/morrisania/pipe-repair/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/morrisania/failed-ball-valve-replacement-mott-haven/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/morrisania/shower-drain-abs-stack-bronx/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/mott-haven/commercial-below-slab-plumbing-rough-in-mott-haven/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/mott-haven/boiler-service/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/mott-haven/abs-drain-stack-replacement-mott-haven/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/mott-haven/copper-service-vault-mott-haven/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/mott-haven/commercial-plumbing/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/mott-haven/drain-cleaning/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/mott-haven/copper-stub-outs-backflow-mott-haven/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/mott-haven/emergency-plumber/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/mott-haven/leak-detection/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/mott-haven/main-drain-junction-mott-haven/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/mott-haven/main-line-sewer-cleaning-grease-bronx/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/mott-haven/sewer-repair/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/mott-haven/pipe-repair/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/mott-haven/underground-sewer-lateral-mott-haven/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/mount-vernon/shower-pan-liner-mount-vernon/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/mount-vernon/bathroom-plumbing/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/mott-haven/navien-boiler-installation-mott-haven/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/parkchester/bathroom-plumbing/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/parkchester/boiler-service/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/parkchester/fixture-installation/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/parkchester/hydronic-zone-system-service-parkchester/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/parkchester/zoeller-sump-pump-installation-parkchester/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/parkchester/shower-pan-mortar-bed-parkchester/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/pelham-bay/emergency-plumber/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/pelham-bay/flooded-basement-emergency-pipe-burst-pelham-bay/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/pelham-bay/ao-smith-water-heater-pelham-bay/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/pelham-bay/shower-pan-liner-pelham-bay/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/pelham-bay/pipe-repair/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/pelham-bay/shower-pan-installation-brick-wall-pelham-bay/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/pelham-bay/water-heater/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/pelham-bay/bathroom-plumbing/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/riverdale/delta-shower-valve-installation-riverdale/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/riverdale/ao-smith-proline-commercial-water-heater-stone-basement-riverdale/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/riverdale/bathroom-plumbing/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/riverdale/fixture-installation/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/riverdale/rinnai-tankless-water-heater-riverdale/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/riverdale/shower-rough-in-metal-stud-riverdale/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/riverdale/water-heater/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/soundview/ball-valve-replacement-copper-basement-mott-haven/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/soundview/pipe-repair/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/soundview/bathroom-rough-in-copper-stub-outs-new-construction-bronx/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/throggs-neck/ao-smith-water-heater-throggs-neck/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/soundview/bathroom-plumbing/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/throggs-neck/water-heater/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/throggs-neck/emergency-plumber/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/tremont/bathroom-plumbing/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/tremont/corroded-galvanized-pipe-repair-open-wall-tremont/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/tremont/below-slab-drain-replacement-tremont/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/tremont/drain-cleaning/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/tremont/exterior-sewer-excavation-deep-trench-tremont/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/tremont/fixture-installation/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/tremont/emergency-plumber/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/tremont/pipe-repair/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/tremont/leak-detection/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/tremont/sewer-repair/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/tremont/drain-tee-repair-concrete-tremont/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/tremont/shower-valve-masonry-wall-tremont/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/wakefield/drain-cleaning/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/wakefield/hydro-jetting-sewer-cleanout-bronx/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/wakefield/hydro-jetting/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/yonkers/drain-cleaning/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/yonkers/sewer-excavation-yonkers/index.html","label":"watch","level":"info"}
+{"message":".vercel/output/static/service-areas/yonkers/sewer-repair/index.html","label":"watch","level":"info"}
+{"message":"Configuration file updated. Restarting...","label":null,"level":"info"}
+{"message":"The route \"/about-us\" is defined in both \"/about-us\" and \"/about-us/\". A static route cannot be defined more than once.","label":"router","level":"warn"}
+{"message":"A collision will result in a hard error in following versions of Astro.","label":"router","level":"warn"}
+{"message":"The route \"/common-plumbing-problems-new-york-homes\" is defined in both \"/common-plumbing-problems-new-york-homes\" and \"/common-plumbing-problems-new-york-homes/\". A static route cannot be defined more than once.","label":"router","level":"warn"}
+{"message":"A collision will result in a hard error in following versions of Astro.","label":"router","level":"warn"}
+{"message":"The route \"/contact-us\" is defined in both \"/contact-us\" and \"/contact-us/\". A static route cannot be defined more than once.","label":"router","level":"warn"}
+{"message":"A collision will result in a hard error in following versions of Astro.","label":"router","level":"warn"}
+{"message":"The route \"/home-slider\" is defined in both \"/home-slider\" and \"/home-slider/\". A static route cannot be defined more than once.","label":"router","level":"warn"}
+{"message":"A collision will result in a hard error in following versions of Astro.","label":"router","level":"warn"}
+{"message":"The route \"/home-video\" is defined in both \"/home-video\" and \"/home-video/\". A static route cannot be defined more than once.","label":"router","level":"warn"}
+{"message":"A collision will result in a hard error in following versions of Astro.","label":"router","level":"warn"}
+{"message":"The route \"/how-to-choose-plumber-bronx-westchester-queens\" is defined in both \"/how-to-choose-plumber-bronx-westchester-queens\" and \"/how-to-choose-plumber-bronx-westchester-queens/\". A static route cannot be defined more than once.","label":"router","level":"warn"}
+{"message":"A collision will result in a hard error in following versions of Astro.","label":"router","level":"warn"}
+{"message":"The route \"/image-gallery\" is defined in both \"/image-gallery\" and \"/image-gallery/\". A static route cannot be defined more than once.","label":"router","level":"warn"}
+{"message":"A collision will result in a hard error in following versions of Astro.","label":"router","level":"warn"}
+{"message":"The route \"/our-team\" is defined in both \"/our-team\" and \"/our-team/\". A static route cannot be defined more than once.","label":"router","level":"warn"}
+{"message":"A collision will result in a hard error in following versions of Astro.","label":"router","level":"warn"}
+{"message":"The route \"/plumbing-maintenance-tips-homeowners\" is defined in both \"/plumbing-maintenance-tips-homeowners\" and \"/plumbing-maintenance-tips-homeowners/\". A static route cannot be defined more than once.","label":"router","level":"warn"}
+{"message":"A collision will result in a hard error in following versions of Astro.","label":"router","level":"warn"}
+{"message":"The route \"/pricing-plan\" is defined in both \"/pricing-plan\" and \"/pricing-plan/\". A static route cannot be defined more than once.","label":"router","level":"warn"}
+{"message":"A collision will result in a hard error in following versions of Astro.","label":"router","level":"warn"}
+{"message":"The route \"/services/plumbing-services\" is defined in both \"/services/plumbing-services\" and \"/services/plumbing-services/\". A static route cannot be defined more than once.","label":"router","level":"warn"}
+{"message":"A collision will result in a hard error in following versions of Astro.","label":"router","level":"warn"}
+{"message":"The route \"/video-gallery\" is defined in both \"/video-gallery\" and \"/video-gallery/\". A static route cannot be defined more than once.","label":"router","level":"warn"}
+{"message":"A collision will result in a hard error in following versions of Astro.","label":"router","level":"warn"}
+{"message":"The route \"/x\" is defined in both \"/x\" and \"/x/\". A static route cannot be defined more than once.","label":"router","level":"warn"}
+{"message":"A collision will result in a hard error in following versions of Astro.","label":"router","level":"warn"}
+{"message":"The route \"/x-2\" is defined in both \"/x-2\" and \"/x-2/\". A static route cannot be defined more than once.","label":"router","level":"warn"}
+{"message":"A collision will result in a hard error in following versions of Astro.","label":"router","level":"warn"}
+{"message":"The route \"/x-3\" is defined in both \"/x-3\" and \"/x-3/\". A static route cannot be defined more than once.","label":"router","level":"warn"}
+{"message":"A collision will result in a hard error in following versions of Astro.","label":"router","level":"warn"}
+{"message":"The route \"/x-4\" is defined in both \"/x-4\" and \"/x-4/\". A static route cannot be defined more than once.","label":"router","level":"warn"}
+{"message":"A collision will result in a hard error in following versions of Astro.","label":"router","level":"warn"}
+{"message":"The route \"/x-5\" is defined in both \"/x-5\" and \"/x-5/\". A static route cannot be defined more than once.","label":"router","level":"warn"}
+{"message":"A collision will result in a hard error in following versions of Astro.","label":"router","level":"warn"}
+{"message":"connected.","label":"vite","level":"info"}
+{"message":"connected.","label":"vite","level":"info"}
+{"message":"Re-optimizing dependencies because lockfile has changed","label":"vite","level":"info"}
+{"message":"server restarted.","label":"vite","level":"info"}
+{"message":"Syncing content","label":"content","level":"info"}
+{"message":"Synced content","label":"content","level":"info"}
+{"message":"Configuration file updated. Restarting...","label":null,"level":"info"}
+{"message":"The route \"/about-us\" is defined in both \"/about-us\" and \"/about-us/\". A static route cannot be defined more than once.","label":"router","level":"warn"}
+{"message":"A collision will result in a hard error in following versions of Astro.","label":"router","level":"warn"}
+{"message":"The route \"/common-plumbing-problems-new-york-homes\" is defined in both \"/common-plumbing-problems-new-york-homes\" and \"/common-plumbing-problems-new-york-homes/\". A static route cannot be defined more than once.","label":"router","level":"warn"}
+{"message":"A collision will result in a hard error in following versions of Astro.","label":"router","level":"warn"}
+{"message":"The route \"/contact-us\" is defined in both \"/contact-us\" and \"/contact-us/\". A static route cannot be defined more than once.","label":"router","level":"warn"}
+{"message":"A collision will result in a hard error in following versions of Astro.","label":"router","level":"warn"}
+{"message":"The route \"/home-slider\" is defined in both \"/home-slider\" and \"/home-slider/\". A static route cannot be defined more than once.","label":"router","level":"warn"}
+{"message":"A collision will result in a hard error in following versions of Astro.","label":"router","level":"warn"}
+{"message":"The route \"/home-video\" is defined in both \"/home-video\" and \"/home-video/\". A static route cannot be defined more than once.","label":"router","level":"warn"}
+{"message":"A collision will result in a hard error in following versions of Astro.","label":"router","level":"warn"}
+{"message":"The route \"/how-to-choose-plumber-bronx-westchester-queens\" is defined in both \"/how-to-choose-plumber-bronx-westchester-queens\" and \"/how-to-choose-plumber-bronx-westchester-queens/\". A static route cannot be defined more than once.","label":"router","level":"warn"}
+{"message":"A collision will result in a hard error in following versions of Astro.","label":"router","level":"warn"}
+{"message":"The route \"/image-gallery\" is defined in both \"/image-gallery\" and \"/image-gallery/\". A static route cannot be defined more than once.","label":"router","level":"warn"}
+{"message":"A collision will result in a hard error in following versions of Astro.","label":"router","level":"warn"}
+{"message":"The route \"/our-team\" is defined in both \"/our-team\" and \"/our-team/\". A static route cannot be defined more than once.","label":"router","level":"warn"}
+{"message":"A collision will result in a hard error in following versions of Astro.","label":"router","level":"warn"}
+{"message":"The route \"/plumbing-maintenance-tips-homeowners\" is defined in both \"/plumbing-maintenance-tips-homeowners\" and \"/plumbing-maintenance-tips-homeowners/\". A static route cannot be defined more than once.","label":"router","level":"warn"}
+{"message":"A collision will result in a hard error in following versions of Astro.","label":"router","level":"warn"}
+{"message":"The route \"/pricing-plan\" is defined in both \"/pricing-plan\" and \"/pricing-plan/\". A static route cannot be defined more than once.","label":"router","level":"warn"}
+{"message":"A collision will result in a hard error in following versions of Astro.","label":"router","level":"warn"}
+{"message":"The route \"/services/plumbing-services\" is defined in both \"/services/plumbing-services\" and \"/services/plumbing-services/\". A static route cannot be defined more than once.","label":"router","level":"warn"}
+{"message":"A collision will result in a hard error in following versions of Astro.","label":"router","level":"warn"}
+{"message":"The route \"/video-gallery\" is defined in both \"/video-gallery\" and \"/video-gallery/\". A static route cannot be defined more than once.","label":"router","level":"warn"}
+{"message":"A collision will result in a hard error in following versions of Astro.","label":"router","level":"warn"}
+{"message":"The route \"/x\" is defined in both \"/x\" and \"/x/\". A static route cannot be defined more than once.","label":"router","level":"warn"}
+{"message":"A collision will result in a hard error in following versions of Astro.","label":"router","level":"warn"}
+{"message":"The route \"/x-2\" is defined in both \"/x-2\" and \"/x-2/\". A static route cannot be defined more than once.","label":"router","level":"warn"}
+{"message":"A collision will result in a hard error in following versions of Astro.","label":"router","level":"warn"}
+{"message":"The route \"/x-3\" is defined in both \"/x-3\" and \"/x-3/\". A static route cannot be defined more than once.","label":"router","level":"warn"}
+{"message":"A collision will result in a hard error in following versions of Astro.","label":"router","level":"warn"}
+{"message":"The route \"/x-4\" is defined in both \"/x-4\" and \"/x-4/\". A static route cannot be defined more than once.","label":"router","level":"warn"}
+{"message":"A collision will result in a hard error in following versions of Astro.","label":"router","level":"warn"}
+{"message":"The route \"/x-5\" is defined in both \"/x-5\" and \"/x-5/\". A static route cannot be defined more than once.","label":"router","level":"warn"}
+{"message":"A collision will result in a hard error in following versions of Astro.","label":"router","level":"warn"}
+{"message":"connected.","label":"vite","level":"info"}
+{"message":"connected.","label":"vite","level":"info"}
+{"message":"server restarted.","label":"vite","level":"info"}
+{"message":"Syncing content","label":"content","level":"info"}
+{"message":"Astro config changed","label":"content","level":"info"}
+{"message":"Clearing content store","label":"content","level":"info"}
+{"message":"Synced content","label":"content","level":"info"}
