@@ -171,7 +171,9 @@ function auditPage(html, relPath, validPaths) {
   const internalHrefs = hrefMatches.filter(h =>
     h.startsWith('/') && !h.startsWith('//') &&
     !h.startsWith('/images/') && !h.startsWith('/favicon') &&
-    !h.endsWith('.xml') && !h.endsWith('.txt') && !h.endsWith('.pdf')
+    !h.startsWith('/apple-touch-icon') && !h.startsWith('/safari-pinned') &&
+    !h.endsWith('.xml') && !h.endsWith('.txt') && !h.endsWith('.pdf') &&
+    !h.endsWith('.png') && !h.endsWith('.ico') && !h.endsWith('.svg')
   );
   const seenBroken = new Set();
   for (const href of internalHrefs) {

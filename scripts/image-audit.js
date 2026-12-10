@@ -31,7 +31,8 @@ const CI        = process.argv.includes('--ci');
 const JSON_MODE = process.argv.includes('--json');
 const BAR       = '─'.repeat(72);
 
-const BAD_FILENAME_RE = /^(IMG|DSC|DSCN|PXL|MVIMG|screenshot|photo|image|img|pic|picture|untitled|file|temp|tmp|new|copy)[_\-\s]?\d*/i;
+// "new" and "copy" only flag when followed by digits or nothing (not a hyphen+letters like "new-rochelle")
+const BAD_FILENAME_RE = /^(IMG|DSC|DSCN|PXL|MVIMG|screenshot|photo|image|img|pic|picture|untitled|file|temp|tmp)[_\-\s]?\d*|^(new|copy)[_\s]?\d+/i;
 const DECORATIVE_SRC_RE = /\/(favicon|logo|icon|sprite|badge|arrow|chevron|star|dot|bg-|background-)|logo\.(png|svg|webp|jpg|gif)$/i;
 
 const jobsRaw = JSON.parse(readFileSync(join(ROOT, 'src/data/jobs.json'), 'utf8'));
@@ -91,12 +92,12 @@ if (existsSync(DIST)) {
     let m;
     while ((m = imgRe.exec(html)) !== null) {
       const attrs = m[1];
-      const srcMatch = attrs.match(/src=["']([^"']+)["']/i);
-      const altMatch = attrs.match(/alt=["']([^"']*)["']/i);
+      const srcMatch = attrs.match(/src="([^"]+)"|src='([^']+)'/i);
+      const altMatch = attrs.match(/alt="([^"]*)"|alt='([^']*)'/i);
 
       if (!srcMatch) continue;
-      const src = srcMatch[1];
-      const alt = altMatch ? altMatch[1] : null;
+      const src = srcMatch[1] ?? srcMatch[2];
+      const alt = altMatch ? (altMatch[1] ?? altMatch[2]) : null;
 
       // Skip external images
       if (src.startsWith('http') || src.startsWith('data:')) continue;
