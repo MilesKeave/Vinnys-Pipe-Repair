@@ -6,6 +6,13 @@ export const prerender = false;
 const TO_EMAIL   = ['vinnysplumbing@gmail.com', 'miles.j.keaveny@gmail.com'];
 const FROM_EMAIL = "Vinny's Pipe Repair <noreply@vinnyspiperepairdraincleaning.com>";
 
+export const GET: APIRoute = async () => {
+  return new Response(JSON.stringify({ status: 'ok', key: !!import.meta.env.RESEND_API_KEY }), {
+    status: 200,
+    headers: { 'Content-Type': 'application/json' },
+  });
+};
+
 export const POST: APIRoute = async ({ request }) => {
   const proto = request.headers.get('x-forwarded-proto') || 'http';
   const host  = request.headers.get('x-forwarded-host') || request.headers.get('host') || 'vinnyspiperepairdraincleaning.com';
