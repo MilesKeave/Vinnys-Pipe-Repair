@@ -15,7 +15,7 @@
 | 🟡 Medium | 0 |
 | Total issues | 0 |
 | Published job stories | 48 |
-| Unpublished (queue) | 3 |
+| Unpublished (queue) | 0 |
 
 ### pSEO Risk: CLEAN
 
@@ -27,20 +27,20 @@ No critical or high content issues. Job stories pass depth and quality checks.
 
 | Area | Borough | drain-cleaning | pipe-repair | emergency-plumber | water-heater | Total jobs |
 | --- | --- | --- | --- | --- | --- | --- |
-| Mott Haven | The Bronx | ✅ 2 | ✅ 1 | ✅ 1 | ⚠️ | 8 |
-| Fordham | The Bronx | ⚠️ | ✅ 2 | ✅ 1 | ✅ 1 | 7 |
-| Tremont | The Bronx | ✅ 2 | ✅ 1 | ✅ 2 | ⚠️ | 5 |
-| Riverdale | The Bronx | ⚠️ | ⚠️ | ⚠️ | ✅ 2 | 4 |
+| Mott Haven | The Bronx | ✅ 1 | ✅ 1 | ✅ 1 | ⚠️ | 5 |
+| Fordham | The Bronx | ⚠️ | ✅ 2 | ✅ 1 | ✅ 1 | 5 |
+| Tremont | The Bronx | ✅ 1 | ✅ 1 | ✅ 2 | ⚠️ | 4 |
+| Riverdale | The Bronx | ✅ 1 | ⚠️ | ⚠️ | ✅ 2 | 5 |
 | Pelham Bay | The Bronx | ⚠️ | ✅ 1 | ✅ 1 | ✅ 1 | 4 |
-| Parkchester | The Bronx | ⚠️ | ⚠️ | ⚠️ | ⚠️ | 3 |
+| Parkchester | The Bronx | ⚠️ | ⚠️ | ⚠️ | ⚠️ | 4 |
 | Highbridge | The Bronx | ⚠️ | ⚠️ | ✅ 1 | ⚠️ | 1 |
 | Morrisania | The Bronx | ⚠️ | ✅ 2 | ⚠️ | ⚠️ | 3 |
 | Concourse | The Bronx | ✅ 1 | ⚠️ | ⚠️ | ⚠️ | 1 |
 | Hunts Point | The Bronx | ✅ 1 | ⚠️ | ✅ 1 | ⚠️ | 3 |
 | Soundview | The Bronx | ⚠️ | ✅ 1 | ⚠️ | ⚠️ | 2 |
-| Kingsbridge | The Bronx | ⚠️ | ✅ 1 | ⚠️ | ⚠️ | 2 |
-| Throggs Neck | The Bronx | ⚠️ | ⚠️ | ✅ 1 | ✅ 1 | 1 |
-| Co-op City | The Bronx | ⚠️ | ⚠️ | ⚠️ | ⚠️ | 1 |
+| Kingsbridge | The Bronx | ⚠️ | ✅ 1 | ⚠️ | ⚠️ | 3 |
+| Throggs Neck | The Bronx | ⚠️ | ⚠️ | ✅ 1 | ✅ 1 | 2 |
+| Co-op City | The Bronx | ⚠️ | ⚠️ | ⚠️ | ⚠️ | 2 |
 | Wakefield | The Bronx | ✅ 1 | ⚠️ | ⚠️ | ⚠️ | 1 |
 | Melrose | The Bronx | ⚠️ | ⚠️ | ⚠️ | ⚠️ | 0 |
 | Port Morris | The Bronx | ⚠️ | ⚠️ | ⚠️ | ⚠️ | 0 |
@@ -64,7 +64,7 @@ No critical or high content issues. Job stories pass depth and quality checks.
 | Baychester | The Bronx | ⚠️ | ⚠️ | ⚠️ | ⚠️ | 0 |
 | Woodlawn | The Bronx | ⚠️ | ⚠️ | ⚠️ | ⚠️ | 0 |
 | Claremont | The Bronx | ⚠️ | ⚠️ | ⚠️ | ⚠️ | 0 |
-| Mount Vernon | Westchester County | ⚠️ | ⚠️ | ⚠️ | ⚠️ | 1 |
+| Mount Vernon | Westchester County | ✅ 1 | ⚠️ | ⚠️ | ⚠️ | 2 |
 | Yonkers | Westchester County | ✅ 1 | ⚠️ | ⚠️ | ⚠️ | 1 |
 | New Rochelle | Westchester County | ⚠️ | ⚠️ | ⚠️ | ⚠️ | 0 |
 | White Plains | Westchester County | ⚠️ | ⚠️ | ⚠️ | ⚠️ | 0 |
@@ -88,4 +88,4 @@ No critical or high content issues. Job stories pass depth and quality checks.
 | Chappaqua | Westchester County | ⚠️ | ⚠️ | ⚠️ | ⚠️ | 0 |
 
 ---
-*Generated: 2026-12-10T16:23:39.748Z · Run `node scripts/pseo-audit.js` to refresh*
+*Generated: 2026-12-10T19:10:27.397Z · Run `node scripts/pseo-audit.js` to refresh*
