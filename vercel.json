@@ -2,8 +2,8 @@
   "redirects": [
     {
       "source": "/:path*",
-      "has": [{ "type": "host", "value": "DOMAIN.com" }],
-      "destination": "https://www.DOMAIN.com/:path*",
+      "has": [{ "type": "host", "value": "vinnyspiperepairdraincleaning.com" }],
+      "destination": "https://www.vinnyspiperepairdraincleaning.com/:path*",
       "permanent": true
     }
   ]
