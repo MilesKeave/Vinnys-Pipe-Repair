@@ -25663,3 +25663,41 @@
 {"message":".vercel/output/static/services/leak-detection/index.html","label":"watch","level":"info"}
 {"message":".vercel/output/static/services/commercial-plumbing/index.html","label":"watch","level":"info"}
 {"message":".vercel/output/static/services/bathroom-plumbing/index.html","label":"watch","level":"info"}
+{"message":"The route \"/about-us\" is defined in both \"/about-us\" and \"/about-us/\". A static route cannot be defined more than once.","label":"router","level":"warn"}
+{"message":"A collision will result in a hard error in following versions of Astro.","label":"router","level":"warn"}
+{"message":"The route \"/common-plumbing-problems-new-york-homes\" is defined in both \"/common-plumbing-problems-new-york-homes\" and \"/common-plumbing-problems-new-york-homes/\". A static route cannot be defined more than once.","label":"router","level":"warn"}
+{"message":"A collision will result in a hard error in following versions of Astro.","label":"router","level":"warn"}
+{"message":"The route \"/contact-us\" is defined in both \"/contact-us\" and \"/contact-us/\". A static route cannot be defined more than once.","label":"router","level":"warn"}
+{"message":"A collision will result in a hard error in following versions of Astro.","label":"router","level":"warn"}
+{"message":"The route \"/home-slider\" is defined in both \"/home-slider\" and \"/home-slider/\". A static route cannot be defined more than once.","label":"router","level":"warn"}
+{"message":"A collision will result in a hard error in following versions of Astro.","label":"router","level":"warn"}
+{"message":"The route \"/home-video\" is defined in both \"/home-video\" and \"/home-video/\". A static route cannot be defined more than once.","label":"router","level":"warn"}
+{"message":"A collision will result in a hard error in following versions of Astro.","label":"router","level":"warn"}
+{"message":"The route \"/how-to-choose-plumber-bronx-westchester-queens\" is defined in both \"/how-to-choose-plumber-bronx-westchester-queens\" and \"/how-to-choose-plumber-bronx-westchester-queens/\". A static route cannot be defined more than once.","label":"router","level":"warn"}
+{"message":"A collision will result in a hard error in following versions of Astro.","label":"router","level":"warn"}
+{"message":"The route \"/image-gallery\" is defined in both \"/image-gallery\" and \"/image-gallery/\". A static route cannot be defined more than once.","label":"router","level":"warn"}
+{"message":"A collision will result in a hard error in following versions of Astro.","label":"router","level":"warn"}
+{"message":"The route \"/our-team\" is defined in both \"/our-team\" and \"/our-team/\". A static route cannot be defined more than once.","label":"router","level":"warn"}
+{"message":"A collision will result in a hard error in following versions of Astro.","label":"router","level":"warn"}
+{"message":"The route \"/plumbing-maintenance-tips-homeowners\" is defined in both \"/plumbing-maintenance-tips-homeowners\" and \"/plumbing-maintenance-tips-homeowners/\". A static route cannot be defined more than once.","label":"router","level":"warn"}
+{"message":"A collision will result in a hard error in following versions of Astro.","label":"router","level":"warn"}
+{"message":"The route \"/pricing-plan\" is defined in both \"/pricing-plan\" and \"/pricing-plan/\". A static route cannot be defined more than once.","label":"router","level":"warn"}
+{"message":"A collision will result in a hard error in following versions of Astro.","label":"router","level":"warn"}
+{"message":"The route \"/services/plumbing-services\" is defined in both \"/services/plumbing-services\" and \"/services/plumbing-services/\". A static route cannot be defined more than once.","label":"router","level":"warn"}
+{"message":"A collision will result in a hard error in following versions of Astro.","label":"router","level":"warn"}
+{"message":"The route \"/video-gallery\" is defined in both \"/video-gallery\" and \"/video-gallery/\". A static route cannot be defined more than once.","label":"router","level":"warn"}
+{"message":"A collision will result in a hard error in following versions of Astro.","label":"router","level":"warn"}
+{"message":"The route \"/x\" is defined in both \"/x\" and \"/x/\". A static route cannot be defined more than once.","label":"router","level":"warn"}
+{"message":"A collision will result in a hard error in following versions of Astro.","label":"router","level":"warn"}
+{"message":"The route \"/x-2\" is defined in both \"/x-2\" and \"/x-2/\". A static route cannot be defined more than once.","label":"router","level":"warn"}
+{"message":"A collision will result in a hard error in following versions of Astro.","label":"router","level":"warn"}
+{"message":"The route \"/x-3\" is defined in both \"/x-3\" and \"/x-3/\". A static route cannot be defined more than once.","label":"router","level":"warn"}
+{"message":"A collision will result in a hard error in following versions of Astro.","label":"router","level":"warn"}
+{"message":"The route \"/x-4\" is defined in both \"/x-4\" and \"/x-4/\". A static route cannot be defined more than once.","label":"router","level":"warn"}
+{"message":"A collision will result in a hard error in following versions of Astro.","label":"router","level":"warn"}
+{"message":"The route \"/x-5\" is defined in both \"/x-5\" and \"/x-5/\". A static route cannot be defined more than once.","label":"router","level":"warn"}
+{"message":"A collision will result in a hard error in following versions of Astro.","label":"router","level":"warn"}
+{"message":"[200] / 65ms","label":null,"level":"info"}
+{"message":"[200] /contact/ 17ms","label":null,"level":"info"}
+{"message":"[404] /favicon-32.png/ 2ms","label":null,"level":"info"}
+{"message":"[404] /favicon-16.png/ 0ms","label":null,"level":"info"}
