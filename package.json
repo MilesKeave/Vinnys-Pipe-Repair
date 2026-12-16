@@ -18,7 +18,9 @@
     "images": "node scripts/image-audit.js",
     "links": "node scripts/internal-links-audit.js",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "photo-dupes": "node scripts/photo-dupe-visual.mjs",
+    "photo-dupes:strict": "node scripts/photo-dupe-visual.mjs --threshold 2"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.4",

@@ -79,7 +79,8 @@ const facts = [
       <div class="section-card" style="padding: 32px 28px;">
         <h2 style="font-size: 19px; font-weight: 800; margin: 0 0 20px; letter-spacing: -0.02em;">Or send us the details</h2>
         <form method="POST" action="/api/contact/" style="display: grid; gap: 14px;">
-          <input type="hidden" name="fax" value="" aria-hidden="true" style="display:none" />
+          <input type="hidden" name="fax"     value="" aria-hidden="true" style="display:none" />
+          <input type="hidden" name="website" value="" aria-hidden="true" style="display:none" />
           <div>
             <label class="wp-label" for="contact-name">Your name</label>
             <input type="text" id="contact-name" name="name" required placeholder="Full name" class="wp-input" />

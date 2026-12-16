@@ -21,14 +21,22 @@ export const POST: APIRoute = async ({ request }) => {
   const data = await request.formData();
 
   // Honeypot spam guard
-  const honeypot = (data.get('fax') as string | null) ?? '';
-  if (honeypot) return Response.redirect(successUrl, 303);
+  const honeypot  = (data.get('fax')     as string | null) ?? '';
+  const honeypot2 = (data.get('website') as string | null) ?? '';
+  if (honeypot || honeypot2) return Response.redirect(successUrl, 303);
 
   const name    = (data.get('name')    as string | null)?.trim() ?? '';
   const phone   = (data.get('phone')   as string | null)?.trim() ?? '';
   const email   = (data.get('email')   as string | null)?.trim() ?? '';
   const address = (data.get('address') as string | null)?.trim() ?? '';
   const message = (data.get('message') as string | null)?.trim() ?? '';
+
+  // Reject URLs in address field — real customers don't paste links
+  if (/https?:\/\//i.test(address)) return Response.redirect(successUrl, 303);
+
+  // Reject non-Latin submissions (Cyrillic, etc.) — not a real Bronx lead
+  const hasNonLatin = /[^\u0000-\u024F\u1E00-\u1EFF]/u.test(name + message + address);
+  if (hasNonLatin) return Response.redirect(successUrl, 303);
 
   if (!name || !message) {
     return new Response(JSON.stringify({ error: 'Missing required fields.' }), { status: 400 });
