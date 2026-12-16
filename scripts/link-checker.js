@@ -13,7 +13,7 @@
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 
-const DIST = new URL('../dist', import.meta.url).pathname;
+const DIST = new URL('../dist/client', import.meta.url).pathname;
 const CI   = process.argv.includes('--ci');
 
 const EXTERNAL_PREFIXES = [

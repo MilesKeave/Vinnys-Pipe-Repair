@@ -156,7 +156,25 @@ Evaluates whether sentence 1 of each answerBox directly answers its headline que
 
 ---
 
-### Step 9 — NAP audit (name, address, phone, email, license consistency)
+### Step 9 — Dead link scan (404 detection)
+
+```bash
+node scripts/link-checker.js --ci 2>&1
+```
+
+Crawls every built HTML page, extracts all internal `<a href>` links, and verifies each destination exists in `dist/client/`. Catches links that would return 404 in production.
+
+Checks:
+- Every internal href on every page verified against `dist/client/`
+- Skipped automatically: external URLs, `mailto:`, `tel:`, `#` anchors, asset extensions
+- `/404/` page excluded as a source
+
+**Pass condition:** "RESULT: PASS — No broken internal links found."
+**Fail condition:** "RESULT: FAIL — N broken link(s) found:" — record all broken source → destination pairs, continue.
+
+---
+
+### Step 10 — NAP audit (name, address, phone, email, license consistency)
 
 ```bash
 node scripts/nap-audit.js --ci 2>&1
@@ -180,21 +198,22 @@ Checks:
 
 ## Final verdict
 
-After all nine steps, produce a structured report:
+After all ten steps, produce a structured report:
 
 ```
 PRE-DEPLOY AUDIT — Vinny's Pipe Repair & Drain Cleaning
 ══════════════════════════════════════════════════════
 
-Step 1 — Build              [ PASS / FAIL ]
-Step 2 — SEO pre-flight     [ PASS / WARN / FAIL ]
-Step 3 — Schema             [ PASS / WARN / FAIL ]
-Step 4 — CTA coverage       [ PASS / WARN / FAIL ]
-Step 5 — pSEO / content     [ PASS / WARN / FAIL ]
-Step 6 — Internal links     [ PASS / WARN / FAIL ]
-Step 7 — Image audit        [ PASS / WARN / FAIL ]
-Step 8 — answerBox quality  [ PASS / WARN / FAIL ]
-Step 9 — NAP audit          [ PASS / WARN / FAIL ]
+Step 1  — Build              [ PASS / FAIL ]
+Step 2  — SEO pre-flight     [ PASS / WARN / FAIL ]
+Step 3  — Schema             [ PASS / WARN / FAIL ]
+Step 4  — CTA coverage       [ PASS / WARN / FAIL ]
+Step 5  — pSEO / content     [ PASS / WARN / FAIL ]
+Step 6  — Internal links     [ PASS / WARN / FAIL ]
+Step 7  — Image audit        [ PASS / WARN / FAIL ]
+Step 8  — answerBox quality  [ PASS / WARN / FAIL ]
+Step 9  — Dead links (404)   [ PASS / FAIL ]
+Step 10 — NAP audit          [ PASS / WARN / FAIL ]
 
 ══════════════════════════════════════════════════════
 VERDICT: DEPLOY / BLOCK
