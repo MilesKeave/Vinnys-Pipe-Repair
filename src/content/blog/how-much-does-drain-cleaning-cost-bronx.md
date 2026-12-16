@@ -19,7 +19,7 @@ These are real-world ranges for 2025–2026 in the Bronx and Westchester. Any dr
 
 **Access.** A drain with a cleanout plug right next to it costs less labor to access than a drain that requires going through a fixture or clearing wall access. Bronx buildings vary widely — some have accessible basement cleanouts, some don't.
 
-**Power-jet vs. snake.** A standard electric snake clears most organic blockages. Power-jetting (hydro-jetting) uses high-pressure water to clear the full pipe diameter and flush debris — it's more thorough and costs more, but for grease buildup or slow drains that keep recurring, it's the right tool. Power-jet service typically adds $100–$200 to the base cost.
+**Power-jet vs. snake.** A standard electric snake clears most organic blockages. [Power-jetting (hydro-jetting)](/blog/hydro-jetting-vs-drain-snake-bronx/) uses high-pressure water to clear the full pipe diameter and flush debris — it's more thorough and costs more, but for grease buildup or slow drains that keep recurring, it's the right tool. Power-jet service typically adds $100–$200 to the base cost.
 
 **Camera inspection.** If the blockage is recurring or the cause isn't clear, a camera inspection shows what's happening inside the pipe. This adds $150–$250 to the visit but tells you whether the pipe needs cleaning, lining, or replacement — which saves money by not doing repeat cleaning jobs on a structurally failing pipe.
 
@@ -46,10 +46,10 @@ A written or verbal estimate before work begins. Any legitimate drain cleaning s
 
 If a company shows up, starts working, and then quotes you a price after they've partially cleared the drain — that's a known scam pattern. You should not be charged more than the agreed price unless the scope of work changed in a way that was explained to you before continuing.
 
-**Vinny's gives you a clear price before work starts.** Call (646) 938-4496 or use the contact form for same-day service across the Bronx and Westchester County.
+**Vinny's gives you a clear price before work starts.** See our [drain cleaning service page](/services/drain-cleaning/) for what we cover, or call (646) 938-4496 for same-day service across the Bronx and Westchester County.
 
 ## When Drain Cleaning Is Not Enough
 
 Camera inspection or repeat drain cleaning visits sometimes reveal that the pipe itself needs to be replaced — not just cleared. This is common in Bronx pre-war buildings with original cast iron drain systems that have corroded or cracked. Drain cleaning can keep a deteriorated pipe flowing temporarily, but it doesn't fix the structural problem.
 
-If your drain is cleaned professionally and backs up again within a few weeks, ask about camera inspection before paying for another cleaning. Knowing what's in the pipe saves money in the long run.
+If your drain is cleaned professionally and [backs up again within a few weeks](/blog/why-does-my-drain-keep-backing-up/), ask about camera inspection before paying for another cleaning. Knowing what's in the pipe saves money in the long run.

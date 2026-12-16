@@ -6,7 +6,7 @@ const team = [
   {
     name: "Vinny",
     role: "OWNER & FOUNDER",
-    bio: "Plumber with over 10 years working on Bronx and Westchester buildings. Vinny runs every job himself — drain cleaning, sewer repair, pipe work, boilers, water heaters. If Vinny's truck is at your building, Vinny is doing the work."
+    bio: "Plumber since 2009, working exclusively on Bronx and Westchester buildings. Vinny runs every job himself — drain cleaning, sewer repair, pipe work, boilers, water heaters. If Vinny's truck is at your building, Vinny is doing the work."
   }
 ];
 
@@ -30,13 +30,24 @@ const personSchema = {
   "@context": "https://schema.org",
   "@type": "Person",
   "@id": `${business.url}/about/#owner`,
-  "name": team[0].name,
-  "jobTitle": "Owner",
+  "name": business.founder,
+  "jobTitle": "Owner & Licensed Plumber",
   "url": `${business.url}/about/`,
   "worksFor": {
     "@type": business.schemaType,
     "@id": `${business.url}/#business`
-  }
+  },
+  "sameAs": business.sameAs ?? [],
+  "knowsAbout": [
+    "Boiler repair and replacement",
+    "Sewer lateral repair and excavation",
+    "Galvanized pipe replacement",
+    "Hydro-jetting and drain cleaning",
+    "Steam heating systems",
+    "Water heater installation",
+    "Gas line work",
+    "NYC Local Law 152 gas piping inspections"
+  ]
 };
 ---
 <Base
@@ -74,7 +85,7 @@ const personSchema = {
         />
       </div>
       <div class="about-hero-body">
-        <p style="font-size: 16px; color: var(--color-text-body); line-height: 1.7; margin: 0 0 16px;">{business.name} has been serving the <a href="/service-areas/" style="color: var(--color-link); font-weight: 600;">Bronx</a> and <a href="/service-areas/" style="color: var(--color-link); font-weight: 600;">Westchester County</a> for over 10 years. Vinny started the business because he saw how hard it was for building owners and tenants in the Bronx to get a licensed plumber who would show up, do the work right, and not disappear.</p>
+        <p style="font-size: 16px; color: var(--color-text-body); line-height: 1.7; margin: 0 0 16px;">{business.name} has been serving the <a href="/service-areas/" style="color: var(--color-link); font-weight: 600;">Bronx</a> and <a href="/service-areas/" style="color: var(--color-link); font-weight: 600;">Westchester County</a> since 2009. Vinny started the business because he saw how hard it was for building owners and tenants in the Bronx to get a licensed plumber who would show up, do the work right, and not disappear.</p>
         <p style="font-size: 16px; color: var(--color-text-body); line-height: 1.7; margin: 0 0 16px;">We handle <a href="/services/drain-cleaning/" style="color: var(--color-link); font-weight: 600;">drain cleaning</a>, <a href="/services/pipe-repair/" style="color: var(--color-link); font-weight: 600;">pipe repair</a>, <a href="/services/sewer-repair/" style="color: var(--color-link); font-weight: 600;">sewer work</a>, <a href="/services/water-heater/" style="color: var(--color-link); font-weight: 600;">water heaters</a>, <a href="/services/boiler-service/" style="color: var(--color-link); font-weight: 600;">boilers</a>, and <a href="/emergency/" style="color: var(--color-link); font-weight: 600;">24/7 emergencies</a> for homes, two-families, multi-family buildings, and commercial properties across the Bronx and Westchester.</p>
         <p style="font-size: 16px; color: var(--color-text-body); line-height: 1.7; margin: 0;">Fully insured. We answer the phone — and for <a href="/emergency/" style="color: var(--color-link); font-weight: 600;">emergencies after hours</a>, we still answer.</p>
       </div>
@@ -85,7 +96,7 @@ const personSchema = {
   <div class="section-card" style="margin-bottom: 12px; padding: 0; overflow: hidden;">
     <div class="about-stats-grid">
       <div class="about-stat-cell about-stat-border-r">
-        <div style="font-family: 'Barlow Condensed', sans-serif; font-size: clamp(28px, 4vw, 42px); font-weight: 800; color: var(--color-highlight); letter-spacing: -0.02em; line-height: 1;">10+</div>
+        <div style="font-family: 'Barlow Condensed', sans-serif; font-size: clamp(28px, 4vw, 42px); font-weight: 800; color: var(--color-highlight); letter-spacing: -0.02em; line-height: 1;">17+</div>
         <div style="font-size: 12px; color: var(--color-text-body); line-height: 1.4;">Years in the Bronx & Westchester</div>
       </div>
       <div class="about-stat-cell about-stat-border-r">
@@ -136,7 +147,7 @@ const personSchema = {
       <a href={business.gbpShareUrl} target="_blank" rel="noopener noreferrer" style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--color-accent); text-decoration: none; letter-spacing: 0.06em; white-space: nowrap;">See all reviews on Google &rarr;</a>
     </div>
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px;">
-      {business.testimonials.slice(0, 5).map((t: any) => (
+      {business.testimonials.filter((t: any) => t.text).slice(0, 5).map((t: any) => (
         <div style="background: rgba(255,255,255,0.05); border-radius: 10px; padding: 20px 18px; display: flex; flex-direction: column; gap: 12px;">
           <div style="color: var(--color-highlight); font-size: 14px; letter-spacing: 0.05em;">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
           <p style="font-size: 14px; color: var(--color-dark); line-height: 1.65; margin: 0; font-style: italic;">&ldquo;{t.text}&rdquo;</p>

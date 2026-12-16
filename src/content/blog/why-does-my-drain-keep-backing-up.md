@@ -40,17 +40,17 @@ There are four common causes in Bronx and Westchester buildings:
 
 ## What Actually Fixes a Recurring Drain Backup
 
-**Power-jet cleaning** (also called hydro-jetting) is the most effective treatment for grease and scale buildup. A high-pressure water jet — 1,500 to 4,000 PSI depending on pipe size — blasts the inside of the pipe clean. Unlike a snake, which pokes a hole through a blockage, the power-jet clears the full diameter and flushes debris downstream.
+**[Power-jet cleaning](/blog/hydro-jetting-vs-drain-snake-bronx/)** (also called hydro-jetting) is the most effective treatment for grease and scale buildup. A high-pressure water jet — 1,500 to 4,000 PSI depending on pipe size — blasts the inside of the pipe clean. Unlike a snake, which pokes a hole through a blockage, the power-jet clears the full diameter and flushes debris downstream.
 
 For root intrusion, a rotary rooter removes the roots and the jet cleans up after. The roots will grow back over time — typically 1 to 3 years — so the fix is not permanent unless the pipe section is replaced.
 
-For a cracked, sagged, or structurally failed pipe, cleaning buys time but the pipe needs to be replaced. This is what a camera inspection shows — whether the pipe is clogged or whether it's failing.
+For a cracked, sagged, or structurally failed pipe, cleaning buys time but the [pipe needs to be replaced](/blog/sewer-line-repair-replacement-bronx/). This is what a camera inspection shows — whether the pipe is clogged or whether it's failing.
 
 ## When to Call vs. When to Try It Yourself
 
 You can try a plunger or a hand-held drain snake for a single slow drain that has never backed up before. If you haven't used that fixture in a while and the trap may have dried out, run water first to refill it.
 
-Call a plumber when:
+Call a [licensed plumber](/blog/how-to-choose-the-right-plumber-bronx/) when:
 - More than one fixture is slow at the same time
 - You smell sewer gas (this means a dry trap or a cracked line)
 - Sewage or dark water is coming up from a floor drain
@@ -66,3 +66,5 @@ A professional drain cleaning visit starts with identifying which fixtures are a
 If the blockage is recurring and camera inspection is warranted, the camera is inserted into the cleanout or through a fixture to find the cause — scale, root, crack, or sag. This takes 20–30 minutes and tells you definitively what you're dealing with.
 
 For most residential drain calls in the Bronx, the job is 1–2 hours from arrival to done.
+
+For current pricing on drain cleaning service calls, see [how much drain cleaning costs in the Bronx](/blog/how-much-does-drain-cleaning-cost-bronx/). For full service details, see our [drain cleaning service page](/services/drain-cleaning/).

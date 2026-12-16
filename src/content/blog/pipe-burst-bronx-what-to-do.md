@@ -25,7 +25,7 @@ Do not wait to call the plumber before shutting off the water. Shut it off first
 
 ## Step 2: Call an Emergency Plumber
 
-A burst pipe is an emergency. Call a licensed plumber who covers the Bronx at 2am — not a general handyman or a company that answers with a call center and books appointments for the morning.
+A burst pipe is an emergency. Call a [licensed plumber who covers the Bronx](/blog/how-to-choose-the-right-plumber-bronx/) at 2am — not a general handyman or a company that answers with a call center and books appointments for the morning.
 
 **What to tell the plumber:**
 - Your address (borough, street, apartment or unit if applicable)
@@ -55,7 +55,7 @@ Once the water is off, the pressure is off — but water already in the pipes wi
 
 **Corrosion.** Galvanized steel supply lines in pre-war Bronx buildings have a lifespan. As the inside corrodes, the wall of the pipe thins. It can fail without warning under normal water pressure — sometimes at a fitting, sometimes mid-pipe.
 
-**High water pressure.** NYC water main pressure is high. When pressure reducing valves (PRVs) fail in a building, the full line pressure hits every fixture. Older fittings and connections can fail.
+**High water pressure.** NYC water main pressure is high. When [pressure reducing valves (PRVs) fail](/blog/low-water-pressure-bronx/) in a building, the full line pressure hits every fixture. Older fittings and connections can fail.
 
 **Physical damage.** A nail through a wall that happens to hit a pipe. A dishwasher connection that worked loose. These don't announce themselves.
 
@@ -67,4 +67,4 @@ For a supply line burst, the failed section is cut out and new copper or cross-l
 
 For a drain line failure, the repair depends on the type and location — a pinhole in a cast iron stack above the floor is different from a collapsed line under the slab.
 
-Emergency calls get priority. Vinny's covers the Bronx and Westchester 24 hours a day — call (646) 938-4496.
+Emergency calls get priority. See our [24/7 emergency plumber service](/services/emergency-plumber/) for the Bronx and Westchester, or call (646) 938-4496 now.

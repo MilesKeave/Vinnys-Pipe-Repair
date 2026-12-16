@@ -42,7 +42,7 @@ For apartments, also know where the building's main shutoff is — usually in th
 
 ## Water Heater Checks
 
-Look at the base of your water heater once a month. Any water pooling around the base means the tank is leaking — a water heater tank that's actively leaking needs to be replaced, not repaired.
+Look at the base of your water heater once a month. Any water pooling around the base means the tank is leaking — a [water heater tank that's actively leaking needs to be replaced, not repaired](/blog/water-heater-not-working-bronx/).
 
 Listen for rumbling or popping sounds during heating. This is sediment buildup at the bottom of the tank and means the unit is working harder than it should. In Bronx buildings, water heaters 10+ years old with this symptom are approaching end of life.
 
@@ -50,7 +50,7 @@ Check the temperature setting — it should be set to 120°F for most households
 
 ## Seasonal Checks for Westchester Homes
 
-**Before winter:** Identify any pipes in exterior walls, unheated garages, or crawl spaces. These are freeze risks. Insulate them or leave a trickle of water running during the first severe cold snap.
+**Before winter:** Identify any pipes in exterior walls, unheated garages, or crawl spaces. These are freeze risks. Insulate them or leave a trickle of water running during the first severe cold snap. See: [Pipe Burst at Night — What to Do](/blog/pipe-burst-bronx-what-to-do/)
 
 **After winter:** Check outdoor hose bibs (the spigots on the outside of the house). Frozen and thawed outdoor pipes sometimes develop small cracks that don't show up until spring when you run the hose for the first time.
 
@@ -62,6 +62,6 @@ Call a plumber — don't wait — when you notice:
 - Water stains appearing on ceilings or walls without an obvious source
 - Sewer smell in the bathroom or kitchen (indicates a dry trap or a cracked drain line)
 - Water meter moving when all fixtures are off (indicates a hidden leak somewhere in the system)
-- Multiple slow drains at the same time (indicates a main line issue, not individual fixture clogs)
+- [Multiple slow drains at the same time](/blog/why-does-my-drain-keep-backing-up/) (indicates a main line issue, not individual fixture clogs)
 
-These don't get better on their own. The sooner they're addressed, the cheaper the fix.
+These don't get better on their own. The sooner they're addressed, the cheaper the fix. For Bronx and Westchester homeowners, see our [pipe repair](/services/pipe-repair/) and [leak detection](/services/leak-detection/) services for what a diagnosis visit covers.

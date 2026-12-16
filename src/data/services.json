@@ -45,7 +45,11 @@
       { "q": "Do you service main sewer lines in Bronx apartment buildings?", "a": "Yes. Main line blockages in Bronx co-ops and multi-family buildings are a regular part of what we do. Clearing a shared main line requires knowing the building's drain layout — we've worked in Bronx pre-war tenements and modern buildings." },
       { "q": "What's the difference between a snake and hydro-jetting?", "a": "A snake breaks up or retrieves solid clogs (hair, objects). Hydro-jetting uses pressurized water to blast grease and buildup off the pipe walls — it's the better choice for recurring kitchen drain clogs or main line maintenance." }
     ],
-    "relatedPost": null
+    "relatedPost": {
+      "url": "/blog/why-does-my-drain-keep-backing-up/",
+      "title": "Why Does My Drain Keep Backing Up?",
+      "blurb": "A recurring backup almost always means a partial main line blockage — not a fixture-level problem. Here's how to tell the difference before you call."
+    }
   },
   {
     "name": "Pipe Repair",
@@ -91,7 +95,11 @@
       { "q": "I have a pinhole leak in a copper pipe. Can you just patch it?", "a": "A patch repair is an option, but we look at what's driving the pinholes — often aggressive water chemistry or age-related thinning. If it's a pattern rather than an isolated incident, spot repairs become a money pit. We'll tell you honestly what makes more sense." },
       { "q": "Can you repair pipes in my Bronx co-op without board approval?", "a": "Emergency repairs that stop active water damage don't wait for board approval. Planned work that affects common areas or requires shutting building risers usually needs alteration agreement. We've done work in Bronx co-ops and can help you understand what documentation the board will need." }
     ],
-    "relatedPost": null
+    "relatedPost": {
+      "url": "/blog/galvanized-pipe-replacement-cost-bronx/",
+      "title": "How Much Does Galvanized Pipe Replacement Cost in the Bronx?",
+      "blurb": "Full galvanized replacement in a Bronx home typically runs $5,000–$15,000. There's no way to clean decades of internal corrosion — replacement is the only permanent fix."
+    }
   },
   {
     "name": "Emergency Plumber",
@@ -137,7 +145,11 @@
       { "q": "I smell gas — what do I do?", "a": "Get everyone out, don't use switches or appliances, don't call from inside the building. Call Con Edison (1-800-75-CONED) first — they handle gas emergencies and will dispatch. Once the utility has cleared it safe, call us for the plumbing-side repair if needed." },
       { "q": "My pipes froze. What should I do before you get there?", "a": "If you haven't lost water pressure yet, leave a trickle running to prevent complete freezing. Don't try to thaw with an open flame. If a pipe has already burst and water is coming out, find your main shutoff. We'll thaw and inspect the full run to find any cracks." }
     ],
-    "relatedPost": null
+    "relatedPost": {
+      "url": "/blog/pipe-burst-bronx-what-to-do/",
+      "title": "Pipe Burst at Night in the Bronx: What to Do Before the Plumber Arrives",
+      "blurb": "The first 10 minutes of a burst pipe matter most. Shut the water off, then do these things while you wait — in that order."
+    }
   },
   {
     "name": "Water Heater",
@@ -183,7 +195,11 @@
       { "q": "What temperature should my water heater be set to?", "a": "120°F is the standard recommended setting — above the peak growth range for Legionella and within safe scalding limits for most households. For high-risk settings (nursing homes, care facilities), 140°F with a thermostatic mixing valve is recommended. We set to 120°F on installation unless you have a specific reason to adjust." },
       { "q": "Is tankless better than a tank water heater for a Bronx apartment?", "a": "Tankless is better for homes with consistent on-demand demand and adequate gas line capacity. For a Bronx two-family or co-op unit, tank water heaters are often the right fit — simpler, lower upfront cost, easier to service. We recommend based on your actual setup." }
     ],
-    "relatedPost": null
+    "relatedPost": {
+      "url": "/blog/water-heater-not-working-bronx/",
+      "title": "Water Heater Not Working in the Bronx — How to Diagnose the Problem",
+      "blurb": "No hot water usually means one of four things: a tripped reset, a failed element, a failed thermocouple, or a unit past its service life. Here's how to tell the difference."
+    }
   },
   {
     "name": "Sewer Repair",
@@ -229,7 +245,11 @@
       { "q": "How much does sewer lateral replacement cost in the Bronx?", "a": "Full lateral replacement ranges from several thousand to over ten thousand dollars depending on depth, length, material, and whether trenchless options are viable. We provide a written estimate after camera inspection. We don't quote sewer replacement without first seeing the line." },
       { "q": "Do I need a permit for sewer repair in NYC?", "a": "Yes. Any work on the building sewer lateral connecting to the NYC DEP sewer requires a permit from NYC DOB. The work must be done by a licensed plumber. We handle permit coordination." }
     ],
-    "relatedPost": null
+    "relatedPost": {
+      "url": "/blog/sewer-line-repair-replacement-bronx/",
+      "title": "How Do I Know If My Bronx Sewer Line Needs to Be Repaired or Replaced?",
+      "blurb": "Slow drains building-wide, sewage odors, or a wet yard. When snaking doesn't hold, the line needs to be inspected. Here's what that process looks like."
+    }
   },
   {
     "name": "Boiler Service",
@@ -275,7 +295,11 @@
       { "q": "Does NYC require boiler registration and inspection?", "a": "Yes. NYC Local Law requires most boilers above certain thresholds to be registered with the NYC DOB, have annual inspections, and file inspection certificates. High-pressure boilers have stricter requirements. We can help you understand what your boiler requires." },
       { "q": "My steam boiler keeps losing water pressure. What's going on?", "a": "In a steam system, pressure loss typically points to a waterlogged wet return, a faulty automatic water feeder, or a steam trap that's stuck open. These are diagnosable and fixable — but left alone, a boiler running low on water damages the heat exchanger." }
     ],
-    "relatedPost": null
+    "relatedPost": {
+      "url": "/blog/boiler-repair-bronx/",
+      "title": "Why Is My Bronx Boiler Not Working?",
+      "blurb": "A Bronx boiler that stops working usually traces to a lockout, a system pressure problem, or a part at end of service life. Here's how to tell them apart before you call."
+    }
   },
   {
     "name": "Leak Detection",
@@ -321,7 +345,11 @@
       { "q": "Will you have to open my walls to find the leak?", "a": "Usually only a small area. We locate the leak as precisely as possible before opening anything. The goal is the smallest access point that gets us to the problem." },
       { "q": "I'm on the second floor of a Bronx two-family and my downstairs neighbor has a wet ceiling. How do we know if it's my plumbing?", "a": "We isolate your supply lines with a pressure test — if pressure holds, your supply lines aren't the source. Then we check drain lines and fixture seals. It's a systematic process." }
     ],
-    "relatedPost": null
+    "relatedPost": {
+      "url": "/blog/low-water-pressure-bronx/",
+      "title": "What Causes Low Water Pressure in a Bronx Home?",
+      "blurb": "Low pressure in a Bronx house or apartment usually traces back to corroded galvanized supply pipes, a failed pressure reducing valve, or a partially closed shutoff. Here's how to tell them apart."
+    }
   },
   {
     "name": "Bathroom Plumbing",
@@ -367,7 +395,11 @@
       { "q": "My tub drain is slow but not fully blocked. Is that a problem I can ignore?", "a": "A slow tub drain is usually hair and soap buildup in the trap or branch line — easy to clear. Left alone it becomes a full clog, and in a Bronx pre-war building with cast iron drain stacks, recurring clogs can indicate a more significant buildup or pipe scaling issue in the stack itself. It's worth clearing now rather than waiting." },
       { "q": "What is a pressure balance valve and why does my shower need one?", "a": "A pressure balance valve (also called an anti-scald valve) keeps water temperature stable when other fixtures in the building flush or run. When someone flushes a toilet in an older building, unbalanced water pressure causes the shower to suddenly run hot or cold. NYC Plumbing Code requires pressure balance valves on all new and replacement shower installations. Most pre-war Bronx buildings were built before this requirement — if your shower scalds you when someone flushes, the valve is the fix." }
     ],
-    "relatedPost": null
+    "relatedPost": {
+      "url": "/blog/shower-pan-liner-bronx/",
+      "title": "Should I Use a Shower Pan Liner or a Prefab Base in a Bronx Bathroom?",
+      "blurb": "In Bronx pre-war bathrooms with masonry walls and old mortar beds, a waterproof pan liner is often the right foundation for a renovation that won't leak."
+    }
   },
   {
     "name": "Hydro-Jetting",
@@ -413,7 +445,11 @@
       { "q": "Does my commercial kitchen in the Bronx require grease trap cleaning?", "a": "Yes. The NYC Department of Environmental Protection requires commercial food service establishments to maintain grease interceptors to prevent grease from entering the city sewer. The required cleaning frequency depends on the interceptor size and usage volume — most commercial kitchens need quarterly service. Failure to maintain a grease interceptor can result in DEP fines and sewer surcharges." },
       { "q": "Is hydro-jetting the same as power-jetting?", "a": "The terms are used interchangeably in the trade. Both describe the same process: a motorized pump forces water through a hose at high pressure, with a nozzle that directs water forward to cut through blockages and backward to propel the hose through the pipe. Some contractors use 'power-jetting' for lower-pressure residential applications and 'hydro-jetting' for higher-pressure commercial and sewer work, but there is no industry-standard distinction." }
     ],
-    "relatedPost": null
+    "relatedPost": {
+      "url": "/blog/hydro-jetting-vs-drain-snake-bronx/",
+      "title": "Should I Use Hydro-Jetting or a Drain Snake for My Bronx Drain?",
+      "blurb": "A snake clears a blockage. Hydro-jetting cleans the pipe. For recurring backups, grease buildup, or root intrusion, jetting is the right tool."
+    }
   },
   {
     "name": "Commercial Plumbing",
@@ -459,7 +495,11 @@
       { "q": "Does commercial plumbing work in NYC require a licensed master plumber?", "a": "Yes. Under New York City Plumbing Code (Title 28 of the NYC Administrative Code), any plumbing work requiring a permit in NYC must be performed by or under the direct supervision of a licensed master plumber. This includes new installations, replacements, and alterations in commercial buildings. Simple maintenance like drain cleaning does not require a permit, but any work that modifies the plumbing system does. We coordinate licensed filing for jobs that require it." },
       { "q": "What is a backflow preventer and does my Bronx commercial building need one?", "a": "A backflow preventer stops contaminated water from flowing backward into the city water supply — required anywhere non-potable water systems (irrigation, boiler fill, cooling towers, fire suppression) connect to the potable water supply. NYC requires annual testing and certification of backflow preventers by a licensed tester. Buildings that miss their annual certification receive violations from the NYC DEP. We provide backflow testing and documentation." }
     ],
-    "relatedPost": null
+    "relatedPost": {
+      "url": "/blog/local-law-152-bronx-gas-inspection/",
+      "title": "What Does Local Law 152 Require for Bronx Building Owners?",
+      "blurb": "NYC Local Law 152 requires periodic gas piping inspections for most multi-unit buildings. Missing your window means DOB penalties of up to $5,000. Here's what the law requires."
+    }
   },
   {
     "name": "Fixture Installation",
@@ -505,6 +545,10 @@
       { "q": "My toilet rough-in is 10 inches, not the standard 12. Can you still find a toilet that fits?", "a": "Yes. 10-inch rough-in toilets are less common but available from most major brands. Some pre-war Bronx bathrooms have non-standard rough-ins. We confirm the measurement before you buy anything." },
       { "q": "How long does faucet installation take?", "a": "Most faucet replacements (kitchen or bathroom) take 1–2 hours including shutting off the supply, removing the old faucet, and testing the new one. If the supply lines under the sink are old and need replacement at the same time, we include that." }
     ],
-    "relatedPost": null
+    "relatedPost": {
+      "url": "/blog/how-to-choose-the-right-plumber-bronx/",
+      "title": "How to Choose the Right Plumber in the Bronx, Westchester, and Queens",
+      "blurb": "The right plumber is licensed by New York State, carries liability insurance, works in your borough regularly, and gives you a price before starting. Here's what to check."
+    }
   }
 ]

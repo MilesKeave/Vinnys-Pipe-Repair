@@ -21,7 +21,7 @@
 
   "hours": "Monday-Saturday, 7am-6pm · 24/7 emergency service",
   "hoursSchema": "Mo-Sa 07:00-18:00",
-  "founded": "2018",
+  "founded": "2009",
   "founder": "Vinny Laca",
 
   "certifications": [
@@ -38,6 +38,7 @@
   "logoPng": "/images/vinny-logo-white.png",
 
   "gbpReviewUrl": "https://g.page/r/CSzAmj1mHjabEAI/review",
+  "gbpReviewCount": 12,
 
   "gbpShareUrl": "https://share.google/ptf63qwIg5xq1x8aY",
 
@@ -131,6 +132,20 @@
       "date": "February 2022",
       "rating": 5,
       "text": "You want to call this man to your house! Vinny fixed all the problems that the previous plumber service made and solved a problem we had been working to fix for a whole week. He'll explain things out logically, and so he's easy to trust. Just follow the logic. He's now on my contact list."
+    },
+    {
+      "name": "GVNY",
+      "date": "February 2022",
+      "rating": 5,
+      "text": null,
+      "_note": "Attribute-only review — Responsiveness, Quality, Professionalism. Services: Plumbing leak detection, pipe repair."
+    },
+    {
+      "name": "Ron H.",
+      "date": "January 2022",
+      "rating": 5,
+      "text": null,
+      "_note": "Attribute-only review — Responsiveness, Punctuality, Quality, Professionalism, Value. Services: Toilet repair."
     }
   ],
 

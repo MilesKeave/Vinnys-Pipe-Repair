@@ -67,6 +67,34 @@ const job = type === 'job' ? (Astro.props as any).job : null;
 const service = type === 'service' ? (Astro.props as any).service : null;
 const serviceJobs: any[] = type === 'service' ? (Astro.props as any).serviceJobs : [];
 
+// Service slug → blog post fallback for job stories with relatedPost: null
+const serviceRelatedPostMap: Record<string, { url: string; title: string; blurb: string }> = {
+  'drain-cleaning':       { url: '/blog/why-does-my-drain-keep-backing-up/', title: 'Why Does My Drain Keep Backing Up?', blurb: 'A recurring backup almost always means a main line issue, not a fixture-level clog — here\'s how to tell them apart.' },
+  'pipe-repair':          { url: '/blog/galvanized-pipe-replacement-cost-bronx/', title: 'How Much Does Galvanized Pipe Replacement Cost in the Bronx?', blurb: 'Full galvanized replacement typically runs $5,000–$15,000 depending on building size and access needed.' },
+  'boiler-service':       { url: '/blog/boiler-repair-bronx/', title: 'Why Is My Bronx Boiler Not Working?', blurb: 'A Bronx boiler that stops working usually traces to a lockout, pressure problem, or end-of-life part.' },
+  'sewer-repair':         { url: '/blog/sewer-line-repair-replacement-bronx/', title: 'How Do I Know If My Bronx Sewer Line Needs to Be Repaired or Replaced?', blurb: 'Slow drains building-wide, sewage odors, or a wet yard — here\'s what the inspection process looks like.' },
+  'water-heater':         { url: '/blog/water-heater-not-working-bronx/', title: 'Water Heater Not Working in the Bronx — How to Diagnose the Problem', blurb: 'No hot water usually means one of four things — here\'s how to tell the difference before you call.' },
+  'bathroom-plumbing':    { url: '/blog/shower-pan-liner-bronx/', title: 'Should I Use a Shower Pan Liner or a Prefab Base in a Bronx Bathroom?', blurb: 'In Bronx pre-war bathrooms with masonry walls, a pan liner is often the right foundation for a renovation that won\'t leak.' },
+  'hydro-jetting':        { url: '/blog/hydro-jetting-vs-drain-snake-bronx/', title: 'Should I Use Hydro-Jetting or a Drain Snake for My Bronx Drain?', blurb: 'A snake clears a blockage. Hydro-jetting cleans the pipe. For recurring backups, jetting is the right tool.' },
+  'emergency-plumber':    { url: '/blog/pipe-burst-bronx-what-to-do/', title: 'Pipe Burst at Night in the Bronx: What to Do Before the Plumber Arrives', blurb: 'The first 10 minutes of a burst pipe matter most — here\'s what to do in order.' },
+  'fixture-installation': { url: '/blog/how-to-choose-the-right-plumber-bronx/', title: 'How to Choose the Right Plumber in the Bronx', blurb: 'Licensed, insured, and familiar with Bronx buildings — here\'s what to check before you hire.' },
+  'leak-detection':       { url: '/blog/low-water-pressure-bronx/', title: 'What Causes Low Water Pressure in a Bronx Home?', blurb: 'Low pressure usually traces back to corroded galvanized supply pipes, a failed PRV, or a closed shutoff.' },
+  'commercial-plumbing':  { url: '/blog/local-law-152-bronx-gas-inspection/', title: 'What Does Local Law 152 Require for Bronx Building Owners?', blurb: 'Missing your inspection window means DOB penalties of up to $5,000. Here\'s what the law requires.' },
+};
+
+// Derive related post: explicit override → service-based fallback
+const derivedRelatedPost = type === 'job'
+  ? (job?.relatedPost ?? (job?.services?.[0] ? (serviceRelatedPostMap[job.services[0]] ?? null) : null))
+  : null;
+
+// Sitewide service page link for job stories (first service only)
+const primaryServiceLink: { slug: string; name: string } | null = type === 'job' && job?.services?.length > 0
+  ? (() => {
+      const svc = (servicesData as any[]).find((s: any) => s.slug === job.services[0]);
+      return svc ? { slug: svc.slug, name: svc.name } : null;
+    })()
+  : null;
+
 // Service×area back-links for job stories — one pill per service the job is tagged with
 const serviceBackLinks: { slug: string; name: string }[] = type === 'job' && job?.services?.length > 0
   ? job.services
@@ -255,12 +283,12 @@ const schemas = [breadcrumbSchema, articleSchema, serviceSchema, faqSchema].filt
     </div>
 
     <!-- Related blog post -->
-    {job.relatedPost && (
+    {derivedRelatedPost && (
       <div class="section-card" style="padding: 22px 24px; margin-bottom: 12px; display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; flex-wrap: wrap;">
         <div>
           <div style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: var(--color-accent); letter-spacing: 0.1em; margin-bottom: 8px;">RELATED READING</div>
-          <a href={job.relatedPost.url} style="font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 15px; color: var(--color-link); text-decoration: none; line-height: 1.3; display: block; margin-bottom: 5px;">{job.relatedPost.title} &rarr;</a>
-          {job.relatedPost.blurb && <p style="font-size: 13px; color: var(--color-text-body); margin: 0; line-height: 1.55; max-width: 56ch;">{job.relatedPost.blurb}</p>}
+          <a href={(derivedRelatedPost as any).url} style="font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 15px; color: var(--color-link); text-decoration: none; line-height: 1.3; display: block; margin-bottom: 5px;">{(derivedRelatedPost as any).title} &rarr;</a>
+          {(derivedRelatedPost as any).blurb && <p style="font-size: 13px; color: var(--color-text-body); margin: 0; line-height: 1.55; max-width: 56ch;">{(derivedRelatedPost as any).blurb}</p>}
         </div>
       </div>
     )}
@@ -286,6 +314,15 @@ const schemas = [breadcrumbSchema, articleSchema, serviceSchema, faqSchema].filt
           <div style="font-size: 13px; color: var(--color-text-muted); margin-top: 2px;">See all jobs and services in this area</div>
         </div>
       </a>
+      {primaryServiceLink && (
+        <a href={`/services/${primaryServiceLink.slug}/`} style="display: flex; align-items: center; gap: 12px; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 14px; padding: 18px 20px; text-decoration: none; color: inherit;">
+          <span style="font-size: 20px; color: var(--color-accent);">&rarr;</span>
+          <div>
+            <div style="font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 14px; color: var(--color-dark);">{primaryServiceLink.name} across {business.serviceArea}</div>
+            <div style="font-size: 13px; color: var(--color-text-muted); margin-top: 2px;">Full service details and what we cover</div>
+          </div>
+        </a>
+      )}
       <a href="/contact/" style="display: flex; align-items: center; gap: 12px; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 14px; padding: 18px 20px; text-decoration: none; color: inherit;">
         <span style="font-size: 20px; color: var(--color-accent);">&rarr;</span>
         <div>

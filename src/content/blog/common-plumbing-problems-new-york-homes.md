@@ -17,9 +17,9 @@ Slow or backing-up drains are the most frequent call in the Bronx. The cause det
 
 **Single slow fixture** — usually hair and soap in the trap (bathroom) or grease buildup (kitchen). Try a plunger first. If that doesn't clear it, a hand snake or drain cleaning tool will reach the trap.
 
-**Multiple slow fixtures at once** — this is a main line issue. When the kitchen sink, the bathroom sink, and the tub are all slow at the same time, the blockage is in the main drain stack or the sewer line running out of the building. A plunger won't help. This needs professional drain cleaning equipment.
+**Multiple slow fixtures at once** — this is a main line issue. When the kitchen sink, the bathroom sink, and the tub are all slow at the same time, the blockage is in the main drain stack or the sewer line running out of the building. A plunger won't help. This needs professional drain cleaning equipment. See: [Why Does My Drain Keep Backing Up?](/blog/why-does-my-drain-keep-backing-up/)
 
-**Sewage backup in the lowest fixture** — the floor drain in the basement or the ground-floor toilet is where sewage backs up first when the main line is blocked. If sewage is coming up out of the floor drain, stop using all fixtures and call immediately. This indicates a full main line blockage.
+**Sewage backup in the lowest fixture** — the floor drain in the basement or the ground-floor toilet is where sewage backs up first when the main line is blocked. If sewage is coming up out of the floor drain, stop using all fixtures and call immediately. This indicates a full [main line blockage](/blog/why-does-my-drain-keep-backing-up/).
 
 Pre-war Bronx buildings with original cast iron drains see this most often — the pipes corrode, narrow, and eventually collapse or block completely.
 
@@ -41,7 +41,7 @@ Low water pressure in a Bronx apartment has two common causes:
 
 **Failing pressure reducing valve (PRV) or clogged supply line.** If pressure is low throughout the apartment or building — not just at one faucet — the issue is upstream. A failing PRV lets either too much or too little pressure through. A partially-closed shutoff valve or a corroded galvanized pipe narrows the supply line. These require a plumber to diagnose properly.
 
-**In older Bronx buildings with galvanized steel supply lines:** galvanized pipe corrodes from the inside out, gradually narrowing the pipe diameter. Low water pressure is an early symptom. The long-term fix is repiping with copper or PEX — the galvanized system will keep narrowing regardless of how many times you clean the aerators.
+**In older Bronx buildings with galvanized steel supply lines:** galvanized pipe corrodes from the inside out, gradually narrowing the pipe diameter. Low water pressure is an early symptom. The long-term fix is repiping with copper or PEX — the galvanized system will keep narrowing regardless of how many times you clean the aerators. See: [What Causes Low Water Pressure in a Bronx Home?](/blog/low-water-pressure-bronx/)
 
 ## Water Heater Problems
 
@@ -68,4 +68,4 @@ Low water pressure in a Bronx apartment has two common causes:
 - Any work that involves opening walls or floors in a co-op or condo (requires licensed contractor and usually a permit)
 - Anything involving the main water shutoff for a building
 
-New York City plumbing law requires licensed master plumbers for most work beyond basic fixture maintenance. For anything beyond cleaning an aerator or replacing a flapper, working with a licensed plumber protects you from both code violations and failed work.
+New York City plumbing law requires licensed master plumbers for most work beyond basic fixture maintenance. For anything beyond cleaning an aerator or replacing a flapper, [working with a licensed plumber](/blog/how-to-choose-the-right-plumber-bronx/) protects you from both code violations and failed work. See our full list of [plumbing services in the Bronx and Westchester](/services/) for what we cover.

@@ -50,7 +50,18 @@ const schema = [
       "longitude": business.geo.longitude
     },
     "foundingDate": business.founded,
-    "founder": { "@type": "Person", "name": business.founder },
+    "founder": {
+      "@type": "Person",
+      "@id": `${business.url}/about/#owner`,
+      "name": business.founder
+    },
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "5",
+      "reviewCount": String(business.gbpReviewCount),
+      "bestRating": "5",
+      "worstRating": "1"
+    },
     "logo": `${business.url}${business.logo}`,
     "sameAs": business.sameAs
   },
@@ -222,7 +233,7 @@ const schema = [
       <a href="https://www.google.com/maps/search/?api=1&query=Vinny%27s+Pipe+Repair+%26+Drain+Cleaning" rel="noopener noreferrer" target="_blank" style="font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:700;letter-spacing:0.04em;text-transform:uppercase;color:var(--color-accent);">Leave a review &rarr;</a>
     </div>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;">
-      {(business as any).testimonials?.map((t: any) => (
+      {(business as any).testimonials?.filter((t: any) => t.text).map((t: any) => (
         <div class="review-tile">
           <div style="display:flex;gap:3px;margin-bottom:14px;">
             {[1,2,3,4,5].map(() => (

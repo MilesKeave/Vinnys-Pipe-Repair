@@ -25,7 +25,7 @@ If a company can't tell you their license number when you ask, that's a clear si
 
 New York City plumbing — especially in the Bronx — has specific challenges that general plumbers from outside the area don't have experience with:
 
-- Pre-war buildings with original cast iron drain stacks and galvanized supply lines
+- [Pre-war buildings with original cast iron drain stacks and galvanized supply lines](/blog/common-plumbing-problems-new-york-homes/)
 - Co-op and condo buildings with management companies that require licensed contractors and permits before work can proceed
 - Bronx tenements with tight basement mechanical spaces and limited cleanout access
 - Older Westchester homes on well systems with pressure tanks and softeners
@@ -56,4 +56,4 @@ The "$49 drain cleaning" ads you see online are almost always loss-leaders — t
 
 Owner-operated plumbing businesses tend to work differently from large multi-truck service companies. With an owner-operator, you typically get the same person on every call — they know the building if they've been there before, they're accountable for the work, and they have a direct reputational stake in doing it right.
 
-Vinny's Pipe Repair & Drain Cleaning is owner-operated. Vinny is on most jobs himself. If you've called us before, you know what to expect when we come back.
+Vinny's Pipe Repair & Drain Cleaning is owner-operated. Vinny is on most jobs himself. If you've called us before, you know what to expect when we come back. See our [full service list for the Bronx and Westchester](/services/) or [learn more about Vinny's background](/about/).

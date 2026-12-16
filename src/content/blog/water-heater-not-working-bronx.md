@@ -27,7 +27,7 @@ Knowing which you have determines where to look first.
 
 **If the breaker trips again or the reset pops again**, there's an underlying issue — a failed heating element drawing too much current, or a failed thermostat. This requires a plumber or electrician.
 
-**Signs the tank itself needs replacement:** Age over 10–12 years, rust-colored hot water, water pooling around the base of the tank, rumbling or popping sounds during heating. Sediment buildup in older tanks causes noise and shortens element life.
+**Signs the tank itself needs replacement:** Age over 10–12 years, rust-colored hot water, [water pooling around the base of the tank](/blog/plumbing-maintenance-tips-prevent-expensive-repairs/), rumbling or popping sounds during heating. Sediment buildup in older tanks causes noise and shortens element life.
 
 ## Gas Water Heater: Where to Start
 
@@ -54,6 +54,8 @@ Water heater age is a major factor in whether to repair or replace. Find the ser
 - The fix is a thermocouple, heating element, or reset — not the tank itself
 - No signs of rust or leaking
 
+If you're replacing and want to compare options, see [tankless vs. tank water heaters in the Bronx](/blog/tankless-vs-tank-water-heater-bronx/) before deciding.
+
 ## Bronx-Specific Factors
 
 Bronx apartment buildings — especially multi-family buildings with shared water heaters in the basement — have additional considerations:
@@ -68,4 +70,4 @@ Bronx apartment buildings — especially multi-family buildings with shared wate
 
 Vinny's Pipe Repair & Drain Cleaning installs and repairs residential and commercial water heaters across the Bronx and Westchester. Most hot water calls are diagnosed and resolved same day. For water heater replacement, most standard residential units can be swapped in a few hours.
 
-Call (646) 938-4496 for same-day service.
+See full details on our [water heater repair and replacement service](/services/water-heater/), or call (646) 938-4496 for same-day service.
