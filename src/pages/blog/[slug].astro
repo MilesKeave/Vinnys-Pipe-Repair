@@ -126,11 +126,12 @@ const schemas = [breadcrumbSchema, articleSchema, ...(faqSchema ? [faqSchema] : 
             width="1680"
             height="944"
             loading="eager"
-            style="width: 100%; height: auto; border-radius: 10px; margin-bottom: 28px; display: block;"
+            style="width: 100%; max-width: 380px; height: auto; border-radius: 10px; float: left; margin: 0 24px 16px 0;"
           />
         )}
         <div class="article-body">
           <Content />
+          <div style="clear: both;"></div>
         </div>
 
         <!-- Mid-article inline CTA -->
@@ -236,6 +237,15 @@ const schemas = [breadcrumbSchema, articleSchema, ...(faqSchema ? [faqSchema] : 
   .blog-article { grid-column: 1; grid-row: 1 / span 4; }
   .blog-related { grid-column: 2; grid-row: 2; }
   .blog-cta     { grid-column: 2; grid-row: 3; }
+
+  /* Blog hero image — full width + no float on mobile */
+  @media (max-width: 600px) {
+    .blog-article img[src] {
+      float: none !important;
+      max-width: 100% !important;
+      margin: 0 0 20px 0 !important;
+    }
+  }
 
   /* Mobile: single column */
   @media (max-width: 768px) {
