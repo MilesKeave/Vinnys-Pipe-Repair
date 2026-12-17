@@ -7,6 +7,8 @@ readTime: "5 min read"
 ctaHeading: "No Hot Water? Call Vinny's — Same Day"
 ctaBody: "Vinny's Pipe Repair & Drain Cleaning repairs and replaces water heaters across the Bronx and Westchester. Most jobs completed same day. Call (646) 938-4496."
 audience: "residential"
+photo: "/images/jobs/fordham-water-heater-gas-burner-assembly-replacement.webp"
+photoAlt: "Gas water heater burner assembly replacement in Fordham — Vinny's Pipe Repair & Drain Cleaning"
 ---
 
 No hot water in your Bronx apartment usually means one of four things: a tripped reset button, a failed heating element, a failed thermocouple on a gas unit, or a water heater that's past its service life. Here's how to tell the difference before you call a plumber.

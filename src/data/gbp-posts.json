@@ -1,5 +1,5 @@
 {
-  "_comment": "GBP post queue — Vinny's Pipe Repair & Drain Cleaning. 31 job story posts scheduled 2×/week Mon+Thu. Set posted:true + postedDate when published to GBP. All bodies ≤300 chars.",
+  "_comment": "GBP post queue — Vinny's Pipe Repair & Drain Cleaning. posted:true = has been posted to GBP. postedConfirmed:true = confirmed live. Next post = first entry where posted:false. Dates are guidelines only.",
   "weeklyJobStories": [
     {
       "week": "Week 1a",
@@ -9,7 +9,7 @@
       "buttonLabel": "See the full job story",
       "buttonUrl": "/service-areas/mott-haven/navien-boiler-installation-mott-haven/",
       "posted": true,
-      "postedDate": "2026-12-10"
+      "postedConfirmed": false
     },
     {
       "week": "Week 1b",
@@ -19,571 +19,571 @@
       "buttonLabel": "See the full job story",
       "buttonUrl": "/service-areas/throggs-neck/underground-sewer-lateral-throggs-neck/",
       "posted": true,
-      "postedDate": "2026-12-15"
+      "postedConfirmed": false
     },
     {
       "week": "Week 2a",
-      "targetDate": "2026-12-08",
+      "targetDate": "2026-12-17",
       "photo": "/images/jobs/fordham-pipe-repair-copper-service-line-shutoffs.webp",
       "body": "Pipe repair in Fordham, Bronx. Corroded copper service connections with no proper shutoffs replaced in a Fordham apartment building — now every unit has its own isolation valve. Call (646) 938-4496.",
       "buttonLabel": "See the full job story",
       "buttonUrl": "/service-areas/fordham/copper-service-line-repair-fordham/",
-      "posted": false,
-      "postedDate": null
+      "posted": true,
+      "postedConfirmed": true
     },
     {
       "week": "Week 2b",
-      "targetDate": "2026-12-11",
+      "targetDate": "2026-12-25",
       "photo": "/images/jobs/tremont-sewer-repair-below-slab-drain-replacement.webp",
       "body": "Sewer repair in Mount Vernon, NY. Collapsed main drain replaced under the concrete slab — sewage backup cleared, new ABS piping run, full cleanout installed. Call (646) 938-4496.",
       "buttonLabel": "See the full job story",
       "buttonUrl": "/service-areas/mount-vernon/below-slab-drain-replacement-mount-vernon/",
       "posted": false,
-      "postedDate": null
+      "postedConfirmed": false
     },
     {
       "week": "Week 3a",
-      "targetDate": "2026-12-15",
+      "targetDate": "2026-12-29",
       "photo": "/images/jobs/riverdale-fixture-installation-delta-shower-valve.webp",
       "body": "Fixture installation in Riverdale, Bronx. Delta pressure-balancing shower valve installed in a Riverdale co-op — eliminates temperature swings when someone flushes elsewhere in the building. Call (646) 938-4496.",
       "buttonLabel": "See the full job story",
       "buttonUrl": "/service-areas/riverdale/delta-shower-valve-installation-riverdale/",
       "posted": false,
-      "postedDate": null
+      "postedConfirmed": false
     },
     {
       "week": "Week 3b",
-      "targetDate": "2026-12-18",
+      "targetDate": "2027-01-01",
       "photo": "/images/jobs/pelham-bay-water-heater-installation-ao-smith.webp",
       "body": "Water heater replacement in Pelham Bay, Bronx. A.O. Smith water heater installed same-day after the original failed — tenants had no hot water. We got the building back up fast. Call (646) 938-4496.",
       "buttonLabel": "See the full job story",
       "buttonUrl": "/service-areas/pelham-bay/ao-smith-water-heater-pelham-bay/",
       "posted": false,
-      "postedDate": null
+      "postedConfirmed": false
     },
     {
       "week": "Week 4a",
-      "targetDate": "2026-12-22",
+      "targetDate": "2027-01-05",
       "photo": "/images/jobs/parkchester-boiler-service-hydronic-zone-system.webp",
       "body": "Boiler service in Parkchester, Bronx. 8-zone hydronic heating system repaired in a Parkchester co-op — two zones had lost pressure, leaving apartments without heat. Grundfos pump replaced. Call (646) 938-4496.",
       "buttonLabel": "See the full job story",
       "buttonUrl": "/service-areas/parkchester/hydronic-zone-system-service-parkchester/",
       "posted": false,
-      "postedDate": null
+      "postedConfirmed": false
     },
     {
       "week": "Week 4b",
-      "targetDate": "2026-12-29",
+      "targetDate": "2027-01-12",
       "photo": "/images/jobs/kingsbridge-pipe-repair-press-fit-valve-copper-wall-rough-in.webp",
       "body": "Pipe repair in Kingsbridge, Bronx. Press-fit valve installed on copper supply lines during a Kingsbridge bathroom rough-in — no open flame needed in occupied buildings, faster and cleaner. Call (646) 938-4496.",
       "buttonLabel": "See the full job story",
       "buttonUrl": "/service-areas/kingsbridge/press-fit-valve-copper-kingsbridge/",
       "posted": false,
-      "postedDate": null
+      "postedConfirmed": false
     },
     {
       "week": "Week 5a",
-      "targetDate": "2027-01-05",
+      "targetDate": "2027-01-19",
       "photo": "/images/jobs/mott-haven-sewer-repair-main-drain-junction-replacement.webp",
       "body": "Sewer repair in Mott Haven, Bronx. Cracked main drain junction replaced in a basement where multiple branch lines meet the building sewer — original cast iron fittings were leaking. Call (646) 938-4496.",
       "buttonLabel": "See the full job story",
       "buttonUrl": "/service-areas/mott-haven/main-drain-junction-mott-haven/",
       "posted": false,
-      "postedDate": null
+      "postedConfirmed": false
     },
     {
       "week": "Week 5b",
-      "targetDate": "2027-01-08",
+      "targetDate": "2027-01-22",
       "photo": "/images/jobs/fordham-sewer-repair-below-slab-drain-cleanout-trench.webp",
       "body": "Sewer repair in Parkchester, Bronx. Below-slab drain line replaced in a Parkchester apartment building — trenched under concrete, new cleanout installed at the access point for future service. Call (646) 938-4496.",
       "buttonLabel": "See the full job story",
       "buttonUrl": "/service-areas/parkchester/below-slab-drain-cleanout-parkchester/",
       "posted": false,
-      "postedDate": null
+      "postedConfirmed": false
     },
     {
       "week": "Week 6a",
-      "targetDate": "2027-01-12",
+      "targetDate": "2027-01-26",
       "photo": "/images/jobs/tremont-sewer-repair-drain-tee-concrete-foundation.webp",
       "body": "Sewer repair in Tremont, Bronx. Failed cast iron drain tee repaired where branch line meets the main — set in a Tremont building's concrete foundation. New ABS fitting installed. Call (646) 938-4496.",
       "buttonLabel": "See the full job story",
       "buttonUrl": "/service-areas/tremont/drain-tee-repair-concrete-tremont/",
       "posted": false,
-      "postedDate": null
+      "postedConfirmed": false
     },
     {
       "week": "Week 6b",
-      "targetDate": "2027-01-15",
+      "targetDate": "2027-01-29",
       "photo": "/images/jobs/riverdale-water-heater-rinnai-tankless-installation.webp",
       "body": "Water heater installation in Riverdale, Bronx. Rinnai tankless unit wall-mounted in a Riverdale apartment — replaced an aging tank heater, now delivers unlimited hot water on demand. Call (646) 938-4496.",
       "buttonLabel": "See the full job story",
       "buttonUrl": "/service-areas/riverdale/rinnai-tankless-water-heater-riverdale/",
       "posted": false,
-      "postedDate": null
+      "postedConfirmed": false
     },
     {
       "week": "Week 7a",
-      "targetDate": "2027-01-19",
+      "targetDate": "2027-02-02",
       "photo": "/images/jobs/pelham-bay-bathroom-plumbing-shower-pan-liner-installation.webp",
       "body": "Bathroom plumbing in Pelham Bay, Bronx. Waterproof shower pan liner installed before tile work in a Pelham Bay renovation — proper liner installation prevents leaks through the floor below. Call (646) 938-4496.",
       "buttonLabel": "See the full job story",
       "buttonUrl": "/service-areas/pelham-bay/shower-pan-liner-pelham-bay/",
       "posted": false,
-      "postedDate": null
+      "postedConfirmed": false
     },
     {
       "week": "Week 7b",
-      "targetDate": "2027-01-22",
+      "targetDate": "2027-02-05",
       "photo": "/images/jobs/kingsbridge-boiler-installation-navien-hydronic-copper.webp",
       "body": "Boiler installation in Kingsbridge, Bronx. Navien condensing boiler installed with new copper hydronic piping in a Kingsbridge pre-war building — heat restored, efficiency upgraded. Call (646) 938-4496.",
       "buttonLabel": "See the full job story",
       "buttonUrl": "/service-areas/kingsbridge/navien-boiler-installation-kingsbridge/",
       "posted": false,
-      "postedDate": null
+      "postedConfirmed": false
     },
     {
       "week": "Week 8a",
-      "targetDate": "2027-01-26",
+      "targetDate": "2027-02-09",
       "photo": "/images/jobs/mott-haven-sewer-repair-abs-drain-stack-replacement.webp",
       "body": "Sewer repair in Co-op City, Bronx. Corroded cast iron drain stacks replaced with ABS throughout a pre-war building — quieter, cleaner, no more corrosion. Full stack replacement start to finish. Call (646) 938-4496.",
       "buttonLabel": "See the full job story",
       "buttonUrl": "/service-areas/co-op-city/abs-drain-stack-replacement-co-op-city/",
       "posted": false,
-      "postedDate": null
+      "postedConfirmed": false
     },
     {
       "week": "Week 8b",
-      "targetDate": "2027-01-29",
+      "targetDate": "2027-02-12",
       "photo": "/images/jobs/tremont-fixture-installation-shower-valve-masonry-wall.webp",
       "body": "Fixture installation in Tremont, Bronx. Failing shower valve replaced through a masonry wall in a Tremont apartment — requires core drilling and careful repatching. Fully restored. Call (646) 938-4496.",
       "buttonLabel": "See the full job story",
       "buttonUrl": "/service-areas/tremont/shower-valve-masonry-wall-tremont/",
       "posted": false,
-      "postedDate": null
+      "postedConfirmed": false
     },
     {
       "week": "Week 9a",
-      "targetDate": "2027-02-02",
+      "targetDate": "2027-02-16",
       "photo": "/images/jobs/fordham-pipe-repair-ball-valve-iron-to-copper-connection.webp",
       "body": "Pipe repair in Fordham, Bronx. Shutoff valve installed where old iron main connects to copper in a Fordham building — dielectric union added to stop electrolytic corrosion between metals. Call (646) 938-4496.",
       "buttonLabel": "See the full job story",
       "buttonUrl": "/service-areas/fordham/ball-valve-iron-copper-fordham/",
       "posted": false,
-      "postedDate": null
+      "postedConfirmed": false
     },
     {
       "week": "Week 9b",
-      "targetDate": "2027-02-05",
+      "targetDate": "2027-02-19",
       "photo": "/images/jobs/mott-haven-pipe-repair-copper-service-line-vault.webp",
       "body": "Pipe repair in Mott Haven, Bronx. Corroded copper service connections replaced in an underground utility vault — new ball valves let the building be isolated quickly in an emergency. Call (646) 938-4496.",
       "buttonLabel": "See the full job story",
       "buttonUrl": "/service-areas/mott-haven/copper-service-vault-mott-haven/",
       "posted": false,
-      "postedDate": null
+      "postedConfirmed": false
     },
     {
       "week": "Week 10a",
-      "targetDate": "2027-02-09",
+      "targetDate": "2027-02-23",
       "photo": "/images/jobs/parkchester-bathroom-plumbing-shower-pan-mortar-bed.webp",
       "body": "Bathroom plumbing in Parkchester, Bronx. Traditional mortar shower pan installed in a Parkchester co-op renovation — properly sloped to the drain, the gold standard base for tile showers. Call (646) 938-4496.",
       "buttonLabel": "See the full job story",
       "buttonUrl": "/service-areas/parkchester/shower-pan-mortar-bed-parkchester/",
       "posted": false,
-      "postedDate": null
+      "postedConfirmed": false
     },
     {
       "week": "Week 10b",
-      "targetDate": "2027-02-12",
+      "targetDate": "2027-02-26",
       "photo": "/images/jobs/yonkers-sewer-repair-underground-lateral-rubble-trench.webp",
       "body": "Sewer repair in Yonkers, NY. Collapsed sewer lateral excavated and replaced beneath a Yonkers residential property — full trench through rubble and soil to reach the city connection. Call (646) 938-4496.",
       "buttonLabel": "See the full job story",
       "buttonUrl": "/service-areas/yonkers/sewer-excavation-yonkers/",
       "posted": false,
-      "postedDate": null
+      "postedConfirmed": false
     },
     {
       "week": "Week 11a",
-      "targetDate": "2027-02-16",
+      "targetDate": "2027-03-02",
       "photo": "/images/jobs/mount-vernon-bathroom-plumbing-shower-pan-liner-wood-frame.webp",
       "body": "Bathroom plumbing in Mount Vernon, NY. Shower pan liner installed in a Mount Vernon single-family home — wood-frame construction requires extra care for proper waterproofing before tile. Call (646) 938-4496.",
       "buttonLabel": "See the full job story",
       "buttonUrl": "/service-areas/mount-vernon/shower-pan-liner-mount-vernon/",
       "posted": false,
-      "postedDate": null
+      "postedConfirmed": false
     },
     {
       "week": "Week 11b",
-      "targetDate": "2027-02-19",
+      "targetDate": "2027-03-05",
       "photo": "/images/jobs/bronx-bathroom-plumbing-shower-drain-abs-stack-mortar-floor.webp",
       "body": "Bathroom plumbing in Morrisania, Bronx. Full drain rough-in rebuilt in a building gut renovation — shower drain, ABS stack connection, mortar floor bed all done in one visit. Call (646) 938-4496.",
       "buttonLabel": "See the full job story",
       "buttonUrl": "/service-areas/morrisania/shower-drain-abs-stack-bronx/",
       "posted": false,
-      "postedDate": null
+      "postedConfirmed": false
     },
     {
       "week": "Week 12a",
-      "targetDate": "2027-02-23",
+      "targetDate": "2027-03-09",
       "photo": "/images/jobs/mott-haven-pipe-repair-copper-stub-outs-backflow-preventers.webp",
       "body": "Pipe repair in Mott Haven, Bronx. New copper stub-outs with backflow preventers installed on each unit connection — every apartment now has proper code-compliant supply isolation. Call (646) 938-4496.",
       "buttonLabel": "See the full job story",
       "buttonUrl": "/service-areas/mott-haven/copper-stub-outs-backflow-mott-haven/",
       "posted": false,
-      "postedDate": null
+      "postedConfirmed": false
     },
     {
       "week": "Week 12b",
-      "targetDate": "2027-02-26",
+      "targetDate": "2027-03-12",
       "photo": "/images/jobs/throggs-neck-water-heater-ao-smith-flue-connection.webp",
       "body": "Water heater replacement in Throggs Neck, Bronx. A.O. Smith water heater installed with correct flue connector setup — improper venting was the original unit's failure point. Call (646) 938-4496.",
       "buttonLabel": "See the full job story",
       "buttonUrl": "/service-areas/throggs-neck/ao-smith-water-heater-throggs-neck/",
       "posted": false,
-      "postedDate": null
+      "postedConfirmed": false
     },
     {
       "week": "Week 13a",
-      "targetDate": "2027-03-01",
+      "targetDate": "2027-03-15",
       "photo": "/images/jobs/co-op-city-bathroom-plumbing-shower-pan-liner-cement-board.webp",
       "body": "Bathroom plumbing in Co-op City, Bronx. PVC shower pan liner installed before cement board and tile in a Co-op City apartment — required building management coordination for access. Call (646) 938-4496.",
       "buttonLabel": "See the full job story",
       "buttonUrl": "/service-areas/co-op-city/shower-pan-liner-co-op-city/",
       "posted": false,
-      "postedDate": null
+      "postedConfirmed": false
     },
     {
       "week": "Week 13b",
-      "targetDate": "2027-03-04",
+      "targetDate": "2027-03-18",
       "photo": "/images/jobs/mott-haven-pipe-repair-failed-ball-valve-replacement.webp",
       "body": "Pipe repair in Morrisania, Bronx. Failed main water shutoff replaced — corroded stem valve could not close fully, leaving a building without reliable water isolation. Call (646) 938-4496.",
       "buttonLabel": "See the full job story",
       "buttonUrl": "/service-areas/morrisania/failed-ball-valve-replacement-mott-haven/",
       "posted": false,
-      "postedDate": null
+      "postedConfirmed": false
     },
     {
       "week": "Week 14a",
-      "targetDate": "2027-03-08",
+      "targetDate": "2027-03-22",
       "photo": "/images/jobs/riverdale-bathroom-plumbing-shower-rough-in-metal-stud.webp",
       "body": "Bathroom plumbing in Riverdale, Bronx. Custom shower rough-in for a multi-head system in a Riverdale apartment — metal stud wall framing, copper supply lines, all stub-outs set for tile. Call (646) 938-4496.",
       "buttonLabel": "See the full job story",
       "buttonUrl": "/service-areas/riverdale/shower-rough-in-metal-stud-riverdale/",
       "posted": false,
-      "postedDate": null
+      "postedConfirmed": false
     },
     {
       "week": "Week 14b",
-      "targetDate": "2027-03-11",
+      "targetDate": "2027-03-25",
       "photo": "/images/jobs/fordham-boiler-installation-navien-hydronic-brick-basement.webp",
       "body": "Boiler installation in Fordham, Bronx. Navien condensing boiler installed in a brick-walled basement — tight space, all new copper hydronic piping, proper venting through masonry wall. Call (646) 938-4496.",
       "buttonLabel": "See the full job story",
       "buttonUrl": "/service-areas/fordham/navien-boiler-brick-basement-fordham/",
       "posted": false,
-      "postedDate": null
+      "postedConfirmed": false
     },
     {
       "week": "Week 15a",
-      "targetDate": "2027-03-15",
+      "targetDate": "2027-03-29",
       "photo": "/images/jobs/parkchester-boiler-service-multi-zone-hydronic-manifold-circulators.webp",
       "body": "Boiler service in Co-op City, Bronx. 8-zone hydronic system — two Grundfos circulator pumps had seized, leaving apartments without heat. Vinny replaced both pumps and verified pressure on all 8 zones. Call (646) 938-4496.",
       "buttonLabel": "See the full job story",
       "buttonUrl": "/service-areas/co-op-city/multi-zone-circulator-service-co-op-city/",
       "posted": false,
-      "postedDate": null
+      "postedConfirmed": false
     },
     {
       "week": "Week 15b",
-      "targetDate": "2027-03-18",
+      "targetDate": "2027-04-01",
       "photo": "/images/jobs/kingsbridge-pipe-repair-press-fit-valve-copper-wall-rough-in.webp",
       "body": "Pipe repair in Kingsbridge, Bronx. Press-fit valve installed on copper supply lines during a Kingsbridge bathroom rough-in — no open flame needed in occupied buildings, faster and cleaner. Call (646) 938-4496.",
       "buttonLabel": "See the full job story",
       "buttonUrl": "/service-areas/kingsbridge/press-fit-valve-copper-kingsbridge/",
       "posted": false,
-      "postedDate": null
+      "postedConfirmed": false
     },
     {
       "week": "Week 16a",
-      "targetDate": "2027-03-22",
+      "targetDate": "2027-04-05",
       "photo": "/images/jobs/mott-haven-pipe-repair-cimpress-ball-valve-copper-basement.webp",
       "body": "Pipe repair in Mott Haven, Bronx. CimPRESS press-fit ball valve installed on a copper branch line — no torch, no solder, no open flame in an occupied building. Permanent code-compliant shutoff added in minutes. Call (646) 938-4496.",
       "buttonLabel": "See the full job story",
       "buttonUrl": "/service-areas/mott-haven/cimpress-press-fit-ball-valve-mott-haven/",
       "posted": false,
-      "postedDate": null
+      "postedConfirmed": false
     },
     {
       "week": "Week 16b",
-      "targetDate": "2027-03-25",
+      "targetDate": "2027-04-08",
       "photo": "/images/jobs/mott-haven-pipe-repair-600wog-ball-valve-basement.webp",
       "body": "Pipe repair in Soundview, Bronx. Corroded basement supply valve replaced with a new 600 WOG full-port ball valve — stem was weeping and could not hold a full shutoff. Building now has reliable branch isolation. Call (646) 938-4496.",
       "buttonLabel": "See the full job story",
       "buttonUrl": "/service-areas/soundview/ball-valve-replacement-copper-basement-mott-haven/",
       "posted": false,
-      "postedDate": null
+      "postedConfirmed": false
     },
     {
       "week": "Week 17a",
-      "targetDate": "2027-03-28",
+      "targetDate": "2027-04-11",
       "photo": "/images/jobs/bronx-drain-cleaning-spartan-rooter-machine-sidewalk.webp",
       "body": "Drain cleaning in Hunts Point, Bronx. Spartan electric drain machine cleared a main line blockage in an apartment building — slow drains on multiple units, single call, all stacks flowing again. Call (646) 938-4496.",
       "buttonLabel": "See the full job story",
       "buttonUrl": "/service-areas/hunts-point/spartan-drain-cleaning-bronx/",
       "posted": false,
-      "postedDate": null
+      "postedConfirmed": false
     },
     {
       "week": "Week 17b",
-      "targetDate": "2027-04-01",
+      "targetDate": "2027-04-15",
       "photo": "/images/jobs/mott-haven-sewer-repair-exterior-excavation-brick-building.webp",
       "body": "Sewer repair in Hunts Point, Bronx. Full excavation alongside a brick building foundation to reach a collapsed sewer lateral — camera confirmed the break, Vinny dug down and replaced the failed section with new no-hub pipe. Call (646) 938-4496.",
       "buttonLabel": "See the full job story",
       "buttonUrl": "/service-areas/hunts-point/sewer-lateral-exterior-excavation-bronx/",
       "posted": false,
-      "postedDate": null
+      "postedConfirmed": false
     },
     {
       "week": "Week 18a",
-      "targetDate": "2027-04-04",
+      "targetDate": "2027-04-18",
       "photo": "/images/jobs/bronx-sewer-cleaning-main-line-blockage-grease-buildup.webp",
       "body": "Drain cleaning in Riverdale, Bronx. Main sewer line blocked solid with years of grease and debris — multi-unit backups across several floors. Rotary machine cleared the full run. Call (646) 938-4496.",
       "buttonLabel": "See the full job story",
       "buttonUrl": "/service-areas/riverdale/main-line-sewer-cleaning-riverdale/",
       "posted": false,
-      "postedDate": null
+      "postedConfirmed": false
     },
     {
       "week": "Week 18b",
-      "targetDate": "2027-04-07",
+      "targetDate": "2027-04-21",
       "photo": "/images/jobs/bronx-bathroom-rough-in-copper-stub-outs-wood-frame-wall.webp",
       "body": "Bathroom plumbing in Soundview, Bronx. New construction bathroom rough-in — copper supply lines with angle stops inside wood-frame stud wall, ABS drain pipe connected to cast iron main stack. Ready for drywall. Call (646) 938-4496.",
       "buttonLabel": "See the full job story",
       "buttonUrl": "/service-areas/soundview/bathroom-rough-in-copper-stub-outs-new-construction-bronx/",
       "posted": false,
-      "postedDate": null
+      "postedConfirmed": false
     },
     {
       "week": "Week 19a",
-      "targetDate": "2027-04-11",
+      "targetDate": "2027-04-25",
       "photo": "/images/jobs/bronx-emergency-plumbing-flooded-boiler-room-lochinvar-boilers.webp",
       "body": "Emergency plumbing in Hunts Point, Bronx. Boiler room flooded — three commercial boilers sitting in standing water. Vinny traced the source to a failed floor drain backflow preventer, pumped the room, and restarted all three boilers. Call (646) 938-4496.",
       "buttonLabel": "See the full job story",
       "buttonUrl": "/service-areas/hunts-point/flooded-boiler-room-emergency-bronx/",
       "posted": false,
-      "postedDate": null
+      "postedConfirmed": false
     },
     {
       "week": "Week 19b",
-      "targetDate": "2027-04-14",
+      "targetDate": "2027-04-28",
       "photo": "/images/jobs/bronx-hydro-jetting-sewer-cleanout-residential.webp",
       "body": "Hydro-jetting in Wakefield, Bronx. Residential sewer line kept backing up after cable cleaning — grease and root intrusion needed high-pressure jetting to fully clear. 4,000 PSI jet scoured the pipe walls clean. Call (646) 938-4496.",
       "buttonLabel": "See the full job story",
       "buttonUrl": "/service-areas/wakefield/hydro-jetting-sewer-cleanout-bronx/",
       "posted": false,
-      "postedDate": null
+      "postedConfirmed": false
     },
     {
       "week": "Week 20a",
-      "targetDate": "2027-04-18",
+      "targetDate": "2027-05-02",
       "photo": "/images/jobs/mott-haven-pipe-repair-copper-supply-rough-in-ball-valves.webp",
       "body": "Pipe repair in Morrisania, Bronx. Full copper supply rough-in with isolation ball valves on every branch — now each unit shuts off independently, no more killing water to the whole building. Call (646) 938-4496.",
       "buttonLabel": "See the full job story",
       "buttonUrl": "/service-areas/morrisania/copper-supply-rough-in-ball-valves-mott-haven/",
       "posted": false,
-      "postedDate": null
+      "postedConfirmed": false
     },
     {
       "week": "Week 20b",
-      "targetDate": "2027-04-21",
+      "targetDate": "2027-05-05",
       "photo": "/images/jobs/fordham-water-heater-gas-burner-assembly-replacement.webp",
       "body": "Water heater repair in Fordham, Bronx. Failed thermocouple and burner assembly replaced — pilot wouldn't hold, no hot water. Vinny pulled the burner tray and replaced it. Hot water back in an hour. Call (646) 938-4496.",
       "buttonLabel": "See the full job story",
       "buttonUrl": "/service-areas/fordham/gas-water-heater-burner-replacement-fordham/",
       "posted": false,
-      "postedDate": null
+      "postedConfirmed": false
     },
     {
       "week": "Week 21a",
-      "targetDate": "2027-04-25",
+      "targetDate": "2027-05-09",
       "photo": "/images/jobs/tremont-pipe-repair-corroded-galvanized-exposed-wall.webp",
       "body": "Pipe repair in Tremont, Bronx. Corroded pre-war galvanized supply pipe replaced after the wall was opened — paper-thin walls, active leak at the elbow. New copper installed same day. Call (646) 938-4496.",
       "buttonLabel": "See the full job story",
       "buttonUrl": "/service-areas/tremont/corroded-galvanized-pipe-repair-open-wall-tremont/",
       "posted": false,
-      "postedDate": null
+      "postedConfirmed": false
     },
     {
       "week": "Week 21b",
-      "targetDate": "2027-04-28",
+      "targetDate": "2027-05-12",
       "photo": "/images/jobs/mott-haven-drain-cleaning-pvc-drain-rough-in-basement.webp",
       "body": "Drain installation in Concourse, Bronx. New 3-inch PVC drain branch run through a tight basement ceiling — connected with a ball valve isolation point and tied into the building drain stack. Call (646) 938-4496.",
       "buttonLabel": "See the full job story",
       "buttonUrl": "/service-areas/concourse/pvc-drain-rough-in-basement-ball-valve-mott-haven/",
       "posted": false,
-      "postedDate": null
+      "postedConfirmed": false
     },
     {
       "week": "Week 22a",
-      "targetDate": "2027-05-02",
+      "targetDate": "2027-05-16",
       "photo": "/images/jobs/pelham-bay-emergency-plumbing-flooded-basement-pipe-burst.webp",
       "body": "Emergency plumbing in Pelham Bay, Bronx. Pipe burst overnight, basement flooded. Vinny was on-site same morning — isolated the break, pumped the water, repaired the pipe. Building back up in under 4 hours. Call (646) 938-4496.",
       "buttonLabel": "See the full job story",
       "buttonUrl": "/service-areas/pelham-bay/flooded-basement-emergency-pipe-burst-pelham-bay/",
       "posted": false,
-      "postedDate": null
+      "postedConfirmed": false
     },
     {
       "week": "Week 22b",
-      "targetDate": "2027-05-05",
+      "targetDate": "2027-05-19",
       "photo": "/images/jobs/parkchester-fixture-installation-zoeller-sump-pump.webp",
       "body": "Sump pump installation in Parkchester, Bronx. Zoeller submersible pump installed with PVC discharge and auto float switch — recurring basement flooding stopped. Basement has stayed dry through every storm since. Call (646) 938-4496.",
       "buttonLabel": "See the full job story",
       "buttonUrl": "/service-areas/parkchester/zoeller-sump-pump-installation-parkchester/",
       "posted": false,
-      "postedDate": null
+      "postedConfirmed": false
     },
     {
       "week": "Week 23a",
-      "targetDate": "2027-05-09",
+      "targetDate": "2027-05-23",
       "photo": "/images/jobs/fordham-sewer-repair-no-hub-drain-pipe-fernco-couplings.webp",
       "body": "Drain repair in Kingsbridge, Bronx. Floor-level drain replaced with ABS no-hub pipe and Fernco couplings — no torch, no glue, tight space against the slab. Fully watertight, done same day. Call (646) 938-4496.",
       "buttonLabel": "See the full job story",
       "buttonUrl": "/service-areas/kingsbridge/no-hub-drain-pipe-fernco-couplings-kingsbridge/",
       "posted": false,
-      "postedDate": null
+      "postedConfirmed": false
     },
     {
       "week": "Week 23b",
-      "targetDate": "2027-05-12",
+      "targetDate": "2027-05-26",
       "photo": "/images/jobs/riverdale-water-heater-ao-smith-proline-commercial-stone-basement.webp",
       "body": "Water heater installation in Riverdale, Bronx. A.O. Smith ProLine Commercial installed in a stone-foundation basement — copper connections, correct flue pitch through the masonry chimney. No hot water issues since. Call (646) 938-4496.",
       "buttonLabel": "See the full job story",
       "buttonUrl": "/service-areas/riverdale/ao-smith-proline-commercial-water-heater-stone-basement-riverdale/",
       "posted": false,
-      "postedDate": null
+      "postedConfirmed": false
     },
     {
       "week": "Week 24a",
-      "targetDate": "2027-05-16",
+      "targetDate": "2027-05-30",
       "photo": "/images/jobs/tremont-sewer-repair-exterior-excavation-deep-trench.webp",
       "body": "Sewer lateral replacement in Tremont, Bronx. Full exterior trench dug to the city connection — structurally collapsed pipe replaced with Charlotte no-hub sewer pipe at correct grade. Zero backups since. Call (646) 938-4496.",
       "buttonLabel": "See the full job story",
       "buttonUrl": "/service-areas/tremont/exterior-sewer-excavation-deep-trench-tremont/",
       "posted": false,
-      "postedDate": null
+      "postedConfirmed": false
     },
     {
       "week": "Week 24b",
-      "targetDate": "2027-05-19",
+      "targetDate": "2027-06-02",
       "photo": "/images/jobs/fordham-fixture-installation-bathroom-toilet-shower-renovation.webp",
       "body": "Bathroom renovation in Fordham, Bronx. Full plumbing rough-in and trim-out for a gut bathroom — toilet, glass-enclosed shower, marble hex floor. Vinny coordinated two visits around the tile crew. Call (646) 938-4496.",
       "buttonLabel": "See the full job story",
       "buttonUrl": "/service-areas/fordham/bathroom-toilet-shower-renovation-fordham/",
       "posted": false,
-      "postedDate": null
+      "postedConfirmed": false
     },
     {
       "week": "Week 25a",
-      "targetDate": "2027-05-23",
+      "targetDate": "2027-06-06",
       "photo": "/images/jobs/mott-haven-commercial-plumbing-below-slab-rough-in-rebar.webp",
       "body": "Commercial plumbing in Mott Haven, Bronx. Below-slab drain rough-in completed through a full rebar grid before the concrete pour — multiple no-hub drain runs, cleanout stubs, all at correct elevation. Call (646) 938-4496.",
       "buttonLabel": "See the full job story",
       "buttonUrl": "/service-areas/mott-haven/commercial-below-slab-plumbing-rough-in-mott-haven/",
       "posted": false,
-      "postedDate": null
+      "postedConfirmed": false
     },
     {
       "week": "Week 25b",
-      "targetDate": "2027-05-26",
+      "targetDate": "2027-06-09",
       "photo": "/images/jobs/highbridge-fixture-installation-zoeller-sump-pump-pit.webp",
       "body": "Emergency sump pump replacement in Highbridge, Bronx. Pump seized mid-storm, pit filling fast. Vinny pulled the failed unit and dropped in a new Zoeller — pit draining again within the hour. Call (646) 938-4496.",
       "buttonLabel": "See the full job story",
       "buttonUrl": "/service-areas/highbridge/zoeller-sump-pump-pit-service-highbridge/",
       "posted": false,
-      "postedDate": null
+      "postedConfirmed": false
     },
     {
       "week": "Week 26a",
-      "targetDate": "2027-05-30",
+      "targetDate": "2027-06-13",
       "photo": "/images/jobs/pelham-bay-bathroom-plumbing-shower-pan-installation-brick-wall.webp",
       "body": "Shower pan installation in Pelham Bay, Bronx. Prefab pan set on mortar bed in a brick-wall bathroom gut renovation — drain stub relocated, pan leveled, sealed to curb. Ready for tile crew same day. Call (646) 938-4496.",
       "buttonLabel": "See the full job story",
       "buttonUrl": "/service-areas/pelham-bay/shower-pan-installation-brick-wall-pelham-bay/",
       "posted": false,
-      "postedDate": null
+      "postedConfirmed": false
     }
   ],
   "brandPosts": [
     {
       "label": "Owner portrait — Meet Vinny",
-      "targetDate": "2026-12-10",
+      "targetDate": "2026-12-24",
       "photo": "/images/vinny-laca-bronx-plumber.webp",
       "body": "Meet Vinny Laca — owner, operator, and the one who shows up to every job. Over 10 years serving the Bronx and Westchester. Drain cleaning, pipe repair, water heaters, boilers, and 24/7 emergencies. Call (646) 938-4496.",
       "buttonLabel": "About Vinny's Pipe Repair",
       "buttonUrl": "/about/",
       "posted": false,
-      "postedDate": null
+      "postedConfirmed": false
     },
     {
       "label": "Service van — 24/7 coverage",
-      "targetDate": "2026-12-17",
+      "targetDate": "2026-12-31",
       "photo": "/images/vinny-pipe-repair-service-van-bronx-evening.webp",
       "body": "The truck is in the Bronx 7 days a week. Drain cleaning, sewer repair, pipe work, water heaters, boilers, and 24/7 emergency calls across the Bronx and Westchester County. Call (646) 938-4496.",
       "buttonLabel": "24/7 emergency plumber",
       "buttonUrl": "/emergency/",
       "posted": false,
-      "postedDate": null
+      "postedConfirmed": false
     },
     {
       "label": "Tools — fully stocked truck",
-      "targetDate": "2026-12-19",
+      "targetDate": "2027-01-02",
       "photo": "/images/vinny-pipe-repair-tools-bronx.webp",
       "body": "Every job, the truck arrives fully stocked — Spartan hydro-jet machine for heavy drain blockages, Milwaukee tools, and everything needed for pipe repair and emergency calls. No waiting on parts. No second trips. (646) 938-4496.",
       "buttonLabel": "Drain cleaning service",
       "buttonUrl": "/services/drain-cleaning/",
       "posted": false,
-      "postedDate": null
+      "postedConfirmed": false
     }
   ],
   "monthlyUpdates": [
     {
       "month": "December 2026",
-      "targetDate": "2026-12-15",
+      "targetDate": "2026-12-29",
       "photo": null,
       "body": "Winter is the busiest time for boiler calls and burst pipe emergencies in the Bronx. We're available 24/7 — if your heat goes out or a pipe lets go, call (646) 938-4496. Same-day response.",
       "buttonLabel": "Emergency plumber",
       "buttonUrl": "/emergency/",
       "posted": false,
-      "postedDate": null
+      "postedConfirmed": false
     },
     {
       "month": "January 2027",
-      "targetDate": "2027-01-12",
+      "targetDate": "2027-01-26",
       "photo": null,
       "body": "New year, old pipes. If your Bronx or Westchester building has galvanized supply lines or cast iron drains from before 1970, now is a good time to get them looked at. Free estimates. Call (646) 938-4496.",
       "buttonLabel": "Pipe repair & replacement",
       "buttonUrl": "/services/pipe-repair/",
       "posted": false,
-      "postedDate": null
+      "postedConfirmed": false
     },
     {
       "month": "February 2027",
-      "targetDate": "2027-02-09",
+      "targetDate": "2027-02-23",
       "photo": null,
       "body": "Frozen pipe season in the Bronx and Westchester. If you hear banging in the walls or lose water pressure after a cold snap, call us before it becomes a burst. 24/7 emergency response. (646) 938-4496.",
       "buttonLabel": "Emergency plumber",
       "buttonUrl": "/emergency/",
       "posted": false,
-      "postedDate": null
+      "postedConfirmed": false
     },
     {
       "month": "March 2027",
-      "targetDate": "2027-03-08",
+      "targetDate": "2027-03-22",
       "photo": null,
       "body": "Spring is a good time to clear drain buildup from winter. Slow drains, recurring backups, and gurgling fixtures are early signs of a main line problem. Drain cleaning in the Bronx — call (646) 938-4496.",
       "buttonLabel": "Drain cleaning",
       "buttonUrl": "/services/drain-cleaning/",
       "posted": false,
-      "postedDate": null
+      "postedConfirmed": false
     }
   ]
 }

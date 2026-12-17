@@ -113,8 +113,12 @@ const schemas = [breadcrumbSchema, articleSchema, ...(faqSchema ? [faqSchema] : 
       <div class="section-card" style="padding: clamp(24px, 4vw, 44px); margin-bottom: 12px;">
         <div style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--color-text-light); letter-spacing: 0.08em; margin-bottom: 12px;">{entry.data.category} &middot; {entry.data.date} &middot; {entry.data.readTime}</div>
         <h1 style="font-size: clamp(22px, 4vw, 34px); font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; margin: 0 0 14px;">{entry.data.title}</h1>
-        <p style="font-size: 18px; font-weight: 500; color: var(--color-text-body); line-height: 1.6; margin: 0 0 16px;">{entry.data.excerpt}</p>
-        <div style="font-size: 13px; color: var(--color-text-muted); margin-bottom: 24px;">By <a href="/about/" style="color: var(--color-link); font-weight: 600;">{business.founder}</a>, Owner & Licensed Plumber · {business.name}</div>
+        <div style="font-size: 13px; color: var(--color-text-muted); margin-bottom: 20px;">By <a href="/about/" style="color: var(--color-link); font-weight: 600;">{business.founder}</a>, Owner &amp; Licensed Plumber · {business.name}</div>
+        <!-- Answer capsule — AI citation target -->
+        <div style="border-left: 4px solid #1a4f7a; background: #f0f4f8; border-radius: 0 10px 10px 0; padding: 16px 20px; margin-bottom: 24px;">
+          <div style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: #1a4f7a; letter-spacing: 0.1em; font-weight: 600; margin-bottom: 8px; text-transform: uppercase;">Quick Answer</div>
+          <p style="font-size: 16px; font-weight: 500; color: #1e2a38; line-height: 1.65; margin: 0;">{entry.data.excerpt}</p>
+        </div>
         {entry.data.photo && (
           <img
             src={entry.data.photo}

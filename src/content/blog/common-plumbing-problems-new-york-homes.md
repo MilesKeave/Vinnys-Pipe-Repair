@@ -7,6 +7,8 @@ readTime: "6 min read"
 ctaHeading: "Plumbing Problem You Can't Handle Yourself?"
 ctaBody: "Vinny's Pipe Repair & Drain Cleaning handles everything from clogged drains to full pipe replacements across the Bronx and Westchester County. Call (646) 938-4496."
 audience: "residential"
+photo: "/images/bronx-pipe-repair-under-sink-leak.webp"
+photoAlt: "Pipe leak under kitchen sink in a Bronx apartment — common residential plumbing problem"
 ---
 
 The most common plumbing problems in Bronx and Westchester homes have predictable causes — and knowing which one you're dealing with tells you whether it's a DIY fix or a call to a licensed plumber. Here are the ones Vinny's sees most often.

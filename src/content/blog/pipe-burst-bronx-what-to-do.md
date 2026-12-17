@@ -1,12 +1,14 @@
 ---
 title: "Pipe Burst at Night in the Bronx: What to Do Before the Plumber Arrives"
-excerpt: "If a pipe bursts in your Bronx apartment or building, the first 10 minutes matter most. Shut the water off at the nearest valve, call an emergency plumber, then do these things while you wait — in that order."
+excerpt: "When a pipe bursts in a Bronx apartment or building, shut off the water at the nearest valve immediately — that one action stops the damage from spreading while you wait for the plumber. Then call an emergency plumber, then document the damage."
 category: "Emergency Plumbing"
 date: "2026-02-18"
 readTime: "5 min read"
 ctaHeading: "Pipe Burst? Call Now — 24/7"
 ctaBody: "Vinny's Pipe Repair & Drain Cleaning responds to emergency plumbing calls across the Bronx and Westchester 24 hours a day. Call (646) 938-4496."
 audience: "residential"
+photo: "/images/jobs/pelham-bay-emergency-plumbing-flooded-basement-pipe-burst.webp"
+photoAlt: "Flooded basement from burst pipe — emergency plumbing response in Pelham Bay, Bronx"
 ---
 
 If a pipe bursts in your Bronx apartment or building, the first 10 minutes matter most. Shut the water off at the nearest valve, call an emergency plumber, then do these things while you wait — in that order. Don't waste those minutes documenting the damage before the water is off.

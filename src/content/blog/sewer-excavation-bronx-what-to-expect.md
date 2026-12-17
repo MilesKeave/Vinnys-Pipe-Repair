@@ -1,6 +1,6 @@
 ---
 title: "What Happens During a Sewer Excavation in the Bronx?"
-excerpt: "When a sewer lateral in a Bronx home needs excavation, most homeowners have never been through the process before. Here's exactly what happens: permits, digging, inspection, backfill, and restoration — from the initial call to the final sidewalk patch."
+excerpt: "A Bronx sewer excavation runs from permit application to finished surface restoration in 4–8 business days: DEP and DOB permits first, then excavation and pipe replacement, then a mandatory DEP inspection before the trench can close, and then surface restoration. The trench cannot be backfilled until the DEP inspector approves the connection — most homeowners don't anticipate this required step."
 category: "Sewer Repair"
 date: "2027-01-11"
 readTime: "6 min read"

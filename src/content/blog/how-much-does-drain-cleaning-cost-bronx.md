@@ -7,6 +7,8 @@ readTime: "4 min read"
 ctaHeading: "Get a Clear Estimate Before Work Starts"
 ctaBody: "Vinny's Pipe Repair & Drain Cleaning gives you a price before work begins — no surprise charges. Call for same-day service across the Bronx and Westchester."
 audience: "residential"
+photo: "/images/jobs/bronx-drain-cleaning-spartan-rooter-machine-sidewalk.webp"
+photoAlt: "Spartan rooter machine on a Bronx sidewalk — residential drain cleaning service"
 ---
 
 Drain cleaning in the Bronx typically runs $150–$400 for a standard residential job, depending on the type of blockage, the access point, and whether power-jetting is needed. Main sewer line work and commercial jobs run higher — typically $300–$600 or more depending on building size and what the camera shows.

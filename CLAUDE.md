@@ -610,6 +610,10 @@ Every blog post targets an informational query. Apply the answer-first structure
 
 **Rule:** Do not publish a blog post that opens with a hedging paragraph before answering the question. The first sentence under the H1 must answer it directly.
 
+**Rule — Every blog post must have a real job photo.** The `photo` and `photoAlt` frontmatter fields are required on all blog posts. Use a real job photo from `public/images/jobs/` that relates to the post topic. Do not use generic brand photos (van, logo, portrait) as the blog post photo unless the post is specifically about Vinny or the business. Do not leave `photo` empty. Do not reuse the same photo across multiple blog posts.
+
+**Rule — Every blog post must render an answer capsule.** The blog template at `src/pages/blog/[slug].astro` renders a styled "Quick Answer" capsule using `entry.data.excerpt`. This capsule is the AI Overview / ChatGPT citation target. The excerpt must pass the strip test: strip everything after the first sentence — does it directly answer the headline question? If no, rewrite the first sentence before publishing. Never bypass the capsule or render the excerpt as a plain paragraph.
+
 ---
 
 # SECTION 14 — GBP CONTENT CADENCE

@@ -1,12 +1,14 @@
 ---
 title: "Simple Plumbing Maintenance Tips to Prevent Expensive Repairs"
-excerpt: "Most expensive plumbing repairs in Bronx and Westchester homes start as small problems that could have been caught early. These are the checks worth doing every few months — most take less than 10 minutes."
+excerpt: "The most effective plumbing maintenance checks for Bronx and Westchester homes are monthly under-sink inspections for slow drips, an annual water heater flush and relief valve test, and watching for gurgling drains that signal a main line issue building. Most take under 10 minutes and prevent the calls that run $500–$5,000."
 category: "Maintenance"
 date: "2026-01-05"
 readTime: "5 min read"
 ctaHeading: "Plumbing Problem You Can't Ignore?"
 ctaBody: "Vinny's Pipe Repair & Drain Cleaning handles repairs across the Bronx and Westchester — from leaky faucets to major pipe work. Call (646) 938-4496 for a free estimate."
 audience: "residential"
+photo: "/images/jobs/mott-haven-pipe-repair-copper-supply-rough-in-ball-valves.webp"
+photoAlt: "Copper supply piping and ball valves in a Mott Haven building — plumbing inspection and maintenance"
 ---
 
 Most expensive plumbing repairs in Bronx and Westchester homes start as small problems that could have been caught early — a slow drip under the sink that runs for months, a water heater showing rust that gets ignored, a gurgling drain that signals a main line in trouble. These are the checks worth doing every few months.

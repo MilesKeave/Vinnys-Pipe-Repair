@@ -8,6 +8,8 @@ readTime: "6 min read"
 ctaHeading: "Steam heat problem in your Bronx building?"
 ctaBody: "Vinny's Pipe Repair & Drain Cleaning diagnoses and repairs steam heating systems in pre-war Bronx buildings. Same-day service on most calls. Call (646) 938-4496."
 audience: "residential"
+photo: "/images/jobs/co-op-city-boiler-service-multi-zone-grundfos-hydronic-system.webp"
+photoAlt: "Multi-zone hydronic boiler service at Co-op City — steam heat diagnosis in a Bronx pre-war building"
 faqs:
   - q: "Why does my steam radiator bang and clank in my Bronx apartment?"
     a: "Banging in steam radiators — called water hammer — is caused by steam hitting condensate water that hasn't drained back to the boiler. The most common causes in Bronx pre-war buildings: a radiator that isn't sloped slightly toward the supply valve (condensate needs gravity to drain), a pressuretrol set too high (steam moves too fast for condensate to drain against it), or a clogged condensate return line. A single banging radiator is usually a leveling issue — the leg at the far end of the radiator is adjustable on most older units. Building-wide banging means the system needs a plumber."
