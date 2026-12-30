@@ -32,9 +32,7 @@ const { brand } = business;
   <meta property="og:url" content={canonicalUrl} />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content={business.name} />
-  <link rel="icon" href="/favicon.ico" sizes="any" />
-  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
-  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
+  <link rel="icon" type="image/png" sizes="180x180" href="/apple-touch-icon.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 
   <!-- Google Analytics 4 — replace GA4 measurement ID in business.json -->
@@ -434,6 +432,165 @@ const { brand } = business;
       border-color: var(--color-highlight);
       background: rgba(240, 180, 41, 0.06);
     }
+
+    /* ── Homepage review carousel ─────────────────────────── */
+    .hp-review-carousel {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .hp-review-pages {
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+    }
+    /* Track holds all pages side by side, slides via translateX */
+    .hp-review-track {
+      display: flex;
+      transition: transform 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+      will-change: transform;
+    }
+    .hp-review-page {
+      flex: 0 0 100%;
+      min-width: 0;
+    }
+    .hp-review-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: 1fr 1fr;
+      gap: 10px;
+      padding: 4px 0;
+    }
+    .hp-review-card {
+      background: var(--color-bg);
+      border: 1px solid var(--color-border);
+      border-radius: 4px;
+      padding: 16px 14px;
+      transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+      /* Equal height: flex column with quote expanding */
+      display: flex;
+      flex-direction: column;
+    }
+    .hp-review-card blockquote {
+      flex: 1;
+    }
+    .hp-review-card:hover {
+      border-color: var(--color-highlight);
+      transform: translateY(-3px);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.25);
+      z-index: 1;
+      position: relative;
+    }
+    .hp-review-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 13px;
+      flex-shrink: 0;
+      border: 1px solid var(--color-border);
+      background: #1a2a3a;
+      color: var(--color-accent);
+    }
+    .hp-review-avatar--google { color: #4285F4; }
+    .hp-review-avatar--homeadvisor { color: #f60; background: #2a1a0a; border-color: #553a1a; }
+    .hp-review-avatar--thumbtack { color: #009fd9; background: #0a1a2a; border-color: #1a4a6a; }
+    .hp-review-avatar--yelp { color: #d32323; background: #2a0a0a; border-color: #5a1a1a; }
+
+    /* Arrows */
+    .hp-review-arrow {
+      flex-shrink: 0;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--color-border);
+      background: var(--color-surface);
+      color: var(--color-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .hp-review-arrow:hover {
+      border-color: var(--color-accent);
+      background: rgba(78, 158, 196, 0.12);
+    }
+
+    /* Dots — JS switches to grid; last row centers via justify-self */
+    .hp-review-dots {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+    .hp-review-dots-row {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+    }
+    .hp-review-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      border: none;
+      background: var(--color-border);
+      cursor: pointer;
+      padding: 0;
+      transition: background 0.2s, transform 0.2s;
+      flex-shrink: 0;
+    }
+    .hp-review-dot--active {
+      background: var(--color-accent);
+      transform: scale(1.5);
+    }
+
+    /* Tablet: 2x2 */
+    @media (max-width: 991px) {
+      .hp-review-grid { grid-template-columns: repeat(2, 1fr); }
+      .hp-review-arrow { width: 30px; height: 30px; }
+    }
+    /* Mobile: single column, 3 stacked */
+    @media (max-width: 640px) {
+      .hp-review-grid {
+        grid-template-columns: 1fr;
+        grid-template-rows: none;
+      }
+      .hp-review-carousel { gap: 6px; }
+      .hp-review-arrow { width: 28px; height: 28px; }
+    }
+
+    /* ── Homepage review platform tiles ────────────────────── */
+    .hp-review-platform-tile {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 16px;
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: 4px;
+      text-decoration: none;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: var(--color-dark);
+      transition: border-color 0.2s, transform 0.15s, background 0.2s;
+    }
+    .hp-review-platform-tile:hover {
+      border-color: var(--color-accent);
+      transform: translateY(-2px);
+      background: rgba(78, 158, 196, 0.08);
+    }
+
     .section-card {
       background: var(--color-surface);
       border: 1px solid var(--color-border);
@@ -1053,6 +1210,7 @@ const { brand } = business;
         <div>
           <div style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:var(--color-accent);margin-bottom:12px;border-bottom:1px solid var(--color-border);padding-bottom:8px;">COMPANY</div>
           <a href="/about/" class="footer-link">About Vinny's</a>
+          <a href="/reviews/" class="footer-link">Reviews</a>
           <a href="/faq/" class="footer-link">FAQ</a>
           <a href="/blog/" class="footer-link">Blog</a>
           <a href="/contact/" class="footer-link">Contact</a>

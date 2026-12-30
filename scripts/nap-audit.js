@@ -135,8 +135,8 @@ for (const filePath of walkSrc(SRC_DIR)) {
       warn(filePath, lineNo, `Stale relative year: "${staleMatch[0]}" — use "since ${CANONICAL.founded}" so it doesn't go stale`);
     }
 
-    // — Wrong founding year near founding context
-    if (FOUNDED_CONTEXT_RE.test(line)) {
+    // — Wrong founding year near founding context (skip review data files)
+    if (FOUNDED_CONTEXT_RE.test(line) && !filePath.includes('reviews.ts')) {
       const yearMatch = line.match(/\b(20\d{2})\b/);
       if (yearMatch && yearMatch[1] !== CANONICAL.founded) {
         // Skip TODO placeholders

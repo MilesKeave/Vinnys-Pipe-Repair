@@ -1,14 +1,18 @@
 {
-	"pid": 12992,
-	"port": 4323,
-	"url": "http://localhost:4323",
+	"pid": 34754,
+	"port": 4321,
+	"url": "http://localhost:4321",
 	"urls": {
 		"local": [
-			"http://localhost:4323/"
+			"http://localhost:4321/"
 		],
-		"network": [],
-		"networkInterfaceNames": []
+		"network": [
+			"http://192.168.0.29:4321/"
+		],
+		"networkInterfaceNames": [
+			"en0"
+		]
 	},
 	"background": true,
-	"startedAt": "2026-12-17T20:07:23.380Z"
+	"startedAt": "2026-12-30T15:01:12.081Z"
 }
