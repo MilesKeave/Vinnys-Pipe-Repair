@@ -7023,3 +7023,16 @@
 {"message":".vercel/output/static/reviews/index.html","label":"watch","level":"info"}
 {"message":"/src/pages/reviews.astro?astro&type=style&index=0&lang.css","label":"watch","level":"info"}
 {"message":"[200] / 40ms","label":null,"level":"info"}
+{"message":"[200] /reviews/ 26ms","label":null,"level":"info"}
+{"message":"[200] / 156ms","label":null,"level":"info"}
+{"message":"[200] / 80ms","label":null,"level":"info"}
+{"message":"[200] / 199ms","label":null,"level":"info"}
+{"message":"[200] / 59ms","label":null,"level":"info"}
+{"message":"[200] / 103ms","label":null,"level":"info"}
+{"message":"[200] / 121ms","label":null,"level":"info"}
+{"message":"[200] / 39ms","label":null,"level":"info"}
+{"message":"[200] / 15ms","label":null,"level":"info"}
+{"message":"[200] / 16ms","label":null,"level":"info"}
+{"message":"[200] / 16ms","label":null,"level":"info"}
+{"message":"[200] / 88ms","label":null,"level":"info"}
+{"message":"[200] / 60ms","label":null,"level":"info"}
