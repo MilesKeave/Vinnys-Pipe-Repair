@@ -196,9 +196,23 @@ Checks:
 
 ---
 
+### Step 11 — Source link checker (external citation audit)
+
+```bash
+node scripts/source-link-checker.js --ci 2>&1
+```
+
+Checks every external URL cited in blog posts, pages, and templates. Verifies each is still live (not 404/410/5xx).
+
+**Pass condition:** "RESULT: PASS — All N external source links are live."
+**Soft pass:** "PASS (with warnings)" — 403s from bot-blocked domains. Review manually.
+**Fail condition:** "FAIL — N broken link(s)" — record errors, continue.
+
+---
+
 ## Final verdict
 
-After all ten steps, produce a structured report:
+After all eleven steps, produce a structured report:
 
 ```
 PRE-DEPLOY AUDIT — Vinny's Pipe Repair & Drain Cleaning
@@ -214,6 +228,7 @@ Step 7  — Image audit        [ PASS / WARN / FAIL ]
 Step 8  — answerBox quality  [ PASS / WARN / FAIL ]
 Step 9  — Dead links (404)   [ PASS / FAIL ]
 Step 10 — NAP audit          [ PASS / WARN / FAIL ]
+Step 11 — Source links       [ PASS / WARN / FAIL ]
 
 ══════════════════════════════════════════════════════
 VERDICT: DEPLOY / BLOCK

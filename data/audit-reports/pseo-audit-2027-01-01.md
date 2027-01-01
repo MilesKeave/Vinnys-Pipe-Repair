@@ -88,4 +88,4 @@ No critical or high content issues. Job stories pass depth and quality checks.
 | Chappaqua | Westchester County | ⚠️ | ⚠️ | ⚠️ | ⚠️ | 0 |
 
 ---
-*Generated: 2027-01-01T20:59:01.733Z · Run `node scripts/pseo-audit.js` to refresh*
+*Generated: 2027-01-01T22:20:58.272Z · Run `node scripts/pseo-audit.js` to refresh*
