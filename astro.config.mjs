@@ -2,6 +2,15 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import vercel from '@astrojs/vercel';
+import { readFileSync } from 'node:fs';
+
+// Read jobs.json at build time to find areas with published stories
+const jobsData = JSON.parse(readFileSync('./src/data/jobs.json', 'utf-8'));
+const areasWithJobs = new Set(
+  jobsData.jobs
+    .filter((j) => j.published !== false)
+    .map((j) => j.areaSlug)
+);
 
 export default defineConfig({
   site: 'https://www.vinnyspiperepairdraincleaning.com',
@@ -10,7 +19,13 @@ export default defineConfig({
   security: { checkOrigin: false },
   trailingSlash: 'always',
   integrations: [sitemap({
-    filter: (page) => !page.includes('/contact-success') && !page.includes('/privacy-policy'),
+    filter: (page) => {
+      if (page.includes('/contact-success') || page.includes('/privacy-policy')) return false;
+      // Exclude area pages with no published job stories (they are noindexed)
+      const areaMatch = page.match(/\/service-areas\/([^/]+)\/$/);
+      if (areaMatch && !areasWithJobs.has(areaMatch[1])) return false;
+      return true;
+    },
   })],
   redirects: {
     // Sitemap alias

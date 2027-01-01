@@ -26,6 +26,28 @@ const breadcrumbSchema = {
   ]
 };
 
+const orgSchema = {
+  "@context": "https://schema.org",
+  "@type": business.schemaType,
+  "@id": `${business.url}/#business`,
+  "name": business.name,
+  "url": business.url,
+  "telephone": business.phoneTel,
+  "email": business.email,
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": business.address.city,
+    "addressRegion": business.address.state,
+    "addressCountry": "US"
+  },
+  "openingHoursSpecification": [
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"], "opens": "07:00", "closes": "18:00" }
+  ],
+  "areaServed": (business.areasServed ?? []).map((a: string) => ({ "@type": "Place", "name": a })),
+  "logo": `${business.url}${business.logo}`,
+  "sameAs": business.sameAs ?? []
+};
+
 const personSchema = {
   "@context": "https://schema.org",
   "@type": "Person",
@@ -54,7 +76,7 @@ const personSchema = {
   title={`About ${business.name} — ${business.serviceType} in ${business.serviceArea}`}
   description={`${business.name} is a licensed ${business.serviceType.toLowerCase()} contractor based in ${business.address.city}. Fully insured. Serving ${business.serviceArea}.`}
   canonical={`${business.url}/about/`}
-  schema={[breadcrumbSchema, personSchema]}
+  schema={[breadcrumbSchema, personSchema, orgSchema]}
   lcpImage="/images/vinny-laca-bronx-plumber.webp"
 >
 
